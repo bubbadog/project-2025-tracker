@@ -7,7 +7,7 @@
   "chapter": "26",
   "confidence": 80,
   "confidence_label": "high",
-  "confidence_reason": "Chapter text at pages 801, 809 and 810 checked. The stage-deciding CBP bulletin CSMS 69519766 (2026-08-13) was fetched and read in full in this review, confirming the operative waiver extension through 2026-11-15, and the GovInfo bill status records for both repeal bills were read in full, confirming referral only; the waiver text itself and the product list were not read, which does not affect the stage.",
+  "confidence_reason": "The document text was checked and the CBP bulletin of 2026-11-13 recording the third 90-day waiver extension was read in this review, with a law-firm alert confirming the unchanged product list. The waiver is temporary and repeal has not advanced, which the in_progress 25 reading reflects.",
   "durability": {
     "level": "low",
     "why": "A time-limited waiver can lapse or be withdrawn at any time, and the underlying statute is unchanged."
@@ -40,10 +40,14 @@
     {
       "date": "2026-11-03",
       "note": "Uncertainties updated: no extension of the Jones Act waiver beyond 2026-11-15 found as of 2026-11-03."
+    },
+    {
+      "date": "2026-11-20",
+      "note": "Third 90-day waiver extension (effective 2026-11-16, loading deadline 2027-02-14) added from the CBP bulletin of 2026-11-13; stage unchanged because the waiver is temporary and repeal has not advanced. Independently reviewed the same day."
     }
   ],
   "id": "c26-07",
-  "last_checked": "2026-11-13",
+  "last_checked": "2026-11-20",
   "layer": 2,
   "match": "partial",
   "mechanism": "mixed",
@@ -57,7 +61,7 @@
   "proposal": "Lassman recommends repealing the Jones Act, the 1920 law requiring ships that carry cargo between U.S. ports to be U.S.-built, U.S.-owned and U.S.-crewed, arguing it has shrunk the U.S. fleet and raised shipping costs. The next administration should unilaterally grant Jones Act exemptions wherever the law allows, as is often done in hurricane season, and work with Congress to repeal the law.",
   "remaining": [
     "Repeal of the Jones Act by Congress (member bills S. 2043 and H.R. 3940 were introduced 2025-06-12 and show no action after referral in GovInfo bill status; no administration request found)",
-    "Exemptions beyond the temporary energy and fertilizer waiver, which expires 2026-11-15 unless extended again"
+    "Exemptions beyond the temporary energy and fertilizer waiver, which was extended on 2026-11-13 through a loading deadline of 2027-02-14 and expires then unless extended again"
   ],
   "requires_congress": "partial",
   "research_agent": "D9",
@@ -69,45 +73,23 @@
       "url": "https://content.govdelivery.com/bulletins/gd/USDHSCBP-424c996"
     },
     "flags": [
-      "removed four non-government timeline events (Cato report, NEFI letter, House member letter, AJOT report)",
-      "waiver ends 2026-11-15; recheck after that date",
-      "The 2026-09-29 event's MARAD page was missing from the source list; it was added on 2026-10-23 with a descriptive title because the page could not be re-opened."
+      "Waiver expires on the 2027-02-14 loading deadline unless extended again; recheck in February 2027."
     ],
-    "mandate_check": "ok",
-    "mandate_note": "Page 801 lists repeal of the Jones Act; page 809 describes the law's requirements and costs and recommends unilateral exemptions wherever allowed, as in hurricane seasons, while working with Congress on repeal; page 810 repeats repeal. The proposal is accurate.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-10-23",
-    "reviewer": "P17-F",
+    "mandate_check": "verified",
+    "mandate_note": "Pages 801, 809 and 810 re-read: repeal the Jones Act, grant unilateral exemptions wherever the law allows as in hurricane seasons, and work with Congress on repeal. The proposal is accurate.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-11-20",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "S. 2043 (Sen. Lee): introduced and referred to Commerce, Science, and Transportation 2025-06-12; no later action; no cosponsors.",
+        "note": "CSMS No. 70435180 (2026-11-13, 4:29 p.m. ET): DHS approved a third 90-day extension at the Department of War's request, effective 2026-11-16 at 12:00 a.m. ET, loading before 11:59 p.m. ET on 2027-02-14, product list as of 2026-11-16 attached. Supports in_progress 25.",
         "result": "supports",
-        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2043.xml"
+        "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/432c16c"
       },
       {
-        "note": "H.R. 3940 (Rep. McClintock): referred to Transportation and Infrastructure 2025-06-12 and to its Coast Guard and Maritime Transportation Subcommittee 2025-06-13; no later action.",
+        "note": "Alert of 2026-11-16: list unchanged from 2026-08-17 at 237 HTS codes; vessel availability request and post-voyage report steps continue.",
         "result": "supports",
-        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3940.xml"
-      },
-      {
-        "note": "Opened by the researcher and re-opened on 2026-10-23: Bloomberg News story republished by Transport Topics on 2026-04-24: 90-day extension moving expiry from May 17 to mid-August, issued three weeks early so the industry could secure vessels, tied to Iran war supply disruption; no mention of new data on faster supply. Supports the exemption half of the recommendation being partly operative; consistent with stage in_progress 25.",
-        "result": "supports",
-        "url": "https://www.ttnews.com/articles/white-house-extend-jones-act"
-      },
-      {
-        "note": "Opened by the researcher: World Oil copy of the same Bloomberg story (2026-04-24), adding the original list of about 659 products, not reduced by the extension. Corroborates; not cited.",
-        "result": "supports",
-        "url": "https://worldoil.com/news/2026/4/24/white-house-extends-jones-act-waiver-to-ease-u-s-oil-supply-crunch/"
-      },
-      {
-        "note": "Researcher's fetch timed out; not retried. Trade-association page, now a lead only and removed from sources; its stated reason for the extension is held as an unverified lead. No effect on stage in_progress.",
-        "result": "unreachable",
-        "url": "https://nefi.com/news-publications/recent-news/jones-act-waiver-extended-90-days-nefis-push-for-permanent-reform-continues"
-      },
-      {
-        "note": "Fetch on 2026-10-23 was not permitted in time; not retried. The page was already cited for the 2026-09-29 event but missing from sources; added under a descriptive title. Consistent with stage in_progress 25 as earlier reviewed.",
-        "result": "unreachable",
-        "url": "https://www.maritime.dot.gov/ports/domestic-shipping/september-2026-reports-august-17-2026-jones-act-extension"
+        "url": "https://www.hklaw.com/en/insights/publications/2026/11/dhs-extends-jones-act-waiver-for-a-3rd-time"
       }
     ],
     "stage_change_reason": "Stage in_progress kept at 25: the exemption half is partly operative through a temporary national-defense waiver extended through 2026-11-15 (CBP bulletin), while the repeal half has only introduced bills; formally underway and partly operative fits in_progress at the low end."
@@ -226,10 +208,24 @@
       "publisher": "Maritime Administration",
       "title": "September 2026 waiver-voyage reports under the August 17, 2026 Jones Act extension (title from the page address)",
       "url": "https://www.maritime.dot.gov/ports/domestic-shipping/september-2026-reports-august-17-2026-jones-act-extension"
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "primary",
+      "publisher": "U.S. Customs and Border Protection",
+      "title": "CSMS No. 70435180: Updated Guidance No. 5, Jones Act waiver third extension",
+      "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/432c16c"
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "news",
+      "publisher": "Holland & Knight",
+      "title": "DHS extends Jones Act waiver for a third time",
+      "url": "https://www.hklaw.com/en/insights/publications/2026/11/dhs-extends-jones-act-waiver-for-a-3rd-time"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "The first half of the recommendation, exemptions where allowed, is partly met by a temporary waiver; the repeal half has not advanced. The White House announced a Jones Act waiver in March 2026 that lets foreign-flag vessels carry oil, fuel and fertilizer between U.S. ports, with the administration saying it would reduce short-term disruption in the oil market (Cato, 2026-03-18; Argus describes the issue date as 17 March and links it to a U.S.-Iran war). The waiver was extended by 90 days on 2026-04-24 (Bloomberg News via Transport Topics) and again: a CBP bulletin of 2026-08-13 (CSMS 69519766) says DHS approved, at the Department of War's request, a second 90-day extension effective 2026-08-17 covering products loaded before 23:59 ET on 2026-11-15, with a vessel availability request and a post-voyage report to MARAD required; trade press reports the covered product list cut from more than 600 tariff codes in April to 237 (AJOT, 2026-08-18). MARAD's domestic shipping page confirms waiver dates of 2026-03-17, 2026-05-18 and 2026-08-17 and waiver-voyage reports through October 2026. On repeal, Sen. Lee and Rep. McClintock introduced the Open America's Waters Act (S. 2043 and H.R. 3940) on 2025-06-12; GovInfo bill status shows referral to committee with no later action, no administration proposal was found, and the law remains in force. 52 House Republicans, including the Speaker, signed a 2026-06-30 letter urging that the waiver not be renewed (Argus). No waiver document appears in a Federal Register search for the Jones Act since 2025-01-20.",
+  "status_summary": "The first half of the recommendation, exemptions where allowed, is partly met by a temporary waiver; the repeal half has not advanced. The White House announced a Jones Act waiver in March 2026 that lets foreign-flag vessels carry oil, fuel and fertilizer between U.S. ports, with the administration saying it would reduce short-term disruption in the oil market (Cato, 2026-03-18; Argus describes the issue date as 17 March and links it to a U.S.-Iran war). The waiver was extended by 90 days on 2026-04-24 (Bloomberg News via Transport Topics) and again: a CBP bulletin of 2026-08-13 (CSMS 69519766) says DHS approved, at the Department of War's request, a second 90-day extension effective 2026-08-17 covering products loaded before 23:59 ET on 2026-11-15, with a vessel availability request and a post-voyage report to MARAD required; trade press reports the covered product list cut from more than 600 tariff codes in April to 237 (AJOT, 2026-08-18). MARAD's domestic shipping page confirms waiver dates of 2026-03-17, 2026-05-18 and 2026-08-17 and waiver-voyage reports through October 2026. On repeal, Sen. Lee and Rep. McClintock introduced the Open America's Waters Act (S. 2043 and H.R. 3940) on 2025-06-12; GovInfo bill status shows referral to committee with no later action, no administration proposal was found, and the law remains in force. 52 House Republicans, including the Speaker, signed a 2026-06-30 letter urging that the waiver not be renewed (Argus). No waiver document appears in a Federal Register search for the Jones Act since 2025-01-20. CBP guidance of 2026-11-13 (CSMS No. 70435180) says DHS approved a third 90-day extension at the Department of War's request, effective 2026-11-16, covering products loaded before 23:59 ET on 2027-02-14, so the waiver did not lapse on 2026-11-15; a law-firm alert of 2026-11-16 reports the covered product list unchanged at 237 tariff codes.",
   "timeline": [
     {
       "date": "2025-06-12",
@@ -265,10 +261,17 @@
       "kind": "primary",
       "source": "Maritime Administration",
       "url": "https://www.maritime.dot.gov/ports/domestic-shipping/september-2026-reports-august-17-2026-jones-act-extension"
+    },
+    {
+      "date": "2026-11-13",
+      "event": "CBP guidance (CSMS No. 70435180, 4:29 p.m. ET) says DHS approved, at the Department of War's request, a third 90-day extension of the Jones Act waiver issued on 2026-03-17, effective 2026-11-16 at 12:00 a.m. ET, with covered products to be loaded before 11:59 p.m. ET on 2027-02-14; a product list as of 2026-11-16 is attached. A Holland & Knight alert of 2026-11-16 reports the list is unchanged from 2026-08-17 (237 tariff codes) and the vessel availability request and post-voyage report steps continue.",
+      "kind": "primary",
+      "source": "U.S. Customs and Border Protection (CSMS No. 70435180, Updated Guidance No. 5)",
+      "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/432c16c"
     }
   ],
   "title": "Repeal the Jones Act and use waivers and exemptions in the meantime",
   "tracked": true,
-  "uncertainties": "A CBP bulletin (content.govdelivery.com, 2026-08-13) confirms the issuing route (DHS approval at the Department of War's request), the 2026-08-17 effective date and the 2026-11-15 loading deadline; it requires requests to explain how each voyage serves national defense and cites 46 U.S.C. 501(c) for post-voyage reports, which is consistent with a national defense waiver under 46 U.S.C. 501(a), but the waiver's own text was not read and the product list spreadsheet was not opened. A Seafarers union post (2026-09-01) dates the second extension's issuance to 2026-08-10, which differs from the bulletin date (likely issuance versus guidance). MARAD's domestic shipping page confirms waiver dates (2026-03-17, 2026-05-18 and 2026-08-17) and voyage reports through September 2026; its 2026-05-18 extension date differs from the Bloomberg News report of a White House announcement on 2026-04-24 (announcement versus effective date). No extension past 2026-11-15, termination or litigation was found through 2026-10-13 in one search. Repeal bills S. 2043 and H.R. 3940: GovInfo bill status, read in review on 2026-10-17, shows S. 2043 referred to Senate Commerce, Science, and Transportation (2025-06-12) and H.R. 3940 referred to House Transportation and Infrastructure (2025-06-12) and its Coast Guard and Maritime Transportation Subcommittee (2025-06-13), with no later action and no cosponsors; other Jones Act bills may exist. Cato, AJOT and the Seafarers union take sides on Jones Act reform, and their characterizations of the waiver's effects are not adopted. A trade association (NEFI, nefi.com) reports that it and 14 other trade associations wrote to congressional leaders on 2026-04-23 urging permanent reform, and that the White House cited new data showing more supply reached U.S. ports faster when it extended the waiver; both are unverified leads at low confidence, not confirmed by an official document or news report (Bloomberg News gives a different reason: supply disruption from the Iran war and time for the industry to secure vessels). The CBP bulletin, re-read in full on 2026-10-17, does not name the covered products or their count (they are in an attached spreadsheet that was not opened), so the oil, fuel and fertilizer scope and the 237-code figure rest on Cato, Argus and AJOT. The member letter of 2026-06-30 is described in the summary as context and is not a timeline action. The MARAD page of September 2026 waiver-voyage reports cited for the 2026-09-29 event was missing from the source list and was added on 2026-10-23 under a descriptive title; it could not be re-opened then. Checked 2026-11-03: no announcement of an extension past the 2026-11-15 loading deadline was found in searches of news and law-firm pages; the Seatrade Maritime article asking whether the waivers will be extended could not be opened on seatrade-maritime.com in this review, so its content is unknown.",
-  "updated_at": "2026-11-03"
+  "uncertainties": "A CBP bulletin (content.govdelivery.com, 2026-08-13) confirms the issuing route (DHS approval at the Department of War's request), the 2026-08-17 effective date and the 2026-11-15 loading deadline; it requires requests to explain how each voyage serves national defense and cites 46 U.S.C. 501(c) for post-voyage reports, which is consistent with a national defense waiver under 46 U.S.C. 501(a), but the waiver's own text was not read and the product list spreadsheet was not opened. A Seafarers union post (2026-09-01) dates the second extension's issuance to 2026-08-10, which differs from the bulletin date (likely issuance versus guidance). MARAD's domestic shipping page confirms waiver dates (2026-03-17, 2026-05-18 and 2026-08-17) and voyage reports through September 2026; its 2026-05-18 extension date differs from the Bloomberg News report of a White House announcement on 2026-04-24 (announcement versus effective date). The third extension rests on the CBP bulletin of 2026-11-13 and a Holland & Knight alert of 2026-11-16; the waiver document itself and the attached product list were not opened, and no termination or litigation was found in searches through 2026-11-20 (the earlier search covered through 2026-10-13). A Bloomberg News report republished by gCaptain on 2026-11-14 describes the same extension citing a White House official. Repeal bills S. 2043 and H.R. 3940: GovInfo bill status, read in review on 2026-10-17, shows S. 2043 referred to Senate Commerce, Science, and Transportation (2025-06-12) and H.R. 3940 referred to House Transportation and Infrastructure (2025-06-12) and its Coast Guard and Maritime Transportation Subcommittee (2025-06-13), with no later action and no cosponsors; other Jones Act bills may exist. Cato, AJOT and the Seafarers union take sides on Jones Act reform, and their characterizations of the waiver's effects are not adopted. A trade association (NEFI, nefi.com) reports that it and 14 other trade associations wrote to congressional leaders on 2026-04-23 urging permanent reform, and that the White House cited new data showing more supply reached U.S. ports faster when it extended the waiver; both are unverified leads at low confidence, not confirmed by an official document or news report (Bloomberg News gives a different reason: supply disruption from the Iran war and time for the industry to secure vessels). The CBP bulletin, re-read in full on 2026-10-17, does not name the covered products or their count (they are in an attached spreadsheet that was not opened), so the oil, fuel and fertilizer scope and the 237-code figure rest on Cato, Argus and AJOT. The member letter of 2026-06-30 is described in the summary as context and is not a timeline action. The MARAD page of September 2026 waiver-voyage reports cited for the 2026-09-29 event was missing from the source list and was added on 2026-10-23 under a descriptive title; it could not be re-opened then. Checked 2026-11-03: no announcement of an extension past the 2026-11-15 loading deadline was found in searches of news and law-firm pages; the Seatrade Maritime article asking whether the waivers will be extended could not be opened on seatrade-maritime.com in this review, so its content is unknown.",
+  "updated_at": "2026-11-20"
 }

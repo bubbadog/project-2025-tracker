@@ -4,7 +4,7 @@
   "chapter": "06",
   "confidence": 56,
   "confidence_label": "medium",
-  "confidence_reason": "The National Security Strategy, the only candidate document, was read twice on the White House host and confirms a general strategy with a China section and no China-specific assessment or tasking; the stage also rests on the absence of a separate paper after a limited search, so medium at the low end.",
+  "confidence_reason": "The National Security Strategy was read twice on the White House host and the 2026 National Defense Strategy was read through USNI News excerpts and a CSIS analysis in review; neither is a China-specific paper, and the stage rests partly on the absence of one after limited searches.",
   "durability": {
     "level": "low",
     "why": "A strategy document is an executive statement that a later administration can replace."
@@ -34,10 +34,14 @@
     {
       "date": "2026-10-28",
       "note": "On 2026-10-28 wording that described how documents were obtained was replaced with wording that names the host and the kind of copy read; no fact, source, stage or confidence changed. No change of stage or progress."
+    },
+    {
+      "date": "2026-11-27",
+      "note": "Added the 2026-01-23 release of the unclassified 2026 National Defense Strategy as a parallel event, sourced to USNI News with a CSIS analysis; stage stays proposed at 10."
     }
   ],
   "id": "c06-20",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-11-27",
   "layer": 3,
   "match": "parallel",
   "mechanism": "agency_action",
@@ -60,18 +64,31 @@
   "review": {
     "flags": [
       "No stage change: proposed 10, match parallel. not_started 0 is a defensible alternative since no China-specific document was found.",
-      "Confidence 50 low to 56 medium."
+      "Confidence 50 low to 56 medium.",
+      "2026-11-27: the NDS release is a dated government action and is kept as a parallel event, re-sourced from the CSIS analysis (a third-party summary) to USNI News, which posts excerpts of the document; CSIS kept as a supporting source with date undated. Stage proposed 10 kept."
     ],
-    "mandate_check": "not_checked",
-    "mandate_note": "Per the record's page (179) and proposal fields: State with the NSC should draft an Article X for China, a presidentially mandated, philosophical assessment of PRC and CCP designs modeled on the 1947 X article, underpinning a cost-imposing strategy. Chapter text not available this run; page not re-checked.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "verified",
+    "mandate_note": "Page 179 re-read: the State Department, with the NSC, should draft an Article X for China as a presidential mandate and a deeply philosophical look at the China challenge. Paraphrase accurate.",
+    "model": "claude-opus-5-5",
+    "previous_model": "claude-opus",
+    "previous_reviewer": "independent AI reviewer (primary-source lift)",
+    "reviewed_at": "2026-11-27",
+    "reviewer": "independent reviewer",
     "source_checks": [
       {
         "note": "Fetched 2026-10-18 (stage-deciding): China treated within the Asia section; no standalone China strategy, no State or NSC drafting direction, no cost-imposition term. A general strategy only, supporting a parallel match at the low end of proposed.",
         "result": "partial",
         "url": "https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf"
+      },
+      {
+        "note": "Read 2026-11-27: post of 2026-01-24 says the NDS was released 2026-01-23 and excerpts its priorities, with China second; a defense strategy, not a China paper. Consistent with a parallel match at proposed 10.",
+        "result": "partial",
+        "url": "https://news.usni.org/2026/01/24/2026-u-s-national-defense-strategy"
+      },
+      {
+        "note": "Read 2026-11-27: undated analysis by the CSIS China Power Project; NDS unclassified version released January 23; no separate China strategy, State or NSC paper or cost imposition mentioned.",
+        "result": "partial",
+        "url": "https://www.csis.org/analysis/what-does-trump-administrations-new-national-defense-strategy-say-about-china"
       }
     ]
   },
@@ -117,10 +134,24 @@
       "publisher": "Brownstein Hyatt Farber Schreck",
       "title": "White House Releases 2025 National Security Strategy",
       "url": "https://www.bhfs.com/insight/white-house-releases-2025-national-security-strategy/"
+    },
+    {
+      "date": "2026-01-24",
+      "kind": "news",
+      "publisher": "USNI News",
+      "title": "2026 U.S. National Defense Strategy",
+      "url": "https://news.usni.org/2026/01/24/2026-u-s-national-defense-strategy"
+    },
+    {
+      "date": "undated",
+      "kind": "news",
+      "publisher": "Center for Strategic and International Studies",
+      "title": "What Does the Trump Administration's New National Defense Strategy Say About China?",
+      "url": "https://www.csis.org/analysis/what-does-trump-administrations-new-national-defense-strategy-say-about-china"
     }
   ],
   "stage": "proposed",
-  "status_summary": "The White House released the National Security Strategy of the United States of America, dated November 2025, on 2025-12-04; it treats China within its Asia section, centered on rebalancing the economic relationship, deterrence and supply-chain resilience. It is a government-wide strategy rather than a standalone State and NSC paper offering a deep philosophical assessment of PRC designs, and no separate China-specific strategy document was found.",
+  "status_summary": "The White House released the National Security Strategy of the United States of America, dated November 2025, on 2025-12-04; it treats China within its Asia section, centered on rebalancing the economic relationship, deterrence and supply-chain resilience. It is a government-wide strategy rather than a standalone State and NSC paper offering a deep philosophical assessment of PRC designs, and no separate China-specific strategy document was found. On 2026-01-23 the Pentagon released the unclassified 2026 National Defense Strategy, which ranks deterring China in the Indo-Pacific second among its priorities; it is also a general strategy rather than a China-specific State and NSC assessment.",
   "timeline": [
     {
       "date": "2025-12-04",
@@ -128,10 +159,17 @@
       "kind": "primary",
       "source": "whitehouse.gov",
       "url": "https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf"
+    },
+    {
+      "date": "2026-01-23",
+      "event": "The Department of Defense (styled Department of War) released the unclassified 2026 National Defense Strategy, which lists deterring China in the Indo-Pacific as the second of its priorities; it is a defense strategy, not a State and NSC China paper.",
+      "kind": "news",
+      "source": "USNI News",
+      "url": "https://news.usni.org/2026/01/24/2026-u-s-national-defense-strategy"
     }
   ],
   "title": "Draft a presidentially mandated 'Article X' strategy paper on the China challenge",
   "tracked": true,
-  "uncertainties": "The strategy PDF on whitehouse.gov was re-read by the researcher and again in review (2026-10-18) in summary form; both reads found no standalone China strategy, no direction to State or the NSC to draft one and no use of the phrase cost imposition, and the only NSC tasking found concerns Western Hemisphere strategic points. The release date of 2025-12-04 rests on a law firm alert; the cover is dated November 2025. Page references for the Asia section (about pp. 19 to 24) are inferred from extracted page markers. A non-public or classified China strategy cannot be ruled out, and congressional reporting requirements for a China strategy were not searched. state.gov was not checked for a China strategy page and dni.gov could not be opened in this review. Judgment: a general strategy with a China section is a parallel step at the low end of proposed; not_started would also be defensible.",
-  "updated_at": "2026-10-28"
+  "uncertainties": "The strategy PDF on whitehouse.gov was re-read by the researcher and again in review (2026-10-18) in summary form; both reads found no standalone China strategy, no direction to State or the NSC to draft one and no use of the phrase cost imposition, and the only NSC tasking found concerns Western Hemisphere strategic points. The release date of 2025-12-04 rests on a law firm alert; the cover is dated November 2025. Page references for the Asia section (about pp. 19 to 24) are inferred from extracted page markers. A non-public or classified China strategy cannot be ruled out, and congressional reporting requirements for a China strategy were not searched. state.gov was not checked for a China strategy page and dni.gov could not be opened in this review. Judgment: a general strategy with a China section is a parallel step at the low end of proposed; not_started would also be defensible. Freshness check of 2026-11-27: two web searches for a standalone China strategy, an NSC or State China paper or a related presidential directive found none; the only new government document found is the unclassified 2026 National Defense Strategy, released 2026-01-23 per USNI News (which posts excerpts) and a CSIS analysis; the Pentagon's own host was not opened, so the strategy was read only through these copies and summaries, which do not mention a separate China strategy, a State or NSC paper, or cost imposition. The CSIS page displays no publication date and is recorded as undated. No change to stage is proposed.",
+  "updated_at": "2026-11-27"
 }

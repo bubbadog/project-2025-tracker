@@ -8,7 +8,7 @@
   "chapter": "21",
   "confidence": 78,
   "confidence_label": "medium",
-  "confidence_reason": "Chapter text at pages 671 to 674 checked; the BIS affiliates suspension (90 FR 50857) and the chip license rule (91 FR 1684) were read on federalregister.gov in this review for their decisive passages, and a Federal Register API query found no extension through 2026-09-30. The absence of de minimis, foreign direct product, deemed export and country-group rules rests on title searches, so the record stays medium. On 2026-11-10 the BIS extension notice (91 FR 70789) was read on govinfo.gov, settling the affiliates suspension on a primary document.",
+  "confidence_reason": "Pages 671 to 674 were re-read and the 2026-11-19 BIS interim final rule was read in part on govinfo.gov in this review; the suspension, chip license and extension notices were read on primary hosts earlier. The absence of de minimis, deemed export and country-group rules rests on title searches, so the record stays medium.",
   "durability": {
     "level": "medium",
     "why": "Final and interim final rules in the Export Administration Regulations persist until amended, but the administration has already suspended or loosened some of them by new rule."
@@ -69,10 +69,14 @@
     {
       "date": "2026-11-10",
       "note": "The Bureau of Industry and Security published a final rule on 2026-11-09 extending the suspension of the affiliates rule through 2027-01-10; the earlier open question about resumption on 2026-11-10 is resolved, and stage and progress are unchanged. Independent review: the BIS extension notice was read on the govinfo copy and supports the added event; confidence was raised from 76 to 78."
+    },
+    {
+      "date": "2026-11-20",
+      "note": "2026-11-19: BIS's interim final rule on remote access to advanced semiconductors (91 FR 74970) was added as a further tightening step with offsetting rescissions; stage and progress unchanged. Independently reviewed the same day."
     }
   ],
   "id": "c21-03",
-  "last_checked": "2026-11-10",
+  "last_checked": "2026-11-20",
   "layer": 1,
   "match": "partial",
   "mechanism": "agency_rule",
@@ -112,29 +116,19 @@
       "url": "https://www.federalregister.gov/documents/2025/11/12/2025-19846/one-year-suspension-of-expansion-of-end-user-controls-for-affiliates-of-certain-listed-entities"
     },
     "flags": [
-      "BIS extension notice confirmed; the earlier reliance on a commentary page for the extension is superseded by the primary notice.",
-      "Stage in_progress 30 kept; confidence raised from 76 to 78."
+      "Carried uncertainty phrases with retrieval wording rephrased.",
+      "Interim final rule read to about character 100,000 of 222,000."
     ],
     "mandate_check": "verified",
-    "mandate_note": "Printed pages 671 to 674 re-read: tighten EAR for China and Russia through country groups, license exceptions, foreign direct product rules, a lower de minimis threshold, deemed export and fundamental research rules, more Entity List additions and denials where end-use checks are blocked; the proposal paraphrase is accurate.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-11-10",
-    "reviewer": "R1",
+    "mandate_note": "Pages 671 to 674 recommend unilateral BIS tightening for countries of concern: more restrictive country groups, ending license exceptions, broader foreign direct product rules, lower de minimis, tighter deemed-export and fundamental-research rules, many more Entity List additions and license denials where end-use checks are blocked; the proposal paraphrase matches.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-11-20",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "91 FR 1684, effective 2026-01-15: case-by-case for end-users located in China or Macau under 742.6(b)(10)(iii)(A)(1); presumption of denial for other D:5, Macau reexports and transfers, and Macau or D:5 headquartered entities.",
+        "note": "91 FR 74970, RIN 0694-AK50, effective 2026-11-19: new 744.24 remote-access license requirement above 12,000,000 TPP for D:5 or Macau headquartered companies, new license requirements for five countries, tighter front-end fabricator and OSAT presumptions, Regional Stability made destination-based, AI Diffusion Rule rescinded with the model weights FDP rule, License Exceptions AIA and LPP removed. Mixed direction, consistent with in_progress 30.",
         "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2026/01/15/2026-00789/revision-to-license-review-policy-for-advanced-computing-commodities"
-      },
-      {
-        "note": "Seven BIS documents from 2026-09-01 to 2026-09-30 (Russia airline denial renewals, polysilicon rule, pharmaceutical tariff guidance, an information collection); none on the affiliates rule or China export controls; none listed after 2026-09-30.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau&conditions%5Bpublication_date%5D%5Bgte%5D=2026-09-01&order=newest&per_page=40"
-      },
-      {
-        "note": "Read 2026-11-10: BIS final rule, 91 FR 70789 to 70790 (Vol. 91, No. 215), Docket No. 261027-0002, RIN 0694-AK34, published and effective 2026-11-09; suspension end date moved from 2026-11-09 to 2027-01-10; comments on the affiliates rule left for future rulemaking.",
-        "result": "supports",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/pdf/2026-22793.pdf"
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"
       }
     ],
     "stage_change_reason": "No change: tightening actions (Entity List additions, validated end-user revocations) are operative while the affiliates rule is suspended and chip and drone controls were loosened, and the Mandate's core regulatory changes are absent, which fits formally underway and partly operative; in_progress 30 kept within band."
@@ -267,10 +261,17 @@
       "publisher": "Federal Register / BIS (govinfo.gov PDF)",
       "title": "Extension of the Suspension of Expansion of End-User Controls for Affiliates of Certain Listed Entities (91 FR 70789)",
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/pdf/2026-22793.pdf"
+    },
+    {
+      "date": "2026-11-19",
+      "kind": "primary",
+      "publisher": "Federal Register / BIS",
+      "title": "Addressing Remote Access to Advanced Semiconductors (interim final rule, 91 FR 74970)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "BIS has issued rules in both directions. Tightening steps include large Entity List additions in 2025 (two rules on 2025-03-28 covering about 80 entities, most under China; 32 entries on 2025-09-16, 23 of them under China; 26 entities and 3 addresses on 2025-10-09), removal of validated end-user status for three China chip plants (effective 2025-12-31), and a 2025-09-30 interim final rule (90 FR 47201) extending Entity List restrictions to entities 50 percent or more owned by listed parties. That affiliates rule has been suspended since 2025-11-10 (90 FR 50857) as part of a U.S.-China trade arrangement announced by the White House on 2025-11-01; a BIS final rule published on 2026-11-09 (91 FR 70789, effective 2026-11-09) extends the suspension from 2026-11-09 through 2027-01-10. Loosening steps include a 2026-01-15 rule (91 FR 1684) moving licenses for certain advanced AI chips to end-users located in China or Macau from presumed denial to case-by-case review, while other D:5 destinations and Macau-headquartered entities stay under presumed denial, and an August 2026 rule easing controls on drones with under three hours of endurance. BIS's Entity List rules in 2026 removed entries (two Hong Kong addresses and one entity listed under Turkey, both on 2026-08-24) and added none, and BIS Federal Register documents since 2025-01-20 include no rule on de minimis, foreign direct product, deemed export, fundamental research or country-group changes.",
+  "status_summary": "BIS has issued rules in both directions. Tightening steps include large Entity List additions in 2025 (two rules on 2025-03-28 covering about 80 entities, most under China; 32 entries on 2025-09-16, 23 of them under China; 26 entities and 3 addresses on 2025-10-09), removal of validated end-user status for three China chip plants (effective 2025-12-31), and a 2025-09-30 interim final rule (90 FR 47201) extending Entity List restrictions to entities 50 percent or more owned by listed parties. That affiliates rule has been suspended since 2025-11-10 (90 FR 50857) as part of a U.S.-China trade arrangement announced by the White House on 2025-11-01; a BIS final rule published on 2026-11-09 (91 FR 70789, effective 2026-11-09) extends the suspension from 2026-11-09 through 2027-01-10. Loosening steps include a 2026-01-15 rule (91 FR 1684) moving licenses for certain advanced AI chips to end-users located in China or Macau from presumed denial to case-by-case review, while other D:5 destinations and Macau-headquartered entities stay under presumed denial, and an August 2026 rule easing controls on drones with under three hours of endurance. BIS's Entity List rules in 2026 removed entries (two Hong Kong addresses and one entity listed under Turkey, both on 2026-08-24) and added none, and before 2026-11-19 BIS Federal Register documents since 2025-01-20 included no rule on de minimis, foreign direct product, deemed export, fundamental research or country-group changes. On 2026-11-19 BIS issued an interim final rule (91 FR 74970, effective the same day) that restricts exports to data centers supplying large remote compute to companies headquartered in D:5 countries or Macau, which tightens controls on China-linked access, while also rescinding the earlier AI Diffusion Rule (including its AI model weights foreign direct product rule) and removing License Exceptions AIA and LPP.",
   "timeline": [
     {
       "date": "2025-03-28",
@@ -334,10 +335,17 @@
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/pdf/2026-22793.pdf"
+    },
+    {
+      "date": "2026-11-19",
+      "event": "BIS publishes an interim final rule, Addressing Remote Access to Advanced Semiconductors (91 FR 74970, RIN 0694-AK50, effective 2026-11-19; comments due 2027-01-19). It adds a license requirement (new 15 CFR 744.24) for exports to overseas data centers that knowingly supply remote access to more than 12,000,000 aggregate TPP to companies headquartered in Country Group D:5 or Macau, with existing data centers needing a license within 90 days; adds license requirements for certain advanced items to Indonesia, Malaysia, Singapore, Thailand and Brazil; tightens presumptions for front-end fabricators and OSATs; and also removes the worldwide Regional Stability requirement, rescinds the earlier AI Diffusion Rule, including the AI model weights foreign direct product rule in 15 CFR 734.9(l), and removes License Exceptions AIA (740.27) and LPP (740.29). No Entity List additions appear in the part of the rule read.",
+      "kind": "primary",
+      "source": "Federal Register (BIS)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"
     }
   ],
   "title": "Tighten export controls on China and expand Entity List restrictions",
   "tracked": true,
-  "uncertainties": "The Federal Register review used rule titles plus fetched summaries of the Entity List and export rules named above; BIS rules whose titles were not opened (for example the 2025-12-05 Commerce Control List rule) could contain provisions not seen. The affiliates-rule extension status rests on one commentary page that itself relies on press reports of statements by Treasury and China's commerce ministry, not on a Federal Register notice or a White House document; the 2026-09-25 White House fact sheet on a China state visit does not mention export controls. Entity List counts are taken from summaries of the rules' own text and should be rechecked against the notices. Reasons for the affiliates suspension are stated by the White House as part of a broader arrangement; the Federal Register notice itself gives none. Not checked: Russia-related listings, the status of the 2025 AI diffusion framework, and total Entity List counts. The suspension rule (90 FR 50857) and the chip rule (91 FR 1684) were re-read on federalregister.gov in this review; the chip rule's case-by-case policy covers end-users located in China or Macau, while Macau reexports and transfers and Macau-headquartered entities stay under presumption of denial. The Federal Register API listing fetched on 2026-10-17 showed no BIS documents after 2026-09-30, which may reflect indexing lag. The distinct-entity count in the 2025-09-16 Entity List rule (29 or 30) was not settled from the page read on 2026-10-23, so the event gives the entry count only. Checked 2026-11-03: a Dechert client alert dated 2026-10-28 says the Federal Register shows no rule implementing a further extension, that the broader US-China arrangement is reported extended through 2027-01-10, and that the reports of another suspension of the affiliates rule until January 2027 are unattributed expectations, advising preparation for reimposition on 2026-11-10; a Federal Register query for Bureau of Industry and Security documents published from 2026-10-20 returned only a temporary denial order renewal (2026-10-27, 2026-21840). No extension notice was found. Checked 2026-11-10: the BIS extension notice (91 FR 70789, document 2026-22793) was read as a govinfo.gov PDF copy; the federalregister.gov page for it could not be opened in this review. The notice gives no substantive reason for the extension beyond the authority cited, and the earlier commentary-page and client-alert accounts of an expected extension are superseded by it.",
-  "updated_at": "2026-11-10"
+  "uncertainties": "The Federal Register review used rule titles plus summaries read of the Entity List and export rules named above; BIS rules whose titles were not opened (for example the 2025-12-05 Commerce Control List rule) could contain provisions not seen. The affiliates-rule extension status rests on one commentary page that itself relies on press reports of statements by Treasury and China's commerce ministry, not on a Federal Register notice or a White House document; the 2026-09-25 White House fact sheet on a China state visit does not mention export controls. Entity List counts are taken from summaries of the rules' own text and should be rechecked against the notices. Reasons for the affiliates suspension are stated by the White House as part of a broader arrangement; the Federal Register notice itself gives none. Not checked: Russia-related listings, the status of the 2025 AI diffusion framework, and total Entity List counts. The suspension rule (90 FR 50857) and the chip rule (91 FR 1684) were re-read on federalregister.gov in this review; the chip rule's case-by-case policy covers end-users located in China or Macau, while Macau reexports and transfers and Macau-headquartered entities stay under presumption of denial. The Federal Register API listing read on 2026-10-17 showed no BIS documents after 2026-09-30, which may reflect indexing lag. The distinct-entity count in the 2025-09-16 Entity List rule (29 or 30) was not settled from the page read on 2026-10-23, so the event gives the entry count only. Checked 2026-11-03: a Dechert client alert dated 2026-10-28 says the Federal Register shows no rule implementing a further extension, that the broader US-China arrangement is reported extended through 2027-01-10, and that the reports of another suspension of the affiliates rule until January 2027 are unattributed expectations, advising preparation for reimposition on 2026-11-10; a Federal Register query for Bureau of Industry and Security documents published from 2026-10-20 returned only a temporary denial order renewal (2026-10-27, 2026-21840). No extension notice was found. Checked 2026-11-10: the BIS extension notice (91 FR 70789, document 2026-22793) was read as a govinfo.gov PDF copy; the federalregister.gov page for it could not be opened in this review. The notice gives no substantive reason for the extension beyond the authority cited, and the earlier commentary-page and client-alert accounts of an expected extension are superseded by it. The 2026-11-19 interim final rule was read on the govinfo.gov host to about character 100,000 of about 222,000; the regulatory text and the scope of the license exception removals were not read in full. Whether it counts as tightening or loosening overall is a judgment; it does both. The 2026-11-19 interim final rule was read on the govinfo.gov host to about character 100,000 of about 222,000; it removes License Exceptions AIA and LPP and the model weights foreign direct product rule while keeping the advanced computing foreign direct product rule and the de minimis provisions, so the carried-over remaining entry on license exceptions and foreign direct product reach predates it. Whether the unread part adds Entity List entries is open.",
+  "updated_at": "2026-11-20"
 }

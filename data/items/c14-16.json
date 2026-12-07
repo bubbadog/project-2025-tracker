@@ -7,7 +7,7 @@
   "chapter": "14",
   "confidence": 80,
   "confidence_label": "high",
-  "confidence_reason": "Page 464 checked; the CY 2026 final rule was read on the Federal Register in earlier review and the CY 2027 final rule's front matter was read on the public inspection host, confirming the second-year removals, ASC additions, imaging extension and 2027-01-01 effective date; the end year of the phase-out is not stated in the text read. Implemented rests on the effective CY 2026 rule; the CY 2027 rule is final but not yet effective.",
+  "confidence_reason": "Prior confidence carried over: the refutation check changed only the redteam object, and its evidence (CY 2027 OPPS/ASC final rule on public inspection and the CMS fact sheet) was confirmed.",
   "durability": {
     "level": "medium",
     "why": "Annual payment rules can revise the phase-out schedule and site-neutral policy, and hospital groups oppose site-neutral cuts; no litigation was examined in this review."
@@ -49,10 +49,18 @@
     {
       "date": "2026-11-06",
       "note": "News sweep: the CY 2027 OPPS/ASC final rule (FR Doc. 2026-22739, published 2026-11-06) was added from the CMS fact sheet of 2026-11-04 on cms.gov and the public inspection copy: 637 services leave the inpatient-only list in CY 2027 as the second phase-out year and the equivalent rate extends to imaging without contrast at excepted off-campus departments. Stage implemented 70 unchanged pending independent review. Independent review on 2026-11-06 read the public inspection copy and the CMS fact sheet, corrected the rule designation to CMS-1850-FC with a 2027-01-01 effective date, added the 618 ASC additions, removed a null court status field, kept implemented 70 and confidence 80."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Refutation check of 2026-12-04 holds: no court stay, vacatur or rescission of the inpatient-only list phase-out, ASC expansion or site-neutral extension was found; the CY 2027 final rule takes effect 2027-01-01, a date not yet reached."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Independent review of 2026-12-04: confirmed on public-inspection.federalregister.gov the CY 2027 OPPS/ASC final rule (CMS-1850-FC, effective 2027-01-01) cited in the refutation check, which holds."
     }
   ],
   "id": "c14-16",
-  "last_checked": "2026-11-06",
+  "last_checked": "2026-12-04",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_rule",
@@ -63,42 +71,30 @@
   "progress": 70,
   "proposal": "The Mandate recommends that CMS eliminate the Medicare inpatient-only list, expand the ambulatory surgical center covered procedures list, and extend site-neutral payment so that Medicare pays the same for a service whether delivered in a physician office, clinic or hospital outpatient department.",
   "redteam": {
-    "date": "2026-10-22",
+    "date": "2026-12-04",
     "evidence": [
       {
-        "date": "2026-10-22",
-        "note": "27 results; no CY 2027 OPPS/ASC final rule and no notice delaying or reversing the CY 2026 phase-out.",
-        "source": "Federal Register API",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=inpatient+only+list&conditions[publication_date][gte]=2026-07-07"
+        "date": "2026-11-06",
+        "note": "CY 2027 OPPS/ASC final rule with comment period (FR Doc. 2026-22739); effective 2027-01-01, not yet reached.",
+        "source": "Office of the Federal Register",
+        "url": "https://public-inspection.federalregister.gov/2026-22739.pdf"
       },
       {
-        "date": "2026-10-22",
-        "note": "16 results; the CY 2027 final rule is not yet published; latest item is an unrelated 2026-10-20 proposed rule.",
-        "source": "Federal Register API",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=hospital+outpatient+prospective+payment&conditions[publication_date][gte]=2026-07-08"
+        "date": "2026-11-04",
+        "note": "CMS fact sheet confirms second-year inpatient-only list removals and ASC additions.",
+        "source": "Centers for Medicare & Medicaid Services",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/calendar-year-2027-hospital-outpatient-prospective-payment-system-opps-ambulatory-surgical-center-0"
       },
       {
-        "date": "2026-10-20",
-        "note": "Proposed rule on Part D cost sharing, MA provider directories and PBM rules; does not address the inpatient only list, ASC list or site-neutral payment in the portion read.",
-        "source": "Federal Register (CMS)",
-        "url": "https://www.federalregister.gov/documents/2026/10/20/2026-21420/medicare-program-implementation-of-sections-6219-6220-and-6224-of-the-consolidated-appropriations"
-      },
-      {
-        "date": "2026-10-22",
-        "note": "Part 419 versions dated 2025-11-25, 2026-01-01, 2026-08-04 and 2026-10-01; section 419.22 last amended 2026-01-01 and not removed.",
-        "source": "eCFR versioner",
-        "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-42?part=419"
-      },
-      {
-        "date": "2019-01-23",
-        "note": "Litigation search surfaced only the 2019 hospital suit over an earlier site-neutral policy; no suit against the CY 2026 rule found.",
-        "source": "Fierce Healthcare",
-        "url": "https://www.fiercehealthcare.com/payer/38-hospitals-sue-hhs-over-site-neutral-payment-policy"
+        "date": "2025-11-25",
+        "note": "CY 2026 final rule in effect since 2026-01-01; no court stay found.",
+        "source": "Federal Register",
+        "url": "https://www.federalregister.gov/documents/2025/11/25/2025-20907/medicare-program-hospital-outpatient-prospective-payment-and-ambulatory-surgical-center-payment"
       }
     ],
-    "note": "The CY 2026 OPPS/ASC rule remains in effect since 2026-01-01 with no court order, delay or rescission found. The CY 2027 final rule was not published as of 2026-10-22; the 2026-07-07 proposal stays a proposal.",
+    "note": "No injunction, vacatur or rescission was found. The CY 2027 rule's 2027-01-01 effective date has not been reached; the phase-out relies on annual rulemaking, so later rules could change it.",
     "verdict": "holds",
-    "what_was_tested": "Federal Register API for inpatient only list since 2026-07-07 and for hospital outpatient prospective payment since 2026-07-08 (CY 2027 OPPS final rule); eCFR versioner for 42 CFR part 419; two searches for litigation and for the CY 2027 final rule."
+    "what_was_tested": "Searched for hospital litigation, stays or congressional action against the inpatient-only list phase-out and the site-neutral policy; read the Federal Register API for inpatient only list documents after 2026-11-07 (only the CY 2027 final rule family returned) and confirmed the CY 2027 OPPS final rule (published 2026-11-06, effective 2027-01-01)."
   },
   "related_ids": [
     "c14-38"
@@ -111,16 +107,12 @@
   "requires_congress": "no",
   "research_agent": "N14",
   "review": {
-    "flags": [
-      "Rule designation: the public inspection copy reads CMS-1850-FC (final with comment period) while the fact sheet reads CMS-1850-F; the record uses FC.",
-      "Confirm the inpatient-only phase-out end year in rule text when the full document can be read.",
-      "court_status was null in the database copy and has been removed (no court event on the record)."
-    ],
+    "flags": [],
     "mandate_check": "verified",
     "mandate_note": "Page 464 (re-read in this review): regulations should advance site neutrality by eliminating the inpatient-only list and expanding the ASC covered procedures list, Medicare should pay the same for a service across office, clinic and hospital outpatient settings, and CMS should extend site-neutral payment to more settings. Earlier second review (2026-10-13) moved in_progress 55 to implemented 70 on the effective CY 2026 rule; its flag to confirm the 2029 end date in rule text remains open.",
     "model": "claude-opus",
-    "reviewed_at": "2026-11-06",
-    "reviewer": "independent reviewer (AI)",
+    "reviewed_at": "2026-12-04",
+    "reviewer": "independent AI reviewer",
     "second_review": {
       "balanced": false,
       "date": "2026-10-13",
@@ -131,14 +123,9 @@
     },
     "source_checks": [
       {
-        "note": "Front matter: CMS-1850-FC, RIN 0938-AV83, effective 2027-01-01, comments due 2027-01-04; 637 inpatient-only removals for CY 2027, 618 ASC additions, equivalent rate for imaging without contrast at excepted off-campus departments with a rural sole community hospital exemption. Supports implemented 70 (continuation of an operative policy; the new rule itself is not yet effective).",
+        "note": "CMS-1850-FC, scheduled for publication 2026-11-06, effective 2027-01-01; removes 637 services from the inpatient only list and adds 618 codes to the ASC list for CY 2027. Consistent with implemented 70 and redteam holds.",
         "result": "supports",
         "url": "https://public-inspection.federalregister.gov/2026-22739.pdf"
-      },
-      {
-        "note": "Fact sheet of 2026-11-04 (labelled CMS-1850-F): 637 removals in the second phase-out year, imaging extension with estimated first-year savings; no ASC count and no end year.",
-        "result": "partial",
-        "url": "https://www.cms.gov/newsroom/fact-sheets/calendar-year-2027-hospital-outpatient-prospective-payment-system-opps-ambulatory-surgical-center-0"
       }
     ]
   },
@@ -243,5 +230,5 @@
   "title": "Phase out the Medicare inpatient-only list and expand ASC and site-neutral payment",
   "tracked": true,
   "uncertainties": "Only about the first 100,000 characters of the CY 2027 proposed rule were read; the page text of the CY 2026 final rule was read to its end on 2026-10-23. A full-elimination date of 2029-01-01 for the inpatient-only list appears only in a rule summary by the American Society of Hematology (hematology.org), an unverified lead at low confidence; the final rule text on federalregister.gov, the CMS fact sheet of 2025-11-21 and the CY 2027 proposed rule (first 100,000 characters) state a three-year phase-out beginning with 285 services in CY 2026 but no end year, and (inference) a three-year schedule from CY 2026 would end around the start of 2029; the CMS fact sheet counts 289 procedures added to the ASC covered procedures list, where an earlier reading of the rule text gave 276, and does not say how that count relates to the 271 former inpatient-only codes it also lists as added; whether the full schedule is codified at 42 CFR 419.22 or set out only in preamble tables was not confirmed. The CY 2027 final rule was read in this review only through the CMS fact sheet of 2026-11-04 and the public inspection copy on public-inspection.federalregister.gov; the fact sheet does not state the number of ASC covered procedures added for CY 2027 or the year in which the list will be fully eliminated. An independent review on 2026-11-06 read the front matter of the public inspection copy (about the first 100,000 of 117,271 characters), which gives the rule as CMS-1850-FC with an effective date of 2027-01-01 and comments due 2027-01-04, and counts 618 codes added to the ASC covered procedures list; the fact sheet labels the rule CMS-1850-F. Neither source states the end year of the phase-out; a three-year schedule begun in CY 2026 would place the last removals in CY 2028 (inference). No litigation over the drug administration payment change was searched in this review.",
-  "updated_at": "2026-11-06"
+  "updated_at": "2026-12-04"
 }

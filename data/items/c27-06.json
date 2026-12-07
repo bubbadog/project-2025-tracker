@@ -6,7 +6,7 @@
   "chapter": "27",
   "confidence": 45,
   "confidence_label": "low",
-  "confidence_reason": "The Nasdaq notice was read on federalregister.gov in this review and the SEC office page by the researcher; office closures rest on news reports of web page removals and on absence of evidence.",
+  "confidence_reason": "Pages 830 and 832 were re-read and the Nasdaq board diversity repeal notice (90 FR 8554) was read on federalregister.gov in this review. Office closures rest on news reports of web page removals and on absence of evidence, and the GAO report noted in uncertainties was not opened in review.",
   "durability": {
     "level": "low",
     "why": "Removed web pages and staffing changes are administrative and reversible; the statute is unchanged."
@@ -32,10 +32,14 @@
     {
       "date": "2026-10-18",
       "note": "Independent review re-read the Nasdaq notice on federalregister.gov and added its operative-on-filing waiver and the 2025-02-04 effective date to the event and summary; the researcher read the SEC office page and ran a Federal Register check. No stage change (in_progress 25, partial); confidence 42 to 45."
+    },
+    {
+      "date": "2026-11-20",
+      "note": "2026-11-20 freshness check found no closure or repeal of the statutory offices; a GAO report on SEC personnel changes was noted in uncertainties. Independently reviewed the same day."
     }
   ],
   "id": "c27-06",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-11-20",
   "layer": 3,
   "match": "partial",
   "mechanism": "mixed",
@@ -61,29 +65,19 @@
   "restates_ids": [],
   "review": {
     "flags": [
-      "No stage change: in_progress 25, partial.",
-      "Close call: proposed 15 is defensible, since the only primary action is a court-driven SRO repeal and office closures rest on reports of web page removals."
+      "GAO-26-107813 statement in uncertainties not verified in review (no URL in the record).",
+      "Carried retrieval wording on the Federal Reserve page rephrased."
     ],
-    "mandate_check": "not_checked",
-    "mandate_note": "Chapter text not available in this run; the earlier review recorded: Page 830 (chapter introduction) recommends abolishing offices at financial regulators that promote DEI and eliminating rules requiring appointments by race, ethnicity, sex or sexual orientation; page 832 (Better Capital Markets, Congress bullets) asks Congress to bar securities regulators and SROs from discriminating. Paraphrase accurate.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "verified",
+    "mandate_note": "Page 830 asks that DEI offices at financial regulators be abolished and appointment rules based on race, ethnicity, sex or sexual orientation be eliminated; page 832 lists, under what Congress should do, a bar on securities regulators and SROs taking discriminatory actions. The proposal paraphrase matches.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-11-20",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "2026-10-18: Release No. 34-102281, filed 2025-01-21, notice dated 2025-01-24, published 2025-01-30 at 90 FR 8554 to 8555; repeals the board diversity listing requirement after a court vacated the SEC 2021 approval order; operative on filing with a 2025-02-04 effective date. An SRO action prompted by a court, so only partly matches the recommendation.",
+        "note": "SR-NASDAQ-2025-007 filed 2025-01-21, operative on filing, repeals the board diversity listing rule after a court vacated the SEC's 2021 approval order; aligns with eliminating such rules but follows a court ruling, consistent with in_progress 25 at low confidence.",
         "result": "partial",
         "url": "https://www.federalregister.gov/documents/2025/01/30/2025-01932/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate"
-      },
-      {
-        "note": "2026-10-18, per the researcher's read: the page presents the office as active; shows no abolition.",
-        "result": "does_not_support",
-        "url": "https://www.sec.gov/about/offices/omwi.htm"
-      },
-      {
-        "note": "2026-10-18, researcher query: one FDIC information collection renewal (2025-01-22), no rescission or closure; supports absence of an office closure.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Office+of+Minority+and+Women+Inclusion%22&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
       }
     ]
   },
@@ -172,6 +166,6 @@
   ],
   "title": "End DEI offices and race- or sex-based appointment rules at financial regulators and SROs",
   "tracked": true,
-  "uncertainties": "The Nasdaq notice (90 FR 8554) was re-read in this review on federalregister.gov; it does not name the vacating court or list the rule numbers. The SEC Office of Minority and Women Inclusion page was read on sec.gov by the researcher on 2026-10-18 and still presents the office as active, but it shows a 2017 modified date and cites FY 2023 materials, so its currency is unclear. The Federal Reserve OMWI page could not be fetched. The statutory basis (Dodd-Frank section 342) is from general knowledge. The Nasdaq repeal followed a court vacatur and reflects alignment, not an SEC policy choice, and the rule required board diversity or an explanation, close to but not the same as appointment rules by race or sex. Federal Register API searches since 2025-01-20 for Office of Minority and Women Inclusion found only an FDIC information collection renewal (2025-01-22). One web search for closures of financial regulator diversity offices returned only an undated CFPB diversity office story (not opened) and older materials. CFTC action beyond web page removal was not found, and web page removals rest on news reports.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "The Nasdaq notice (90 FR 8554) was re-read in this review on federalregister.gov; it does not name the vacating court or list the rule numbers. The SEC Office of Minority and Women Inclusion page was read on sec.gov by the researcher on 2026-10-18 and still presents the office as active, but it shows a 2017 modified date and cites FY 2023 materials, so its currency is unclear. The Federal Reserve OMWI page could not be opened on federalreserve.gov in that review. The statutory basis (Dodd-Frank section 342) is from general knowledge. The Nasdaq repeal followed a court vacatur and reflects alignment, not an SEC policy choice, and the rule required board diversity or an explanation, close to but not the same as appointment rules by race or sex. Federal Register API searches since 2025-01-20 for Office of Minority and Women Inclusion found only an FDIC information collection renewal (2025-01-22). One web search for closures of financial regulator diversity offices returned only an undated CFPB diversity office story (not opened) and older materials. CFTC action beyond web page removal was not found, and web page removals rest on news reports. In the 2026-11-20 review, a Federal Register search for Minority and Women Inclusion since 2025-02-01 returned 0 documents. A GAO report highlights page seen by the researcher (GAO-26-107813, March 2026, on SEC workforce reductions and personnel management changes) says the SEC removed references to diversity, equity and inclusion from its policies and procedures; it does not mention the Office of Minority and Women Inclusion, so it does not confirm closure of that office. A bill introduced 2026-06-11 (Rep. Nikema Williams) would expand the statutory offices to cover another category, per a secondary bill-tracking page treated as an unverified lead; it is in committee.",
+  "updated_at": "2026-11-20"
 }

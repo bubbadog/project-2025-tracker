@@ -6,7 +6,7 @@
   "chapter": "27",
   "confidence": 75,
   "confidence_label": "medium",
-  "confidence_reason": "The bill text and BILLSTATUS record were read on govinfo.gov; absence of an enacted change rests on a secondary Code publication and absence of a crowdfunding-specific bill on one search.",
+  "confidence_reason": "Page 831 was re-read and the H.R. 2777 status record was read on govinfo.gov in this review; the S. 1371 text and status were read on govinfo.gov earlier. Absence of an enacted change rests on a secondary Code publication and absence of a crowdfunding-specific bill on one search.",
   "durability": {
     "level": "high",
     "why": "A statute would be durable if enacted."
@@ -36,10 +36,14 @@
     {
       "date": "2026-10-28",
       "note": "On 2026-10-28 wording that described how documents were obtained was replaced with wording that names the host and the kind of copy read; no fact, source, stage or confidence changed. No change of stage or progress."
+    },
+    {
+      "date": "2026-11-20",
+      "note": "2026-11-20 freshness check added the House companion bill H.R. 2777 (govinfo.gov), also in committee with no action; stage unchanged. Independently reviewed the same day."
     }
   ],
   "id": "c27-16",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-11-20",
   "layer": 3,
   "match": "parallel",
   "mechanism": "legislation",
@@ -61,24 +65,18 @@
   "restates_ids": [],
   "review": {
     "flags": [
-      "No stage change: proposed 6, parallel.",
-      "Defensible alternative: not_started, since the only bill takes a different approach."
+      "Status observation (cosponsor count, no later action) moved from the timeline event to uncertainties; checks are not events."
     ],
-    "mandate_check": "not_checked",
-    "mandate_note": "Chapter text not available in this run; the earlier review recorded: Page 831, Entrepreneurial Capital Formation (Congress bullet): amend the IRC to disregard crowdfunding and Regulation A shareholders for the 100-shareholder S corporation limit. Paraphrase accurate.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "verified",
+    "mandate_note": "Page 831 asks for an Internal Revenue Code amendment to disregard crowdfunding and Regulation A shareholders for the 100-shareholder S corporation limit; the proposal paraphrase matches.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-11-20",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "2026-10-18: sponsor Sen. Boozman; introduced and referred to Finance 2025-04-09; cosponsor added 2025-09-09; latest action the referral. Supports a proposed stage.",
+        "note": "S-CAP Act of 2025 (Rep. J. French Hill), introduced and referred to Ways and Means 2025-04-09, 19 cosponsors, latest action the referral, record updated 2026-09-19, identical to S. 1371 per CRS. Consistent with proposed 6 (parallel, in committee).",
         "result": "supports",
-        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1371.xml"
-      },
-      {
-        "note": "2026-10-18, per the researcher's full read: raises the cap from 100 to 250 for taxable years after 2025-12-31; no crowdfunding or Regulation A exclusion, so only partly matches.",
-        "result": "partial",
-        "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1371is/html/BILLS-119s1371is.htm"
+        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2777.xml"
       }
     ]
   },
@@ -131,10 +129,17 @@
       "publisher": "GovInfo",
       "title": "S. 1371 bill status (BILLSTATUS XML)",
       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1371.xml"
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "primary",
+      "publisher": "govinfo.gov",
+      "title": "H.R. 2777 (119th Congress) bill status record",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2777.xml"
     }
   ],
   "stage": "proposed",
-  "status_summary": "S. 1371, the S-CAP Act of 2025 (Sen. Boozman, introduced 2025-04-09, referred to the Finance Committee), would raise the S corporation shareholder limit in IRC section 1361(b)(1)(A) from 100 to 250 for taxable years beginning after 2025; it does not mention crowdfunding or Regulation A shareholders, so it is a different approach to the same constraint. Its bill status record shows one cosponsor added on 2025-09-09 and no action after the referral. The section as published by Cornell's Legal Information Institute still sets the limit at 100 and lists no 2025 amendment.",
+  "status_summary": "S. 1371, the S-CAP Act of 2025 (Sen. Boozman, introduced 2025-04-09, referred to the Finance Committee), would raise the S corporation shareholder limit in IRC section 1361(b)(1)(A) from 100 to 250 for taxable years beginning after 2025; it does not mention crowdfunding or Regulation A shareholders, so it is a different approach to the same constraint. Its bill status record shows one cosponsor added on 2025-09-09 and no action after the referral. The section as published by Cornell's Legal Information Institute still sets the limit at 100 and lists no 2025 amendment. The House companion, H.R. 2777 (Rep. Hill), was introduced the same day, referred to Ways and Means, has 19 cosponsors, and shows no later action.",
   "timeline": [
     {
       "date": "2025-04-09",
@@ -142,10 +147,17 @@
       "kind": "primary",
       "source": "GovInfo",
       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1371is/html/BILLS-119s1371is.htm"
+    },
+    {
+      "date": "2025-04-09",
+      "event": "H.R. 2777, the S-CAP Act of 2025 (Rep. French Hill), the House companion of S. 1371, was introduced and referred to the Committee on Ways and Means; it raises the S corporation shareholder limit from 100 to 250 and does not mention crowdfunding or Regulation A.",
+      "kind": "primary",
+      "source": "govinfo.gov",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2777.xml"
     }
   ],
   "title": "Disregard crowdfunding and Regulation A holders in the S corporation shareholder limit",
   "tracked": true,
-  "uncertainties": "The S. 1371 BILLSTATUS record was read in this review on govinfo.gov (introduced and referred 2025-04-09, one cosponsor added 2025-09-09, no later action); the bill text was read by the researcher on govinfo.gov. Section 1361 text on the Legal Information Institute site may lag recent amendments, and no CRS or JCT summary of Public Law 119-21 was opened, so absence of a change in that law is not fully confirmed. One web search for a bill specific to crowdfunding or Regulation A shareholders returned only a 115th Congress bill (H.R. 531) and advocacy pages, so no 119th Congress bill of that kind was found; this is not proof none exists. congress.gov could not be opened in this review. Staging an introduced bill with a different approach as proposed parallel is a judgment call; not_started is defensible.",
-  "updated_at": "2026-10-28"
+  "uncertainties": "The S. 1371 BILLSTATUS record was read in this review on govinfo.gov (introduced and referred 2025-04-09, one cosponsor added 2025-09-09, no later action); the bill text was read by the researcher on govinfo.gov. Section 1361 text on the Legal Information Institute site may lag recent amendments, and no CRS or JCT summary of Public Law 119-21 was opened, so absence of a change in that law is not fully confirmed. One web search for a bill specific to crowdfunding or Regulation A shareholders returned only a 115th Congress bill (H.R. 531) and advocacy pages, so no 119th Congress bill of that kind was found; this is not proof none exists. congress.gov could not be opened in this review. Staging an introduced bill with a different approach as proposed parallel is a judgment call; not_started is defensible. The H.R. 2777 status record and text were read on govinfo.gov on 2026-11-20 (update date 2026-09-19); the text matches S. 1371 and does not mention crowdfunding or Regulation A. The S. 1371 status record (update date 2025-12-05) still shows no action after 2025-09-09. The H.R. 2777 status record lists 19 cosponsors, with additions dated as late as 2026-04-15, while its latest action field still shows the 2025-04-09 referral.",
+  "updated_at": "2026-11-20"
 }

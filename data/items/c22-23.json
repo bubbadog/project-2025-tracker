@@ -41,6 +41,10 @@
     {
       "date": "2026-10-23",
       "note": "News sweep and independent review on 2026-10-23 added the OCC final rule of 2026-10-23 implementing the GENIUS Act, read in part on federalregister.gov; not_started kept because the license remains single-purpose."
+    },
+    {
+      "date": "2026-12-07",
+      "note": "Link correction of 2026-12-07: 4 Federal Register API query link(s) in the review source checks were percent-encoded so they open as written; evidence, stage and confidence unchanged."
     }
   ],
   "id": "c22-23",
@@ -98,12 +102,12 @@
       {
         "note": "Systematic check 1: Agency comptroller-of-the-currency, 9 documents including National Bank Chartering (proposed 2026-01-12, final 2026-03-02), which clarifies that national banks limited to trust company operations may also conduct non-fiduciary activities. That widens activities for an existing limited charter but is not a new charter traded for higher equity or risk retention, so it is not treated as qualifying; the GENIUS Act proposal of 2026-03-02 is already recorded. checked 2026-10-18.",
         "result": "partial",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=\"national+bank\"+charter+\"equity\"+activities&conditions[publication_date][gte]=2025-01-20&conditions[agencies][]=comptroller-of-the-currency&per_page=20"
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22national+bank%22+charter+%22equity%22+activities&conditions[publication_date][gte]=2025-01-20&conditions[agencies][]=comptroller-of-the-currency&per_page=20"
       },
       {
         "note": "Systematic check 1: Phrase new charter financial, all agencies: 13 documents, mostly education charter-school grants and an OCC mutual-to-stock conversion collection; none creates a financial charter. Agency OCC proposed-rule search (charter): 10 documents (capital, CRA, licensing); none is a charter-for-capital trade. checked 2026-10-18.",
         "result": "does_not_support",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=\"new+charter\"+financial&conditions[publication_date][gte]=2025-01-20&per_page=20"
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22new+charter%22+financial&conditions[publication_date][gte]=2025-01-20&per_page=20"
       },
       {
         "note": "Systematic check 2: Reached the current Unified Agenda page (2026 Regulatory Plan edition, publication 202510); the agency listings sit behind a JavaScript dropdown and could not be read, so the Federal Register API was used as the fallback for proposed-rule and agenda notices. OCC and Board proposed-rule searches show chartering and capital proposals as described above. checked 2026-10-18.",
@@ -128,12 +132,12 @@
       {
         "note": "Reviewer re-check, 2026-10-18: phrase National Bank Chartering, OCC, since 2025-01-20: count 3, the proposal of 2026-01-12, its correction of 2026-01-14 and the final rule of 2026-03-02, which confirms that trust-limited national banks may conduct non-fiduciary activities; no new charter type and no higher equity or risk-retention condition, so it does not move the stage.",
         "result": "does_not_support",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=\"National+Bank+Chartering\"&conditions[publication_date][gte]=2025-01-20&conditions[agencies][]=comptroller-of-the-currency&per_page=20"
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22National+Bank+Chartering%22&conditions[publication_date][gte]=2025-01-20&conditions[agencies][]=comptroller-of-the-currency&per_page=20"
       },
       {
         "note": "Reviewer re-check, 2026-10-18: researcher's OCC query re-run: count 10, capital, leverage, CRA, GENIUS Act, licensing-manual and unsafe-practice items; none creates a charter traded for higher equity.",
         "result": "does_not_support",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=\"national+bank\"+charter+\"equity\"+activities&conditions[publication_date][gte]=2025-01-20&conditions[agencies][]=comptroller-of-the-currency&per_page=20"
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22national+bank%22+charter+%22equity%22+activities&conditions[publication_date][gte]=2025-01-20&conditions[agencies][]=comptroller-of-the-currency&per_page=20"
       },
       {
         "date": "2026-10-19",
@@ -265,5 +269,5 @@
   "title": "Create new financial charters with fewer activity limits for higher equity standards",
   "tracked": true,
   "uncertainties": "No charter that removes activity restrictions in return for higher equity or risk retention was found. The GENIUS Act and the OCC's 2026 proposal create a narrow stablecoin license, and the March 2026 OCC chartering rule widens activity for trust-limited national banks without a capital trade; both are treated as adjacent. The OCC newsroom could not be read, and reported conditional trust charter approvals of 2025-12-12 were not confirmed from the OCC. The Unified Agenda rule lists on reginfo.gov for Treasury (including the OCC), the FDIC and the NCUA (headed 'Agency Rule List - 2026') list licensing and de novo chartering procedure changes and no new charter type. Checked systematically on 2026-10-19. The OCC final rule of 2026-10-23 was read on the Federal Register only in part: the preamble confirms sections on permitted activities, prohibited activities and capital, but the regulatory text of those sections fell beyond the portion read, so the claim that the final rule keeps issuers to stablecoin activities rests on the proposal and the preamble.",
-  "updated_at": "2026-10-23"
+  "updated_at": "2026-12-07"
 }

@@ -5,9 +5,9 @@
     "Statutory text governs WIC contract bidding."
   ],
   "chapter": "10",
-  "confidence": 80,
-  "confidence_label": "high",
-  "confidence_reason": "The stage-deciding documents were fetched and read in review on 2026-10-18: the FDA request for information on the Federal Register (a notice with six questions, no proposal, Operation Stork Speed dated 2025-03-18, last comprehensive review 1998) and the GovInfo bill status for H.R. 5759 (introduction and referral on 2025-10-14 as the only actions). The USDA correcting amendment and the GAO report were read by the researcher; the trade report on a planned FDA rule was not re-opened, and the FDA Operation Stork Speed page and the FNS rebate-extension page were not read.",
+  "confidence": 76,
+  "confidence_label": "medium",
+  "confidence_reason": "Chapter text checked; the proposed rule's existence, date and abstract were confirmed in a Federal Register API listing and its content in a law-firm summary, but the rule text itself could not be opened, so the record is medium.",
   "durability": {
     "level": "medium",
     "why": "Statutory change to bidding would be durable, but the agency steps so far are reviews and proposals."
@@ -24,7 +24,7 @@
     },
     {
       "date": "2026-10-12",
-      "note": "Independent review: all sources fetched; Operation Stork Speed date confirmed through the FDA request for information; Federal Register search found no FDA nutrient proposal; stage changed from in_progress 20 to proposed 15."
+      "note": "Independent review: all sources read; Operation Stork Speed date confirmed through the FDA request for information; Federal Register search found no FDA nutrient proposal; stage changed from in_progress 20 to proposed 15."
     },
     {
       "date": "2026-10-12",
@@ -37,10 +37,18 @@
     {
       "date": "2026-10-18",
       "note": "Primary-source lift with independent AI review: Proposed 15 confirmed against the FDA request for information and the H.R. 5759 bill status; trade-report timeline row kept out; confidence 70 to 80."
+    },
+    {
+      "date": "2026-12-01",
+      "note": "2026-12-01 freshness check: FDA proposed rule on infant formula nutrient requirements published 2026-11-02 (Federal Register API listing; content per law-firm summary). H.R. 5759 unchanged. No USDA bidding change found."
+    },
+    {
+      "date": "2026-12-01",
+      "note": "Independent review: confirmed the FDA infant formula nutrient proposed rule of 2026-11-02 through a Federal Register API listing and a law-firm alert; stage proposed kept, progress set to 18 (formula half only), labeling wording corrected."
     }
   ],
   "id": "c10-10",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-01",
   "layer": 3,
   "match": "partial",
   "mechanism": "mixed",
@@ -49,7 +57,7 @@
     302
   ],
   "position": "Reform WIC",
-  "progress": 15,
+  "progress": 18,
   "proposal": "The Mandate recommends that WIC infant formula competitive bidding for state rebate contracts, under which states approve one brand, be regulated so that it does not unintentionally create monopolies, given that WIC buys about half of baby formula. It also calls for re-evaluating formula labeling rules and other regulations that unnecessarily delay the manufacture and sale of baby formula.",
   "related_ids": [
     "c10-02",
@@ -64,66 +72,29 @@
   "research_agent": "N10",
   "review": {
     "flags": [
-      "Timeline row for the 2026-03-24 trade report removed by the researcher and kept out: it reports a planned proposal, which is an announcement that a proposal is coming, not a government action; the fact remains in status_summary with its news source cited.",
-      "H.R. 5759 timeline row re-sourced to GovInfo bill status, confirmed in review (one cosponsor, latest action 2025-10-14 referral, record updated 2026-06-11).",
-      "Stage kept at proposed 15; the defensible alternative is in_progress 25 if the FDA nutrient review is treated as a formally underway proceeding, but a request for information changes nothing operative.",
-      "Confidence raised from 70 to 80 because the deciding documents were fetched and read in full."
+      "Progress corrected 20 to 18: proposed rule covers only the formula-regulation half.",
+      "Labeling sentence in status_summary corrected to match the Federal Register abstract."
     ],
     "mandate_check": "verified",
-    "mandate_note": "Pages 301 to 302 (Reform WIC) confirmed for both bullets.",
+    "mandate_note": "Pages 301 to 302 (USDA chapter) ask that WIC formula bidding not create single-brand monopolies and that formula labeling and other rules delaying manufacture and sale be re-evaluated; the paraphrase matches.",
     "model": "Claude Opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "V2",
+    "reviewed_at": "2026-12-01",
+    "reviewer": "R1201",
     "source_checks": [
       {
-        "note": "Report 2025-01-14; $1.6 billion FY2023 rebates; 19.3 percent of caseload; two manufacturers hold nearly all contracts; no formal recommendations.",
+        "note": "Lists proposed rule 2026-22273, published 2026-11-02 by FDA; abstract confirms a phased nutrient proposal with unit and labeling changes; supports proposed.",
         "result": "supports",
-        "url": "https://files.gao.gov/reports/GAO-25-106503/index.html"
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=infant+formula+nutrient&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-25"
       },
       {
-        "note": "2025-05-13 release; says Operation Stork Speed launched in March 2025; encourages labeling clarity but no rule.",
+        "note": "Alert of 2026-11-05: first of three proposals, 8 of 30 nutrients, iodine, vitamin A, vitamin D and manganese changed, four reaffirmed, comments to 2027-03-02.",
         "result": "supports",
-        "url": "https://www.hhs.gov/press-room/fda-review-infant-formula-nutrients-operation-stork-speed.html"
+        "url": "https://www.cov.com/en/news-and-insights/insights/2026/11/fda-proposes-first-updates-to-infant-formula-nutrient-requirements-in-over-30-years"
       },
       {
-        "note": "RFI 2025-08419, comments to 2025-09-11; background dates Operation Stork Speed to 2025-03-18; no labeling content.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2025/05/14/2025-08419/infant-formula-nutrient-requirements-request-for-information"
-      },
-      {
-        "note": "Introduced 2025-10-14 by Rep. Stefanik with Rep. Turner; two-manufacturer bidding.",
-        "result": "supports",
-        "url": "https://www.congress.gov/119/bills/hr5759/BILLS-119hr5759ih.htm"
-      },
-      {
-        "note": "Confirms bill number and date; only the introduced version listed (added in review).",
-        "result": "partial",
-        "url": "https://www.govinfo.gov/app/details/BILLS-119hr5759ih"
-      },
-      {
-        "note": "Correcting amendment restoring bid-evaluation text; FNS expects no policy change.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2025/12/17/2025-23089/special-supplemental-nutrition-program-for-women-infants-and-children-wic-implementation-of-the"
-      },
-      {
-        "note": "2026-03-24; FDA aims to propose a nutrient rule later in 2026 (paywalled after opening).",
-        "result": "supports",
-        "url": "https://news.bgov.com/health-law-and-business/fda-to-propose-new-infant-formula-nutrients-rule-this-year"
-      },
-      {
-        "note": "Notice, request for information, 90 FR 20475, published 2025-05-14, comments due 2025-09-11; no rule proposed. Checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents/2025-08419.json"
-      },
-      {
-        "note": "Background says HHS and FDA announced Operation Stork Speed on 2025-03-18 and that the last comprehensive nutrient review was in 1998; no labeling content; responses to inform what actions, if any, to take. Checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2025/05/14/2025-08419/infant-formula-nutrient-requirements-request-for-information"
-      },
-      {
-        "note": "H.R. 5759, INFANT Act of 2025, introduced 2025-10-14, one cosponsor, referred to Education and Workforce on 2025-10-14; no later action; record updated 2026-06-11. Checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5759.xml"
+        "note": "The document page and its API record could not be opened in this review; the listing confirms the document.",
+        "result": "unreachable",
+        "url": "https://www.federalregister.gov/documents/2026/11/02/2026-22273/infant-formula-nutrient-requirements"
       }
     ]
   },
@@ -212,10 +183,24 @@
       "publisher": "Bloomberg Government",
       "title": "FDA to Propose New Infant Formula Nutrients Rule This Year",
       "url": "https://news.bgov.com/health-law-and-business/fda-to-propose-new-infant-formula-nutrients-rule-this-year"
+    },
+    {
+      "date": "2026-11-02",
+      "kind": "primary",
+      "publisher": "Federal Register (FDA)",
+      "title": "Infant Formula Nutrient Requirements (proposed rule)",
+      "url": "https://www.federalregister.gov/documents/2026/11/02/2026-22273/infant-formula-nutrient-requirements"
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "news",
+      "publisher": "Covington & Burling (law firm)",
+      "title": "FDA Proposes First Updates to Infant Formula Nutrient Requirements in Over 30 Years",
+      "url": "https://www.cov.com/en/news-and-insights/insights/2026/11/fda-proposes-first-updates-to-infant-formula-nutrient-requirements-in-over-30-years"
     }
   ],
   "stage": "proposed",
-  "status_summary": "On the formula-regulation side, HHS and FDA announced Operation Stork Speed on 2025-03-18, and FDA opened its first comprehensive review of infant formula nutrient requirements since 1998 with a request for information published 2025-05-14; a trade report of 2026-03-24 said FDA aims to propose a revised nutrient rule later in 2026, and no such proposal appeared in a Federal Register search through 2026-10-12. No FDA action on formula labeling or on rules that delay manufacture and sale was found. On the WIC bidding side, no USDA rule or guidance changing the single-supplier rebate model was found; USDA published only a correcting amendment (2025-12-17) restoring omitted bid-evaluation text of a 2023 rule, and said it expects no policy change. H.R. 5759 (introduced 2025-10-14) would have states select two lowest-price manufacturers, one primary and one secondary; the GovInfo bill status shows referral to Education and Workforce on 2025-10-14 as the only action. Because the steps found are a review, a planned proposal and an introduced bill, the stage is proposed.",
+  "status_summary": "On the formula-regulation side, HHS and FDA announced Operation Stork Speed on 2025-03-18, and FDA opened its first comprehensive review of infant formula nutrient requirements since 1998 with a request for information published 2025-05-14; a trade report of 2026-03-24 said FDA aims to propose a revised nutrient rule later in 2026, and FDA published that proposed rule on 2026-11-02 (first of a phased set, covering eight of 30 required nutrients, with a comment deadline of 2027-03-02 as described by a law firm). The proposal also revises required labeling, including new units for vitamins A and D, and asks for information on manufacturing and feasibility challenges (per the Federal Register abstract and the law firm); no other FDA action on formula labeling or on rules that delay manufacture and sale was found. On the WIC bidding side, no USDA rule or guidance changing the single-supplier rebate model was found; USDA published only a correcting amendment (2025-12-17) restoring omitted bid-evaluation text of a 2023 rule, and said it expects no policy change. H.R. 5759 (introduced 2025-10-14) would have states select two lowest-price manufacturers, one primary and one secondary; the GovInfo bill status shows referral to Education and Workforce on 2025-10-14 as the only action. Because the steps found are a review, a proposed rule and an introduced bill, none operative, the stage remains proposed.",
   "timeline": [
     {
       "date": "2025-01-14",
@@ -258,10 +243,17 @@
       "kind": "primary",
       "source": "Federal Register (USDA FNS)",
       "url": "https://www.federalregister.gov/documents/2025/12/17/2025-23089/special-supplemental-nutrition-program-for-women-infants-and-children-wic-implementation-of-the"
+    },
+    {
+      "date": "2026-11-02",
+      "event": "FDA published the proposed rule Infant Formula Nutrient Requirements (21 CFR parts 107 and 184; document 2026-22273), the first of a phased set of proposals; as described by a law firm, it would change minimum or maximum levels for iodine, vitamin A, vitamin D and manganese, reaffirm four other nutrients, and take comments to 2027-03-02.",
+      "kind": "primary",
+      "source": "Federal Register (FDA)",
+      "url": "https://www.federalregister.gov/documents/2026/11/02/2026-22273/infant-formula-nutrient-requirements"
     }
   ],
   "title": "Reform WIC infant formula bidding and re-evaluate formula regulations",
   "tracked": true,
-  "uncertainties": "The Operation Stork Speed launch date of 2025-03-18 is taken from the background of FDA's 2025-05-14 request for information, which was read in this run; the March 2025 announcement itself was not fetched. H.R. 5759 bill status was read on GovInfo (latest action 2025-10-14, referral). The 2026-03-24 trade report that FDA aims to propose a nutrient rule in 2026 is a news item, not a government action, so it is kept out of the timeline; it was not re-opened. A Federal Register API search of FDA documents mentioning infant formula since 2025-01-20 found only the 2025-05-14 request for information, information collection notices (2026-07-17 and 2026-10-14), and a 2026-05-22 notice on protein efficiency ratio rat bioassay guidance for new formulas (not opened in this run); no FDA nutrient proposed or final rule appeared through 2026-10-14. A search of USDA Food and Nutrition Service documents found only the 2025-12-17 correcting amendment. The FDA Operation Stork Speed page could not be read (rate limited) and the FNS page on rebate contract extensions was not read, so non-Federal Register FDA or USDA steps are not excluded. The Mandate's monopoly concern is addressed by H.R. 5759 only in part, since it keeps a primary award.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "The Operation Stork Speed launch date of 2025-03-18 is taken from the background of FDA's 2025-05-14 request for information, which was read in this run; the March 2025 announcement itself was not opened. H.R. 5759 bill status was read on GovInfo (latest action 2025-10-14, referral). The 2026-03-24 trade report that FDA aims to propose a nutrient rule in 2026 is a news item, not a government action, so it is kept out of the timeline; it was not re-opened. A Federal Register API search of FDA documents mentioning infant formula since 2025-01-20 found only the 2025-05-14 request for information, information collection notices (2026-07-17 and 2026-10-14), and a 2026-05-22 notice on protein efficiency ratio rat bioassay guidance for new formulas (not opened in this run); no FDA nutrient proposed or final rule appeared through 2026-10-14. A search of USDA Food and Nutrition Service documents found only the 2025-12-17 correcting amendment. The FDA Operation Stork Speed page could not be opened on fda.gov in this review and the FNS page on rebate contract extensions was not read, so non-Federal Register FDA or USDA steps are not excluded. The Mandate's monopoly concern is addressed by H.R. 5759 only in part, since it keeps a primary award. The 2026-11-02 proposed rule appeared in a Federal Register API listing (document 2026-22273), but its page could not be opened on federalregister.gov in this review, so its content rests on a law-firm summary (Covington, 2026-11-05) that gives no Federal Register page citation, together with the Federal Register abstract read in an API listing (changes to levels for four nutrients, unit changes, a changed permitted source for one nutrient, revised labeling, and four nutrients found appropriate). H.R. 5759 bill status was re-read on GovInfo in this review: latest action remains the 2025-10-14 referral with one cosponsor. A Federal Register API search of USDA documents on WIC and infant formula rebates since 2026-01-01 found only a 2026-11-06 final rule on WIC online ordering and transactions, which was not opened and is not treated as bearing on formula bidding. Independent review set progress at 18 rather than 20 (inference): the proposed rule advances only the formula-regulation half, while the WIC bidding half, the main subject of the passage, has only an introduced bill.",
+  "updated_at": "2026-12-01"
 }

@@ -6,7 +6,7 @@
   "chapter": "11",
   "confidence": 84,
   "confidence_label": "high",
-  "confidence_reason": "Text checked; GEN-25-03, the GEN-22-11 page and the 2026 proposed rule were fetched and read on primary hosts.",
+  "confidence_reason": "Chapter text checked; the final rule's publication was confirmed in a Federal Register API listing and its effective and early implementation dates in the public inspection copy read in this review, while the stage rests on GEN-25-03 read on a primary host in an earlier review.",
   "durability": {
     "level": "medium",
     "why": "Dear Colleague letters are revocable guidance, but a final rule would carry more weight; the proposed rule is not yet final."
@@ -32,10 +32,18 @@
     {
       "date": "2026-10-22",
       "note": "Refutation check on 2026-10-22 found GEN-25-03 still superseding GEN-22-10 and GEN-22-11 and the GEN-22-11 page still marked historical, with no final accreditation rule and still no sign of the 2022-07-19 accreditor letter being withdrawn; Federal Register API, Partner Connect pages and two searches."
+    },
+    {
+      "date": "2026-12-01",
+      "note": "Refutation check 2026-12-01: no reversal found; final accreditation rule published 2026-10-30 (effective 2027-07-01) added to the timeline. Verdict holds; redteam entry replaced."
+    },
+    {
+      "date": "2026-12-01",
+      "note": "Independent review: verified the 2026-10-30 final accreditation rule and its 2027-07-01 effective date; fixed wording in the new event, remaining items and red-team evidence; implemented 70 unchanged."
     }
   ],
   "id": "c11-25",
-  "last_checked": "2026-10-22",
+  "last_checked": "2026-12-01",
   "layer": 3,
   "match": "partial",
   "mechanism": "agency_action",
@@ -46,83 +54,65 @@
   "progress": 70,
   "proposal": "The Mandate recommends that the next Administration rescind Dear Colleague Letters GEN 22-11 and GEN 22-10 and the Department's letters to accreditation agencies dated July 19, 2022, which it describes as attempts to undercut Florida's SB 7044, a state law giving universities more flexibility on accreditation (p. 332).",
   "redteam": {
-    "date": "2026-10-22",
+    "date": "2026-12-01",
     "evidence": [
       {
-        "date": "2026-10-22",
-        "note": "58 results on page 1 (newest first), none an Education Department final accreditation rule or withdrawal notice; the 2026-08-20 NPRM remains the latest Education action found.",
+        "date": "2026-12-01",
+        "note": "Lists the final rule 2026-22174 (2026-10-30) following the 2026-08-20 proposal; no reinstatement of the 2022 letters.",
         "source": "Federal Register API",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=accrediting+agencies&conditions[publication_date][gte]=2026-08-20"
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=accrediting+agencies&conditions%5Bpublication_date%5D%5Bgte%5D=2026-08-20"
       },
       {
-        "date": "2025-05-01",
-        "note": "GEN-25-03 still published and still states that it supersedes GEN-22-10 and GEN-22-11; no later revision noted.",
-        "source": "Federal Student Aid Partner Connect",
-        "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2025-04-30/changes-approval-process-changing-accrediting-agencies"
+        "date": "2026-10-30",
+        "note": "Final rule revises 34 CFR 600.11; effective 2027-07-01, early opt-in from 2027-01-01; no mention of GEN-22-10, GEN-22-11 or GEN-25-03 in the portion read.",
+        "source": "Federal Register",
+        "url": "https://public-inspection.federalregister.gov/2026-22174.pdf"
       },
       {
-        "date": "2026-10-22",
-        "note": "GEN-22-11 page still carries a banner that it is maintained for historical purposes and is not currently applicable; the page does not mention the letter to accreditors.",
-        "source": "Federal Student Aid Partner Connect",
-        "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2022-07-19/procedures-institutions-seeking-approval-request-change-or-add-accrediting-agencies-updated-sept-26-2022"
-      },
-      {
-        "date": "2026-08-01",
-        "note": "Search for a final accreditation rule returned only NPRM-stage commentary (month only); no final rule found.",
-        "source": "Foley Hoag",
-        "url": "https://www.foleyhoag.com/news-and-insights/publications/alerts-and-updates/2026/august/u-s-department-of-education-proposes-sweeping-overhaul-of-higher-education-accreditation-system/"
-      },
-      {
-        "date": "2022-08-22",
-        "note": "Search for rescission of the 2022-07-19 accreditor letter found only 2022 commentary; no withdrawal notice located.",
-        "source": "Faegre Drinker",
-        "url": "https://www.faegredrinker.com/en/insights/publications/2022/8/us-department-of-education-issues-three-accreditation-guidance-documents"
+        "date": "2026-11-01",
+        "note": "Law firm summary (month only, November 2026): institutions need not obtain approval to change accreditors; no lawsuit reported.",
+        "source": "Duane Morris",
+        "url": "https://www.duanemorris.com/alerts/competition_quality_control_department_education_remakes_accreditation_1126.html"
       }
     ],
-    "note": "The two Dear Colleague letters remain superseded and GEN-22-11 remains marked historical. Withdrawal of the 2022-07-19 letter to accrediting agencies was again not found, so the known open point stands. No final rule yet.",
+    "note": "The 2026-10-30 final rule continues the direction of GEN-25-03 and takes effect 2027-07-01; nothing reinstates the 2022 letters. Implemented 70 holds.",
     "verdict": "holds",
-    "what_was_tested": "Federal Register API for accrediting agencies since 2026-08-20 (any final rule or withdrawal); re-fetch of GEN-25-03 and GEN-22-11 pages; two searches on withdrawal of the 2022-07-19 accreditor letter and on a final accreditation rule."
+    "what_was_tested": "Whether any rescission, reinstatement or superseding rule undid GEN-25-03's replacement of GEN-22-10 and GEN-22-11 after 2026-08-20."
   },
   "related_ids": [
     "c11-10"
   ],
   "remaining": [
     "Confirm withdrawal of the 2022-07-19 letter to institutional accrediting agencies on voluntary membership (p. 332)",
-    "Finalize the 2026 proposed rule if the Administration intends to replace the 2022 guidance by regulation"
+    "The 2026-10-30 final rule takes effect 2027-07-01 (early implementation permitted from 2027-01-01)."
   ],
   "requires_congress": "no",
   "research_agent": "R11",
   "restates_ids": [],
   "review": {
     "flags": [
-      "Judgment call: in_progress 55 would also be defensible because the 2022 letter to accreditors is not shown withdrawn; implemented 70 is kept because the two Dear Colleague letters that set the operative policy are superseded and the replacement treats state-mandated changes as reasonable cause.",
-      "Changed est_completion from 2026-H2 to unknown, since no step on the remaining letter was found."
+      "Red-team evidence URL re-encoded and month-only date normalized; remaining item reworded; early implementation wording aligned with the rule."
     ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 332 recommends rescinding GEN 22-10, GEN 22-11 and the 2022-07-19 letters to accrediting agencies, which it presents as efforts to undercut Florida SB 7044.",
+    "mandate_check": "verified",
+    "mandate_note": "Page 332 (Education chapter) asks for rescission of Dear Colleague Letters GEN 22-10 and GEN 22-11 and the 2022-07-19 letters to accreditors, framed around Florida's SB 7044; the paraphrase matches.",
     "model": "Claude Opus",
-    "reviewed_at": "2026-10-15",
-    "reviewer": "Y2",
+    "reviewed_at": "2026-12-01",
+    "reviewer": "R1201",
     "source_checks": [
       {
-        "note": "Published 2025-05-01; states twice that it supersedes GEN-22-10 and GEN-22-11; state-required changes count as reasonable cause; 30-day deemed approval; silent on the letter to accreditors. Checked 2026-10-15.",
+        "note": "Lists final rule 2026-22174, Accreditation, Innovation, and Modernization, published 2026-10-30.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=accrediting+agencies&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-25"
+      },
+      {
+        "note": "DATES: effective 2027-07-01, all sections designated for early implementation from 2027-01-01; no mention of the GEN letters in the portion read.",
+        "result": "supports",
+        "url": "https://public-inspection.federalregister.gov/2026-22174.pdf"
+      },
+      {
+        "note": "GEN-25-03 supersedes GEN-22-10 and GEN-22-11 (read in an earlier review); stage-deciding for implemented.",
         "result": "supports",
         "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2025-04-30/changes-approval-process-changing-accrediting-agencies"
-      },
-      {
-        "note": "Page is GEN-22-11; banner says maintained for historical purposes only and not currently applicable. Checked 2026-10-15.",
-        "result": "supports",
-        "url": "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2022-07-19/procedures-institutions-seeking-approval-request-change-or-add-accrediting-agencies-updated-sept-26-2022"
-      },
-      {
-        "note": "Identifies the three 2022 documents: GEN-22-11 (process), GEN-22-10 (reasonable-cause factors), and a letter to accreditors on voluntary membership tied to SB 7044. Checked 2026-10-15.",
-        "result": "supports",
-        "url": "https://www.faegredrinker.com/en/insights/publications/2022/8/us-department-of-education-issues-three-accreditation-guidance-documents"
-      },
-      {
-        "note": "91 FR 53940, 2026-08-20, comments closed 2026-09-21; proposed 600.11 presumes reasonable cause with four exclusions; no mention of the 2022 letters in the text read. Checked 2026-10-15.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2026/08/20/2026-17001/accreditation-innovation-and-modernization-the-secretarys-recognition-of-accrediting-agencies"
       }
     ]
   },
@@ -189,10 +179,17 @@
       "publisher": "Faegre Drinker",
       "title": "U.S. Department of Education Issues Three Accreditation Guidance Documents",
       "url": "https://www.faegredrinker.com/en/insights/publications/2022/8/us-department-of-education-issues-three-accreditation-guidance-documents"
+    },
+    {
+      "date": "2026-10-30",
+      "kind": "primary",
+      "publisher": "Federal Register",
+      "title": "Accreditation, Innovation, and Modernization: The Secretary's Recognition of Accrediting Agencies; Institutional Eligibility Under the Higher Education Act of 1965, as Amended; Student Assistance General Provisions (final rule, document 2026-22174)",
+      "url": "https://public-inspection.federalregister.gov/2026-22174.pdf"
     }
   ],
   "stage": "implemented",
-  "status_summary": "Dear Colleague Letter GEN-25-03, published on the Federal Student Aid Partner Connect site on 2025-05-01, states that it supersedes GEN-22-10 and GEN-22-11 and sets a new process for changing accrediting agencies, including a finding of reasonable cause when state law requires a public institution to change accreditors and deemed approval after 30 days. The GEN-22-11 page now carries a banner saying it is maintained for historical purposes only and is not currently applicable. A proposed rule published on 2026-08-20 (91 FR 53940) would treat cause for a change as reasonable unless it is sought to evade federal requirements or avoid enforcement. No withdrawal of the 2022-07-19 letter to accrediting agencies on voluntary membership was found.",
+  "status_summary": "Dear Colleague Letter GEN-25-03, published on the Federal Student Aid Partner Connect site on 2025-05-01, states that it supersedes GEN-22-10 and GEN-22-11 and sets a new process for changing accrediting agencies, including a finding of reasonable cause when state law requires a public institution to change accreditors and deemed approval after 30 days. The GEN-22-11 page now carries a banner saying it is maintained for historical purposes only and is not currently applicable. A proposed rule published on 2026-08-20 (91 FR 53940) was finalized on 2026-10-30 (document 2026-22174), effective 2027-07-01, treating cause for a change as reasonable unless an exception applies; until then GEN-25-03 remains the operative process. No withdrawal of the 2022-07-19 letter to accrediting agencies on voluntary membership was found.",
   "timeline": [
     {
       "date": "2025-05-01",
@@ -207,10 +204,17 @@
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.federalregister.gov/documents/2026/08/20/2026-17001/accreditation-innovation-and-modernization-the-secretarys-recognition-of-accrediting-agencies"
+    },
+    {
+      "date": "2026-10-30",
+      "event": "The Department published the final rule Accreditation, Innovation, and Modernization (document 2026-22174); amended 34 CFR 600.11 makes cause for changing accreditors reasonable unless an exception applies; the rule takes effect 2027-07-01, with all sections designated for early implementation from 2027-01-01.",
+      "kind": "primary",
+      "source": "Federal Register",
+      "url": "https://public-inspection.federalregister.gov/2026-22174.pdf"
     }
   ],
   "title": "Rescind Dear Colleague Letters GEN 22-10 and 22-11 and the 2022 letters to accreditors",
   "tracked": true,
-  "uncertainties": "The GEN-25-03 page URL carries 2025-04-30 while the page prints 2025-05-01; the printed date is used. The 2022 page read is GEN-22-11 (confirmed on its own page); the GEN-22-10 page was not opened, so its banner status is inferred from the supersession statement in GEN-25-03. GEN-25-03 does not mention the 2022-07-19 letter to accrediting agencies on voluntary membership, and the 2026 proposed rule discusses voluntary membership in its section 602.13 and 602.15 proposals without naming the 2022 letter, in the portion read. Searches: fsapartners.ed.gov and federalregister.gov terms on the GEN letters and the accreditation proposed rule (researcher); one search on withdrawal of the July 2022 letter to accreditors (reviewer), which returned only 2022 commentary and Florida litigation filings. Accreditation reform generally is in c11-10.",
-  "updated_at": "2026-10-22"
+  "uncertainties": "The GEN-25-03 page URL carries 2025-04-30 while the page prints 2025-05-01; the printed date is used. The 2022 page read is GEN-22-11 (confirmed on its own page); the GEN-22-10 page was not opened, so its banner status is inferred from the supersession statement in GEN-25-03. GEN-25-03 does not mention the 2022-07-19 letter to accrediting agencies on voluntary membership, and the 2026 proposed rule discusses voluntary membership in its section 602.13 and 602.15 proposals without naming the 2022 letter, in the portion read. Searches: fsapartners.ed.gov and federalregister.gov terms on the GEN letters and the accreditation proposed rule (researcher); one search on withdrawal of the July 2022 letter to accreditors (reviewer), which returned only 2022 commentary and Florida litigation filings. Accreditation reform generally is in c11-10. Refutation check 2026-12-01: the final rule was read as a Federal Register public inspection PDF (first 100,000 characters); it was not confirmed whether it or the Department formally rescinds the DCLs or the 2022 letter to accreditors.",
+  "updated_at": "2026-12-01"
 }

@@ -7,7 +7,7 @@
   "chapter": "13",
   "confidence": 85,
   "confidence_label": "high",
-  "confidence_reason": "The stage-deciding proposed rule (FR doc 2025-18431) was read in full from the Federal Register raw text, including the proposed 702.39(f)(2) text on engineering and administrative controls and protective equipment, and a Federal Register API title search found no final rule. The Unified Agenda entry for the final rule and the Latham and Watkins timing claim were not re-read.",
+  "confidence_reason": "The reginfo.gov page for RIN 2070-AL27 was read in review and shows the final rule received by OIRA on 2026-11-04 with review pending; the deciding 2025-09-23 proposal was read in full earlier and Federal Register API searches found no published final rule. The content of the draft final rule is known only from a law-firm summary.",
   "durability": {
     "level": "medium",
     "why": "A final rule would be reviewable in court and reversible by later rulemaking."
@@ -37,10 +37,14 @@
     {
       "date": "2026-10-18",
       "note": "Primary-source lift with independent AI review: Proposed rule read in full and no final rule found; stage proposed 20 confirmed and confidence raised to high."
+    },
+    {
+      "date": "2026-11-27",
+      "note": "Added the 2026-11-04 receipt of the final procedures rule (RIN 2070-AL27) for OIRA review, read on reginfo.gov, and a Bergeson and Campbell summary of the draft; stage stays proposed at 20 because no final rule has been published in the Federal Register."
     }
   ],
   "id": "c13-18",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-11-27",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_rule",
@@ -66,13 +70,17 @@
     "flags": [
       "Confirmed proposed 20; the protective equipment element now rests on the primary text rather than a law firm summary.",
       "Confidence raised to high 85 on a full read of the deciding proposal.",
-      "No court_status field added: no court event concerns this action; the Fifth Circuit matters in blockers concern the 2024 risk management rules."
+      "No court_status field added: no court event concerns this action; the Fifth Circuit matters in blockers concern the 2024 risk management rules.",
+      "2026-11-27: OIRA receipt of the final rule (2026-11-04) accepted as a dated government action and timeline event; stage stays proposed 20 because no final rule has been published.",
+      "The est_completion window of 2027-H1 predates the OIRA receipt and may be later than warranted; left for the coordinator."
     ],
     "mandate_check": "verified",
-    "mandate_note": "Pages 433 to 434 checked; risk-based and timely evaluations, OSHA and protective equipment presumption, real-world use and a risk management framework rule are accurately paraphrased.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "V3",
+    "mandate_note": "Pages 433 to 434 re-read: risk-based decisions, scope limited to exposure pathways not covered elsewhere so evaluations are timely, a presumption that workplaces follow OSHA requirements including protective equipment, real-world use in conditions of use, and a framework rule for risk management. Paraphrase accurate.",
+    "model": "claude-opus-5-5",
+    "previous_model": "Claude Opus",
+    "previous_reviewer": "V3",
+    "reviewed_at": "2026-11-27",
+    "reviewer": "independent reviewer",
     "source_checks": [
       {
         "note": "Proposal opened: per-condition-of-use determinations, restored discretion to exclude conditions of use and pathways, comments to 2025-11-07; occupational controls section truncated in the fetch.",
@@ -103,6 +111,11 @@
         "note": "Quoted-title search for Procedures for Chemical Risk Evaluation from 2025-09-24 returned two unrelated notices and no final rule. Checked 2026-10-18.",
         "result": "supports",
         "url": "https://www.federalregister.gov/api/v1/documents.json"
+      },
+      {
+        "note": "Read 2026-11-27: title Procedures for Chemical Risk Evaluation Under TSCA, RIN 2070-AL27, EPA OCSPP, stage Final Rule, received 2026-11-04, status Pending Review, no concluded date. Supports proposed (final rule not yet published).",
+        "result": "supports",
+        "url": "https://www.reginfo.gov/public/do/eo/neweomeeting?rin=2070-AL27"
       }
     ]
   },
@@ -163,10 +176,24 @@
       "publisher": "Latham and Watkins",
       "title": "Toxic Substances Control Act in Transition: EPA, Courts and Congress Race to Define TSCA's Future",
       "url": "https://www.lathamreg.com/2026/04/toxic-substances-control-act-in-transition-epa-courts-and-congress-race-to-define-tscas-future/"
+    },
+    {
+      "date": "2026-11-04",
+      "kind": "primary",
+      "publisher": "Office of Information and Regulatory Affairs (reginfo.gov)",
+      "title": "E.O. 12866 meeting request page, RIN 2070-AL27, Procedures for Chemical Risk Evaluation Under TSCA (final rule received 2026-11-04, pending review)",
+      "url": "https://www.reginfo.gov/public/do/eo/neweomeeting?rin=2070-AL27"
+    },
+    {
+      "date": "2026-11-01",
+      "kind": "news",
+      "publisher": "Bergeson and Campbell",
+      "title": "Recent Federal Developments for November 2026",
+      "url": "https://www.lawbc.com/recent-federal-developments-for-november-2026/"
     }
   ],
   "stage": "proposed",
-  "status_summary": "On 2025-09-23 EPA published a proposed rule (docket EPA-HQ-OPPT-2025-0260) to amend the 40 CFR Part 702 procedures for TSCA risk evaluations. The proposal would restore a separate risk determination for each condition of use, delete the 2024 statement that EPA will not exclude conditions of use, remove the requirement to assess exposure pathways regulated under other statutes, and replace the 2024 limit on crediting protective equipment with consideration of reasonably available information on occupational exposure controls, including engineering and administrative controls and protective equipment (Federal Register pages 45696 to 45699 and the Unit III.C.1 text). Comments closed 2025-11-07. A Federal Register API search on 2026-10-18 found no final rule.",
+  "status_summary": "On 2025-09-23 EPA published a proposed rule (docket EPA-HQ-OPPT-2025-0260) to amend the 40 CFR Part 702 procedures for TSCA risk evaluations. The proposal would restore a separate risk determination for each condition of use, delete the 2024 statement that EPA will not exclude conditions of use, remove the requirement to assess exposure pathways regulated under other statutes, and replace the 2024 limit on crediting protective equipment with consideration of reasonably available information on occupational exposure controls, including engineering and administrative controls and protective equipment (Federal Register pages 45696 to 45699 and the Unit III.C.1 text). Comments closed 2025-11-07. A Federal Register API search on 2026-10-18 found no final rule. On 2026-11-04 the final rule (RIN 2070-AL27) was received by the Office of Information and Regulatory Affairs, where review was pending per the reginfo.gov page; a Federal Register API search on 2026-11-27 found no published final rule. A trade-press summary (Bergeson and Campbell, November 2026) describes the draft final rule as keeping the per-condition-of-use approach and the treatment of occupational exposure controls such as protective equipment, but the draft text was not available for reading.",
   "timeline": [
     {
       "date": "2025-09-23",
@@ -174,10 +201,17 @@
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.federalregister.gov/documents/2025/09/23/2025-18431/procedures-for-chemical-risk-evaluation-under-the-toxic-substances-control-act-tsca"
+    },
+    {
+      "date": "2026-11-04",
+      "event": "EPA's final rule titled Procedures for Chemical Risk Evaluation Under the Toxic Substances Control Act (TSCA) (RIN 2070-AL27, Office of Chemical Safety and Pollution Prevention) was received by the White House Office of Information and Regulatory Affairs for Executive Order 12866 review; review status was pending and the rule had not been published in the Federal Register.",
+      "kind": "primary",
+      "source": "Office of Information and Regulatory Affairs (reginfo.gov)",
+      "url": "https://www.reginfo.gov/public/do/eo/neweomeeting?rin=2070-AL27"
     }
   ],
   "title": "Rewrite the TSCA risk evaluation framework: real-world use, protective equipment",
   "tracked": true,
-  "uncertainties": "The proposal text was read in full from the Federal Register raw text (two passes); the 2026 Unified Agenda entry for the final rule was not opened, so the final-rule timing rests on the undated Latham and Watkins article, whose address suggests April 2026. Searches of the Federal Register API on 2026-10-18 for the rule title from 2025-09-24 found no final rule. Other chemical program recommendations (new chemicals timelines, fee rule, Safer Choice) are not covered by this record.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "The proposal text was read in full from the Federal Register raw text (two passes); the 2026 Unified Agenda entry for the final rule was not opened, so the final-rule timing rests on the undated Latham and Watkins article, whose address suggests April 2026. Searches of the Federal Register API on 2026-10-18 for the rule title from 2025-09-24 found no final rule. Other chemical program recommendations (new chemicals timelines, fee rule, Safer Choice) are not covered by this record. Update of 2026-11-27: the reginfo.gov page for RIN 2070-AL27 was read and shows the final rule received 2026-11-04 with review pending; the content of the draft final rule is known only from a law-firm summary (Bergeson and Campbell), not from the rule text, so whether the protective-equipment element survives unchanged is unverified. A Federal Register API search of EPA documents on TSCA risk evaluation since 2025-11-01 returned no final rule under 40 CFR Part 702 (the visible list was truncated at 39 of 68 results; a narrower title search returned only a formaldehyde notice and the 2026 Unified Agenda introduction, FR document 2026-16603, whose EPA excerpt says a final rule is intended in 2026). The estimated completion window in this record (2027-H1) predates the OIRA receipt and may be too late.",
+  "updated_at": "2026-11-27"
 }
