@@ -32,13 +32,14 @@ Each line says what the setting prevents. Status is kept current in section 9.
 
 ## 3. Rulesets
 
-Three rulesets, defined in `.github/rulesets/*.json` and applied through the API or the Rulesets UI. GitHub does not read them from the repository, so the weekly `rulesets.yml` workflow (and any pull request touching the files) compares the files with the live rulesets and fails on any difference. A ruleset change and its file change travel in the same pull request. The public API omits bypass lists, so the drift check cannot see a bypass change; review those by hand in Settings, Rules.
+Four rulesets, defined in `.github/rulesets/*.json` and applied through the API or the Rulesets UI. GitHub does not read them from the repository, so the weekly `rulesets.yml` workflow (and any pull request touching the files) compares the files with the live rulesets and fails on any difference. A ruleset change and its file change travel in the same pull request. The public API omits bypass lists, so the drift check cannot see a bypass change; review those by hand in Settings, Rules.
 
 | Ruleset | Rules | Bypass |
 | --- | --- | --- |
 | `main: no force push, no delete` | Deletion and non-fast-forward blocked on the default branch | None. Nobody rewrites `main`, including the maintainer. |
 | `main: changes arrive by pull request` | Pull request required (0 approvals, stale reviews dismissed, review threads resolved, squash only); required status checks `validate` and `build`, strict (branch up to date) | Repository admin, always. The maintainer can push directly in an emergency; everyone else, AI runs included, opens a pull request. A merge queue is not offered on a repository owned by a personal account (checked in the ruleset editor 2026-10-13); the strict up-to-date requirement gives contributors the same guarantee one pull request at a time. |
 | `tags: releases are permanent` | Tags `v*` cannot be deleted, moved or updated | None. |
+| `review branches: reserved to the publisher app` | Creating, updating and force-pushing `claude/review-*` branches is blocked for everyone except the bypass actors (2026-12-08), so nobody else can add commits to a branch the publisher app opened a pull request from | The publisher app and the repository admin, always. The app is the only identity that creates these branches in normal operation. |
 
 The required checks can only be attached after each check has run at least once on the repository, so the order is: push the files, let `check.yml` run on `main`, then create the pull request ruleset.
 
