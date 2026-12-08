@@ -6,9 +6,9 @@
     "Any statutory change needs Congress."
   ],
   "chapter": "18",
-  "confidence": 80,
+  "confidence": 82,
   "confidence_label": "high",
-  "confidence_reason": "Chapter pages checked and the stage-deciding NLRB final rule, 91 FR 9707 (FR Doc. 2026-03955), was read in review, with a Wage and Hour Division Federal Register listing through 2026-10-16 showing the DOL rules remain proposals.",
+  "confidence_reason": "Pages 590 and 591 were checked and the Federal Register API record of the 2026-11-23 final rule (91 FR 75646) was read, confirming type, RIN and the 2027-01-22 effective date; the NLRB rule was read in an earlier review.",
   "durability": {
     "level": "low",
     "why": "Today's operative pieces are an enforcement bulletin and a ministerial NLRB rule; DOL's proposals are not final, and both standards have changed with each administration since 2015."
@@ -33,10 +33,14 @@
     {
       "date": "2026-10-16",
       "note": "Independent review read the NLRB final rule and a Wage and Hour Division document listing on federalregister.gov; no DOL final rule through 2026-10-16; stage in_progress 45 unchanged; confidence 76 to 80."
+    },
+    {
+      "date": "2026-11-27",
+      "note": "Independent review: added the DOL independent contractor final rule of 2026-11-23 (91 FR 75646, effective 2027-01-22) from the Federal Register; stage in_progress kept, progress 45 to 55, with the DOL joint employer rule still a proposal."
     }
   ],
   "id": "c18-04",
-  "last_checked": "2026-11-04",
+  "last_checked": "2026-12-01",
   "layer": 1,
   "match": "direct",
   "mechanism": "agency_rule",
@@ -45,7 +49,7 @@
     591
   ],
   "position": null,
-  "progress": 45,
+  "progress": 55,
   "proposal": "The Mandate recommends that DOL and the NLRB return to their 2019 and 2021 independent contractor rules and to a joint employer test based on direct and immediate control. It also asks Congress for a bright-line control test across federal laws, a benefits safe harbor for independent workers, and the Save Local Business Act.",
   "related_ids": [
     "c18-11",
@@ -55,7 +59,9 @@
   "remaining": [
     "DOL final rules on independent contractor status and on joint employer status (neither found as of 2026-10-07).",
     "An NLRB independent contractor standard consistent with the 2019 approach (status not verified).",
-    "Congressional action on a bright-line employee test, an independent-worker benefits safe harbor and the Save Local Business Act (not searched; none known to be enacted)."
+    "Congressional action on a bright-line employee test, an independent-worker benefits safe harbor and the Save Local Business Act (not searched; none known to be enacted).",
+    "DOL final rule on joint employer status (proposed 2026-04-23; no final rule found as of 2026-11-27).",
+    "DOL independent contractor final rule (91 FR 75646) to take effect 2027-01-22; no challenge to the final rule located yet."
   ],
   "requires_congress": "partial",
   "research_agent": "A13",
@@ -68,13 +74,17 @@
     },
     "flags": [
       "The 2024 vacatur is a pre-2025 court event described as background; court_status left null since no post-2025 litigation over these rules is recorded.",
-      "No-final-rule date extended to 2026-10-16."
+      "No-final-rule date extended to 2026-10-16.",
+      "Progress 45 to 55 accepted within in_progress: independent contractor final rule published but not effective; DOL joint employer rule still proposed.",
+      "Restored the dropped remaining entry and the replaced uncertainties text; new text appended."
     ],
-    "mandate_check": "ok",
-    "mandate_note": "Pages 590 and 591 ask NLRB and DOL to return to their 2019 and 2021 independent contractor rules and to a direct-and-immediate-control joint employer approach, and ask Congress for a bright-line control test, a benefits safe harbor and the Save Local Business Act; the paraphrase fits.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-10-16",
-    "reviewer": "P16-4",
+    "mandate_check": "verified",
+    "mandate_note": "pp.590 to 591 ask NLRB and DOL to return to the 2019 and 2021 independent contractor rules and a direct-control joint employer test, plus legislative items; the proposal matches.",
+    "model": "claude-opus-5-5",
+    "prior_model": "Claude Opus",
+    "prior_reviewer": "P16-4",
+    "reviewed_at": "2026-11-27",
+    "reviewer": "independent reviewer",
     "source_checks": [
       {
         "note": "91 FR 9707; effective 2026-02-27; good cause; 2020 text restored; 2023 rule vacated 2024-03-08, never effective.",
@@ -85,6 +95,11 @@
         "note": "Ten WHD documents 2026-05-15 to 2026-10-16; none an independent contractor or joint employer final rule.",
         "result": "supports",
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=wage-and-hour-division&conditions[publication_date][gte]=2026-04-24&order=newest&per_page=40"
+      },
+      {
+        "note": "Read 2026-11-27: final rule, WHD, published 2026-11-23, effective 2027-01-22, 91 FR 75646, RIN 1235-AA46, docket WHD-2026-0001, 29 CFR 500, 795, 825; abstract says it restores an analysis similar to the 2021 rule; no joint employer content. A final rule not yet effective supports in_progress.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents/2026-23777.json"
       }
     ],
     "stage_change_reason": "One operative final rule (NLRB joint employer text), an operative DOL enforcement change and two pending DOL proposals, with no congressional action, fit the middle of in_progress."
@@ -148,10 +163,17 @@
       "publisher": "U.S. Department of Labor, Wage and Hour Division",
       "title": "Field Assistance Bulletin No. 2025-1, FLSA Independent Contractor Misclassification Enforcement Guidance",
       "url": "https://www.dol.gov/sites/dolgov/files/WHD/fab/fab2025-1.pdf"
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "primary",
+      "publisher": "Federal Register / DOL WHD",
+      "title": "Employee or Independent Contractor Status Under the FLSA, FMLA and MSPA (final rule, 91 FR 75646)",
+      "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23777/employee-or-independent-contractor-status-under-the-fair-labor-standards-act-family-and-medical"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "DOL stopped applying the 2024 independent contractor rule in its investigations on 2025-05-01. On 2026-02-27 DOL proposed replacing that rule with the 2021 framework (with modifications), and on 2026-04-23 it proposed restoring a joint employer rule under the FLSA, FMLA and MSPA; comment periods closed 2026-04-28 and 2026-06-22, and no final rules appear in the Federal Register through 2026-10-16. The NLRB on 2026-02-27 published a final rule restoring the 2020 joint employer text (substantial direct and immediate control); because a court had vacated the 2023 rule in March 2024 before it took effect, the 2020 standard was already the one in use, and the 2026 rule formally restored its text. The NLRB's independent contractor standard was not checked.",
+  "status_summary": "DOL stopped applying the 2024 independent contractor rule in its investigations on 2025-05-01, proposed replacing it on 2026-02-27, and on 2026-11-23 published a final rule (91 FR 75646, FR Doc. 2026-23777, RIN 1235-AA46) that rescinds the 2024 analysis and restores an analysis similar to the 2021 framework, with modifications, for the FLSA, FMLA and MSPA; it takes effect 2027-01-22. The joint employer rule is separate and remains a proposal (2026-04-23, comments closed 2026-06-22). The NLRB on 2026-02-27 published a final rule restoring the 2020 joint employer text (substantial direct and immediate control); because a court had vacated the 2023 rule in March 2024 before it took effect, the 2020 standard was already in use. The NLRB's independent contractor standard was not checked.",
   "timeline": [
     {
       "date": "2025-05-01",
@@ -180,10 +202,17 @@
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.federalregister.gov/documents/2026/04/23/2026-07959/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant"
+    },
+    {
+      "date": "2026-11-23",
+      "event": "DOL (Wage and Hour Division) publishes a final rule, Employee or Independent Contractor Status Under the FLSA, FMLA and MSPA (91 FR 75646, FR Doc. 2026-23777, RIN 1235-AA46, Docket WHD-2026-0001; 29 CFR parts 500, 795 and 825), effective 2027-01-22. It rescinds the 2024 analysis (89 FR 1638) and replaces it with an analysis similar to the 2021 rule, with modifications: control and opportunity for profit or loss are again the two core factors, redundant overlapping elements are removed, compliance with legal, safety and quality-control requirements is not treated as control, and six new examples cover digital platform workers, farm labor contractors and truck drivers. FMLA and MSPA status is determined using the FLSA analysis. The rule does not address joint employer status, which remains the separate proposal of 2026-04-23 (91 FR 21878). The preamble states that four of the five lawsuits against the 2024 rule remain pending and stayed.",
+      "kind": "primary",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23777/employee-or-independent-contractor-status-under-the-fair-labor-standards-act-family-and-medical"
     }
   ],
   "title": "Return to 2021 independent contractor and direct-control joint employer standards",
   "tracked": true,
-  "uncertainties": "The NLRB's independent contractor standard (Board adjudication) was not checked. Federal Register listings of Wage and Hour Division documents published from 2026-04-24 through 2026-10-16 show no final independent contractor or joint employer rule; the rules listed were a coordinated enforcement rescission (2026-08-31), penalty inflation adjustments and an overtime exemption rule implementing court judgments (2026-05-15). A final rule could still be at OIRA review without appearing there. No litigation over these rules was found in one web search, and congressional bills were not searched.",
-  "updated_at": "2026-10-16"
+  "uncertainties": "The NLRB's independent contractor standard (Board adjudication) was not checked. Federal Register listings of Wage and Hour Division documents published from 2026-04-24 through 2026-10-16 show no final independent contractor or joint employer rule; the rules listed were a coordinated enforcement rescission (2026-08-31), penalty inflation adjustments and an overtime exemption rule implementing court judgments (2026-05-15). A final rule could still be at OIRA review without appearing there. No litigation over these rules was found in one web search, and congressional bills were not searched. Update 2026-11-27: the 2026-11-23 final rule was read through its Federal Register API record and the first part of the govinfo PDF; the signing date, Congressional Review Act or major-rule treatment and the final rule's effect on the stayed 2024-rule lawsuits were not seen in the portion read. One web search on 2026-11-27 located no lawsuit against the final rule, though a new filing could not be ruled out. The earlier Federal Register listing check (through 2026-10-16) is superseded for the independent contractor rule; no joint employer final rule was located.",
+  "updated_at": "2026-11-27"
 }

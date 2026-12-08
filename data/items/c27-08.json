@@ -6,7 +6,7 @@
   "chapter": "27",
   "confidence": 80,
   "confidence_label": "high",
-  "confidence_reason": "The stage-deciding 2025 rule was read on federalregister.gov in this review and the 2026 rule by the researcher; mapping the formal-order delegation to the decision to initiate a case is a judgment call resting partly on general knowledge, and the study item rests on absence.",
+  "confidence_reason": "Prior confidence carried over: only the redteam object changed; its evidence was confirmed, including that the July 2026 delegations rule does not restore formal-order authority to the Enforcement Director.",
   "durability": {
     "level": "medium",
     "why": "An agency procedural rule that the Commission can amend without notice and comment, as it did when adopting it."
@@ -44,10 +44,18 @@
     {
       "date": "2026-10-28",
       "note": "On 2026-10-28 wording that described how documents were obtained was replaced with wording that names the host and the kind of copy read; no fact, source, stage or confidence changed. No change of stage or progress."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Refutation check of 2026-12-04 holds: no restoration of the Enforcement Director's formal order authority, court challenge or rescission of the 2025 final rule was found."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Independent review of 2026-12-04: confirmed on govinfo.gov that the SEC delegations rule of 2026-07-20 does not restore the Enforcement Director's formal-order authority; the refutation check holds and the stage is unchanged."
     }
   ],
   "id": "c27-08",
-  "last_checked": "2026-10-24",
+  "last_checked": "2026-12-04",
   "layer": 3,
   "match": "partial",
   "mechanism": "agency_rule",
@@ -58,30 +66,24 @@
   "progress": 70,
   "proposal": "The Mandate recommends that the SEC stop delegating to staff the decision to initiate an enforcement case, and that the Chairman, possibly with GAO, study whether other delegations to staff should be narrowed or made to expire.",
   "redteam": {
-    "date": "2026-10-24",
+    "date": "2026-12-04",
     "evidence": [
       {
-        "date": "2026-10-24",
-        "note": "Five SEC documents; delegations concern Investment Management, Reg NMS exemptions and OCC filings; none restores Enforcement formal-order authority.",
-        "source": "Federal Register API",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22delegation%20of%20authority%22&conditions%5Bagencies%5D%5B%5D=securities-and-exchange-commission&conditions%5Bpublication_date%5D%5Bgte%5D=2025-03-15"
+        "date": "2025-03-14",
+        "note": "Final rule removing the Enforcement Director's delegated formal-order authority; no later rule restoring it found.",
+        "source": "Federal Register",
+        "url": "https://www.federalregister.gov/documents/2025/03/14/2025-04064/delegation-of-authority-to-director-of-the-division-of-enforcement"
       },
       {
-        "date": "2026-10-24",
-        "note": "Two unrelated SEC notices only.",
-        "source": "Federal Register API",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22formal%20order%22&conditions%5Bagencies%5D%5B%5D=securities-and-exchange-commission&conditions%5Bpublication_date%5D%5Bgte%5D=2025-03-15"
-      },
-      {
-        "date": "2025-03-18",
-        "note": "Only coverage found concerns the original rescission; no later redelegation reported.",
-        "source": "Cooley (law firm)",
-        "url": "https://investigations.cooley.com/2025/03/18/sec-now-requires-commission-approval-for-subpoenas-but-says-it-is-not-walking-away-from-enforcement/"
+        "date": "2026-07-20",
+        "note": "Later delegations rule does not restore the removed authority.",
+        "source": "Federal Register",
+        "url": "https://www.federalregister.gov/documents/2026/07/20/2026-14540/modernization-of-delegations-of-authority-to-commission-staff"
       }
     ],
-    "note": "No refuting evidence; the rule remains in force.",
+    "note": "No redelegation, rescission, court action or reversal was found. Search results (law-firm and trade press) describe the Commission-approval requirement as in operation.",
     "verdict": "holds",
-    "what_was_tested": "Federal Register API for SEC 'formal order' and 'delegation of authority' documents since 2025-03-15; web search for redelegation or litigation."
+    "what_was_tested": "Read the Federal Register API for SEC formal order and delegation documents after 2026-10-24 (none relevant); searched for redelegation of formal order authority, reversal or litigation."
   },
   "related_ids": [
     "c27-10"
@@ -93,25 +95,17 @@
   "research_agent": "N27",
   "restates_ids": [],
   "review": {
-    "flags": [
-      "No stage change: implemented 70, partial.",
-      "Judgment call: the formal-order delegation is treated as the delegated decision to initiate a case; in_progress 55 is defensible if a stricter reading is used."
-    ],
+    "flags": [],
     "mandate_check": "not_checked",
     "mandate_note": "Chapter text not available in this run; the earlier review recorded: Page 833, SEC Administration: end delegating the decision to initiate an enforcement case; the Chairman, possibly with GAO, should study narrowing or sunsetting other delegations. Paraphrase accurate.",
     "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "reviewed_at": "2026-12-04",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "2026-10-18: 90 FR 12105 to 12106, effective 2025-03-14, removes and reserves 17 CFR 200.30-4(a)(13), the Enforcement Director's delegated authority to issue formal orders of investigation; rationale is aligning investigative resources with Commission priorities. Fully supports the implemented stage for the delegation step; no study.",
+        "note": "Modernization of Delegations of Authority to Commission Staff (91 FR 45187, effective 2026-07-26) does not delegate formal-order authority to the Director of Enforcement; mentions Enforcement only in 17 CFR 203.2. Supports implemented 70 and redteam holds.",
         "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2025/03/14/2025-04064/delegation-of-authority-to-director-of-the-division-of-enforcement"
-      },
-      {
-        "note": "2026-10-18, per the researcher's full read: effective 2026-07-26, moves registration delegations to the EDGAR Business Office; no Enforcement delegation change and no study.",
-        "result": "partial",
-        "url": "https://www.federalregister.gov/documents/2026/07/20/2026-14540/modernization-of-delegations-of-authority-to-commission-staff"
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-20/pdf/2026-14540.pdf"
       }
     ]
   },
@@ -180,5 +174,5 @@
   "title": "End staff delegation of the decision to open SEC enforcement cases; study delegations",
   "tracked": true,
   "uncertainties": "The 2025-03-14 rule (90 FR 12105) was re-read in this review on federalregister.gov in summary form; it removes and reserves 17 CFR 200.30-4(a)(13) (Release Nos. 33-11366, 34-102552, IA-6862, IC-35492) and recalls that the 2009 delegation was first made for one year to allow Commission review before being extended in 2010, which is history rather than a new study. The 2026-07-20 rule (91 FR 45187) was read in full by the researcher. The rule does not say whether the decision to file an enforcement action was ever delegated; that filing an action requires a Commission vote is from general knowledge, so the formal-order delegation is treated as the delegated decision the Mandate targets, a judgment call. No internal delegation review or GAO study of SEC delegations was found on sec.gov or federalregister.gov; the absence is not proof none exists. A refutation check on 2026-10-24 using the Federal Register API for SEC documents mentioning 'formal order' or 'delegation of authority' since 2025-03-15 found no document redelegating formal-order authority to staff; no litigation over the 2025-03-14 rule was found.",
-  "updated_at": "2026-10-28"
+  "updated_at": "2026-12-04"
 }

@@ -5,14 +5,14 @@
     "A pending stay motion and an abeyance motion could change timing if granted."
   ],
   "chapter": "13",
-  "confidence": 82,
+  "confidence": 80,
   "confidence_label": "high",
-  "confidence_reason": "The final rule and its effective date were confirmed in the Federal Register and the pending D.C. Circuit challenge in a litigation database; court activity after 2026-08-11 was not checked.",
+  "confidence_reason": "Page 425 was checked and the final rule was confirmed in the Federal Register in earlier reviews; the 2026-10-05 denial of a stay rests on a research-institution docket summary re-read in this review, not on the order text.",
   "court_status": {
-    "basis": "derived from the latest court event in the timeline",
-    "date": "2026-07-29",
+    "basis": "Latest court event: on 2026-10-05 the D.C. Circuit denied the stay and abeyance motions in Nos. 26-1037 and consolidated cases, per the Climate Litigation Database; the rescission remains in effect and the petitions for review are pending before a merits panel.",
+    "date": "2026-10-05",
     "state": "pending",
-    "url": "https://www.climatecasechart.com/document/american-public-health-association-v-epa_4f92"
+    "url": "https://www.climatecasechart.com/collections/american-public-health-association-v-epa_0a1f"
   },
   "durability": {
     "level": "medium",
@@ -30,10 +30,14 @@
     {
       "date": "2026-10-15",
       "note": "Refutation check (update run): Docket summary through 2026-08-11 shows no ruling on the stay or abeyance motions; the 2026-02-18 final rule remains in effect. Note: the brief's 2026-07-29 date is the abeyance motion, not publication. Stage unchanged at implemented 85; no review needed because only uncertainties and red-team findings changed."
+    },
+    {
+      "date": "2026-11-27",
+      "note": "Independent review: added the D.C. Circuit's 2026-10-05 denial of the stay and abeyance motions from the Sabin Center Climate Litigation Database (climatecasechart.com); court_status stays pending with date 2026-10-05, and the refutation check holds."
     }
   ],
   "id": "c13-01",
-  "last_checked": "2026-11-13",
+  "last_checked": "2026-11-27",
   "layer": 1,
   "match": "direct",
   "mechanism": "agency_rule",
@@ -44,30 +48,24 @@
   "progress": 85,
   "proposal": "The Mandate recommends that EPA set up a process, with a deadline, to update the 2009 greenhouse gas endangerment finding. It pairs this with related Clean Air Act steps: dropping greenhouse gas reporting for source categories that are not regulated and setting a significant emissions rate for greenhouse gases.",
   "redteam": {
-    "date": "2026-10-15",
+    "date": "2026-11-27",
     "evidence": [
       {
-        "date": "2026-08-11",
-        "note": "Opened; latest entry 2026-08-11 (amicus brief); no ruling on stay, abeyance or deferral motions, no briefing schedule; only ruling listed is the 2026-06-09 intervention order.",
-        "source": "Climate Litigation Database (docket summary)",
-        "url": "https://www.climatecasechart.com/document/american-public-health-association-v-epa_4f92"
-      },
-      {
-        "date": "2026-02-18",
-        "note": "Final rule publication; effective 2026-04-20 per the record.",
-        "source": "Federal Register (GovInfo)",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-18/html/2026-03157.htm"
-      },
-      {
-        "date": "2026",
-        "note": "Appeared in search; collection page not read in full.",
-        "source": "Climate Litigation Database (collection)",
+        "date": "2026-10-05",
+        "note": "Docket summary: stay denied (youth petitioners), abeyance denied, record motion referred, briefing-format proposal due in 30 days.",
+        "source": "Climate Litigation Database (Sabin Center for Climate Change Law)",
         "url": "https://www.climatecasechart.com/collections/american-public-health-association-v-epa_0a1f"
+      },
+      {
+        "date": "2026-11-27",
+        "note": "Tracker shows no stay or abeyance order (researcher read; not re-opened in independent review).",
+        "source": "Harvard EELP",
+        "url": "https://eelp.law.harvard.edu/tracker/greenhouse-gas-endangerment-finding/"
       }
     ],
-    "note": "No stay, vacatur or abeyance order found; the rescission remains in effect with petitions and motions pending. The database page may lag the actual D.C. Circuit docket.",
+    "note": "Replaces the 2026-10-15 check, which could not see past 2026-08-11. Independent review re-opened the Sabin Center collection page on 2026-11-27 and confirmed the 2026-10-05 entries; the order text itself was not located.",
     "verdict": "holds",
-    "what_was_tested": "Checked the Climate Litigation Database docket summary for any ruling on the stay motion (filed in No. 26-1037) or the 2026-07-29 abeyance motion after 2026-08-11, and searched for any stay, vacatur or abeyance order; confirmed publication and effective dates of the rule. The brief's lead of a 2026-07-29 publication is the abeyance motion date; the rule was published 2026-02-18."
+    "what_was_tested": "Whether the D.C. Circuit stayed or vacated the 2026-02-18 rescission, or held the cases in abeyance, after 2026-07-29."
   },
   "related_ids": [
     "c13-02"
@@ -82,13 +80,17 @@
   "review": {
     "flags": [
       "litigation after 2026-08-11 unverified",
-      "rescission goes beyond the Mandate's call to update the finding"
+      "rescission goes beyond the Mandate's call to update the finding",
+      "Merged nonstandard proposal keys (timeline_append, sources_append, status_summary_addition) into full timeline, sources and status_summary; the earlier uncertainties text was restored and the 2026-11-27 note appended.",
+      "Redteam verdict holds confirmed."
     ],
     "mandate_check": "verified",
-    "mandate_note": "Page 425, under the climate change heading, recommends a system with a deadline to update the 2009 endangerment finding, alongside removing greenhouse gas reporting for unregulated source categories and setting a significant emissions rate for greenhouse gases; the paraphrase and page are correct.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-10-07",
-    "reviewer": "R05",
+    "mandate_note": "p.425 asks EPA to set up a process with a deadline to update the 2009 endangerment finding; the proposal matches.",
+    "model": "claude-opus-5-5",
+    "prior_model": "Claude Opus",
+    "prior_reviewer": "R05",
+    "reviewed_at": "2026-11-27",
+    "reviewer": "independent reviewer",
     "source_checks": [
       {
         "note": "Final rule at 91 FR 7686 (2026-02-18), effective 2026-04-20; rescinds the 2009 endangerment and cause-or-contribute findings under section 202(a)(1) and repeals vehicle and engine greenhouse gas standards, on statutory-interpretation, major-questions and futility grounds, without finalizing the alternative scientific basis; leaves CAFE requirements untouched.",
@@ -99,6 +101,11 @@
         "note": "D.C. Circuit No. 26-1037 filed 2026-02-18; stay motion briefed through 2026-07-16 and a 30-day abeyance motion opposed 2026-08-10, with no ruling recorded as of the last entry (2026-08-11).",
         "result": "supports",
         "url": "https://www.climatecasechart.com/document/american-public-health-association-v-epa_4f92"
+      },
+      {
+        "note": "Re-read 2026-11-27: Sabin Center database lists a 2026-10-05 D.C. Circuit order in No. 26-1037 (consolidated with 26-1038) denying the youth petitioners' stay motion and the abeyance motion, referring the record motion to the merits panel and requiring a briefing-format proposal in 30 days. Supports implemented with litigation pending.",
+        "result": "supports",
+        "url": "https://www.climatecasechart.com/collections/american-public-health-association-v-epa_0a1f"
       }
     ]
   },
@@ -168,10 +175,17 @@
       "publisher": "Climate Litigation Database",
       "title": "American Public Health Association v. EPA (docket summary)",
       "url": "https://www.climatecasechart.com/document/american-public-health-association-v-epa_4f92"
+    },
+    {
+      "date": "2026-10-05",
+      "kind": "tracker",
+      "publisher": "Climate Litigation Database (Sabin Center for Climate Change Law, Columbia Law School)",
+      "title": "American Public Health Association v. EPA (case collection with docket entries)",
+      "url": "https://www.climatecasechart.com/collections/american-public-health-association-v-epa_0a1f"
     }
   ],
   "stage": "implemented",
-  "status_summary": "EPA announced a final rule on 2026-02-12 that rescinds the 2009 endangerment and cause-or-contribute findings and repeals all greenhouse gas emission standards for light-, medium- and heavy-duty vehicles and engines for model years 2012 and later; it was published 2026-02-18 and took effect 2026-04-20. This goes further than the Mandate's call to update the finding, and it leaves in place NHTSA's fuel economy program and, per a law firm summary, separate findings for stationary sources and aircraft engines. Challenges are pending in the D.C. Circuit (No. 26-1037 filed 2026-02-18 by health and environmental groups; No. 26-1061 filed 2026-03-19 by states and cities), and the latest docket summary found (through 2026-08-11) showed no ruling on a stay motion or on a 30-day abeyance motion filed 2026-07-29.",
+  "status_summary": "EPA announced a final rule on 2026-02-12 that rescinds the 2009 endangerment and cause-or-contribute findings and repeals all greenhouse gas emission standards for light-, medium- and heavy-duty vehicles and engines for model years 2012 and later; it was published 2026-02-18 and took effect 2026-04-20. This goes further than the Mandate's call to update the finding, and it leaves in place NHTSA's fuel economy program and, per a law firm summary, separate findings for stationary sources and aircraft engines. Challenges are pending in the D.C. Circuit (No. 26-1037 filed 2026-02-18 by health and environmental groups; No. 26-1061 filed 2026-03-19 by states and cities), and the latest docket summary found (through 2026-08-11) showed no ruling on a stay motion or on a 30-day abeyance motion filed 2026-07-29. On 2026-10-05 the D.C. Circuit denied the youth petitioners' motion to stay the rule and the motion to hold the cases in abeyance, referred a record motion to the merits panel and asked for a proposed briefing format, per the Climate Litigation Database; the rescission remains in effect.",
   "timeline": [
     {
       "date": "2025-08-01",
@@ -214,10 +228,17 @@
       "kind": "court",
       "source": "Climate Litigation Database",
       "url": "https://www.climatecasechart.com/document/american-public-health-association-v-epa_4f92"
+    },
+    {
+      "date": "2026-10-05",
+      "event": "D.C. Circuit, in the consolidated challenges to the 2026-02-18 endangerment finding rescission (Nos. 26-1037, 26-1038, 26-1061), denied the youth petitioners' motion to stay the rule and the motion to hold the cases in abeyance pending EPA reconsideration, referred the motion to complete the administrative record to the merits panel, and directed the parties to propose a briefing format within 30 days.",
+      "kind": "court",
+      "source": "Climate Litigation Database (Sabin Center for Climate Change Law)",
+      "url": "https://www.climatecasechart.com/collections/american-public-health-association-v-epa_0a1f"
     }
   ],
   "title": "Update the 2009 greenhouse gas endangerment finding",
   "tracked": true,
-  "uncertainties": "Checked on 2026-10-15: the docket summary ends 2026-08-11, so any order after that date on the stay or abeyance motions is unconfirmed and the D.C. Circuit docket itself was not readable. The earlier uncertainties on the Greenhouse Gas Reporting Program and stationary sources remain.",
-  "updated_at": "2026-10-08"
+  "uncertainties": "Checked on 2026-10-15: the docket summary ends 2026-08-11, so any order after that date on the stay or abeyance motions is unconfirmed and the D.C. Circuit docket itself was not readable. The earlier uncertainties on the Greenhouse Gas Reporting Program and stationary sources remain. Checked on 2026-11-27: the 2026-10-05 order is reported by the Climate Litigation Database (Sabin Center, Columbia Law School) docket summary only; the order text was not located and the D.C. Circuit docket was not readable. No briefing schedule or argument date was shown.",
+  "updated_at": "2026-11-27"
 }

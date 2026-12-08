@@ -7,7 +7,7 @@
   "chapter": "14",
   "confidence": 80,
   "confidence_label": "high",
-  "confidence_reason": "Page 467 was checked against the chapter text; the medicaid.gov guidance page listing implementation documents and the HHS release of 2025-07-17 were read in this review, and the stage-deciding CMS informational bulletin of 2025-11-18 on the enacted sections was read in an earlier review; the statute body itself was not readable on govinfo.gov.",
+  "confidence_reason": "Page 467 was re-read, and the stage-deciding CMS informational bulletin of 2025-11-18 on the enacted sections and the 2026-11-19 CRUSH proposed rule were read on primary hosts in this review. The statute body itself was not readable on govinfo.gov, and the enacted checks are not operative before 2027-01-01.",
   "durability": {
     "level": "high",
     "why": "The core provisions are in statute and would need an act of Congress to change."
@@ -37,10 +37,14 @@
     {
       "date": "2026-11-03",
       "note": "Freshness check added the 2025-07-17 HHS duplicate-enrollment announcement and a CMS section 71107 slide deck posted 2026-04-03 (medicaid.gov); no new rule found and stage unchanged. Independent review kept in_progress 30, verified the new HHS 2025-07-17 and CMS 2026-04-03 events on hhs.gov and medicaid.gov, and moved a page-check clause from the timeline to uncertainties."
+    },
+    {
+      "date": "2026-11-20",
+      "note": "2026-11-19: CMS's CRUSH proposed rule (91 FR 74680) was added as a proposed step on Medicaid eligibility audits and disallowances; stage and progress unchanged because nothing in it is operative. Independently reviewed the same day."
     }
   ],
   "id": "c14-39",
-  "last_checked": "2026-11-03",
+  "last_checked": "2026-11-20",
   "layer": 3,
   "match": "partial",
   "mechanism": "mixed",
@@ -60,7 +64,8 @@
     "Allowing positive-return-on-investment programs without waivers (p. 467; not found)",
     "Operation of the enacted checks and penalties, with effective dates from 2027-01-01 to fiscal year 2030",
     "Oversight and reform of managed care (p. 467; only a plan address-data duty from 2027-01-01 found)",
-    "Further strengthening of asset tests beyond the home equity cap (p. 467)"
+    "Further strengthening of asset tests beyond the home equity cap (p. 467)",
+    "Finalization of the CMS CRUSH proposed rule (91 FR 74680; comments due 2027-01-19), including the eligibility audit and disallowance provisions"
   ],
   "requires_congress": "partial",
   "research_agent": "R14B",
@@ -73,28 +78,23 @@
       "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11182025.pdf"
     },
     "flags": [
-      "clause describing a page check removed from the 2026-04-03 event (checks are not events) and kept in uncertainties"
+      "CRUSH proposed rule read only in part; no contingency fee, 90/10 match or asset test provision in the part read."
     ],
     "mandate_check": "verified",
-    "mandate_note": "Page 467 recommends an enhanced contingency fee, the 90/10 IT match for fraud and eligibility systems, positive-return programs without waivers, holding states accountable for improper eligibility determinations, more robust determinations, stronger asset tests and managed care oversight and reform; the proposal matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-11-03",
-    "reviewer": "independent review",
+    "mandate_note": "Page 467 recommends an enhanced contingency fee, the 90/10 IT match for fraud and eligibility systems, positive-return programs without waivers, state accountability for improper eligibility determinations, more robust determinations, stronger asset tests and managed care oversight; the proposal paraphrase matches.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-11-20",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Lists the section 71107 overview slide deck (04/03/2026) and SMD #26-001 (03/06/2026); no guidance for 71103 to 71106 or 71108. Enacted provisions not yet operative keep in_progress 30.",
-        "result": "supports",
-        "url": "https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation"
-      },
-      {
-        "note": "2025-07-17: about 2.8 million potentially duplicate enrollments; CMS to send states lists to recheck eligibility; supports the new event.",
-        "result": "supports",
-        "url": "https://www.hhs.gov/press-room/cms-doge-identify-wasteful-duplicate-medicaid-enrollments.html"
-      },
-      {
-        "note": "Not reopened in this review; earlier review read it as describing sections 71103 to 71106 with effective dates from 2027.",
+        "note": "Bulletin confirms sections 71103 to 71106 and their dates (2027-01-01, 2028-01-01, 2029-10-01, fiscal year 2030) and that 71106 restricts the good faith waiver; none operative yet, consistent with in_progress 30.",
         "result": "supports",
         "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11182025.pdf"
+      },
+      {
+        "note": "91 FR 74680, CMS-6098-P, RIN 0938-AV97, comments due 2027-01-19; read to character 200,000 of about 1.2 million: audits by CMS and contractors at least once every five years per state (455.700 to 455.712), disallowances above the 1903(u) 3 percent threshold with a revised good faith test, MEQC phased out over three years, NPI, payment suspension and EVV proposals; footnote 51 cites section 71106 and later rulemaking on 455.702. A proposal only; no stage change.",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23461.pdf"
       }
     ],
     "stage_change_reason": "Stage kept, progress lowered from 40 to 30. The eligibility and asset-test provisions are enacted and have drawn CMS guidance, which is formally underway, but none is operative before 2027-01-01 (the 71106 disallowance change starts FY 2030), and the three incentive asks and managed care reform show no action; an enacted but not yet effective law sits at the low end of in_progress, as a final rule not yet effective would."
@@ -176,10 +176,17 @@
       "publisher": "Medicaid.gov (CMS)",
       "title": "Working Families Tax Cut Legislation (CMS guidance page)",
       "url": "https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation"
+    },
+    {
+      "date": "2026-11-19",
+      "kind": "primary",
+      "publisher": "Federal Register / CMS",
+      "title": "Medicare, Medicaid, and Marketplace Programs; Comprehensive Regulations To Uncover Suspicious Healthcare (CRUSH), proposed rule, 91 FR 74680",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23461.pdf"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "Public Law 119-21, approved 2025-07-04, added Medicaid provisions that align with parts of this recommendation: address verification from 2027-01-01 and a federal duplicate-enrollment check from 2029-10-01 (section 71103), quarterly death file checks for enrollees from 2027-01-01 and for providers from 2028-01-01 (sections 71104 and 71105), a requirement from fiscal year 2030 that the Secretary issue eligibility-related disallowances for state error rates above 3 percent, with the Secretary's good-faith waiver authority restricted (section 71106), six-month redeterminations for the expansion adult group from 2027-01-01 (section 71107) and a $1 million home equity cap for long-term care eligibility from 2028-01-01 (section 71108). These are enacted and have drawn CMS guidance (an informational bulletin of 2025-11-18 and a State Medicaid Director Letter of 2026-03-06), but none is operative before 2027-01-01. No enhanced contingency fee, expanded 90/10 match for fraud systems or waiver-free positive-return programs was found, and the managed care provisions found are limited to a duty for plans to send address data to states (section 71103) and a bar on plans determining community engagement compliance (section 71119). Separately, HHS announced on 2025-07-17 a CMS review of duplicate Medicaid and CHIP enrollment across states and Exchanges, with state lists for eligibility rechecks; this administrative step predates and is distinct from the enacted statutory checks.",
+  "status_summary": "Public Law 119-21, approved 2025-07-04, added Medicaid provisions that align with parts of this recommendation: address verification from 2027-01-01 and a federal duplicate-enrollment check from 2029-10-01 (section 71103), quarterly death file checks for enrollees from 2027-01-01 and for providers from 2028-01-01 (sections 71104 and 71105), a requirement from fiscal year 2030 that the Secretary issue eligibility-related disallowances for state error rates above 3 percent, with the Secretary's good-faith waiver authority restricted (section 71106), six-month redeterminations for the expansion adult group from 2027-01-01 (section 71107) and a $1 million home equity cap for long-term care eligibility from 2028-01-01 (section 71108). These are enacted and have drawn CMS guidance (an informational bulletin of 2025-11-18 and a State Medicaid Director Letter of 2026-03-06), but none is operative before 2027-01-01. No enhanced contingency fee, expanded 90/10 match for fraud systems or waiver-free positive-return programs was found, and the managed care provisions found are limited to a duty for plans to send address data to states (section 71103) and a bar on plans determining community engagement compliance (section 71119). Separately, HHS announced on 2025-07-17 a CMS review of duplicate Medicaid and CHIP enrollment across states and Exchanges, with state lists for eligibility rechecks; this administrative step predates and is distinct from the enacted statutory checks. On 2026-11-19 CMS published a proposed rule (91 FR 74680; comments due 2027-01-19) that would add federal eligibility audits of states, tie disallowances for eligibility errors to the 3 percent threshold with a good faith waiver standard, and tighten corrective action plans; it is a proposal, not yet operative, and the excerpt read shows no contingency fee, 90/10 match or asset test provision.",
   "timeline": [
     {
       "date": "2025-07-04",
@@ -208,10 +215,17 @@
       "kind": "primary",
       "source": "Medicaid.gov (CMS)",
       "url": "https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation"
+    },
+    {
+      "date": "2026-11-19",
+      "event": "CMS publishes a proposed rule, Medicare, Medicaid, and Marketplace Programs; Comprehensive Regulations To Uncover Suspicious Healthcare (CRUSH) (91 FR 74680, CMS-6098-P, RIN 0938-AV97; comments due 2027-01-19). For Medicaid and CHIP it would add CMS and contractor beneficiary eligibility audits at least once every five years per state (proposed 42 CFR 455.700 to 455.712), tie eligibility disallowances to the 3 percent threshold in section 1903(u) with a new good faith waiver standard, phase out the Medicaid Eligibility Quality Control program over three years, tighten corrective action plan review, require states to use National Provider Identifiers, and strengthen payment suspension and electronic visit verification review. A footnote notes that section 71106 of the 2025 reconciliation law revises the definition of erroneous excess payments from fiscal year 2030 and that CMS plans later rulemaking to update 455.702.",
+      "kind": "primary",
+      "source": "Federal Register (CMS)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23461.pdf"
     }
   ],
   "title": "Medicaid program integrity: contingency fees, improper eligibility penalties, asset tests",
   "tracked": true,
-  "uncertainties": "Mandate text on page 467 was checked. Sections 71103 to 71106 were read in the CMS informational bulletin of 2025-11-18 and sections 71103 to 71108 in the CMS legislation overview slide on the medicaid.gov host; section 71107 was read in State Medicaid Director Letter #26-001. The GovInfo body text of Public Law 119-21 is truncated before Subtitle B, so the statutory text, including the $1 million home equity amount (taken from the MACPAC September 2025 summary), was not read. The CMS bulletin states that the 3 percent error-rate threshold existed in prior law and that section 71106 restricts rather than removes the Secretary's waiver authority. No enhanced contingency fee or 90/10 match for fraud systems appears in the CMS summaries; this is an absence in summaries, not a check of the statute. A Federal Register API search of CMS documents published since 2026-04-01 (run 2026-11-03) returned a proposed rule on indirect hold harmless thresholds, the CY 2027 physician fee schedule proposed rule, an information collection notice and the community engagement rule (Doc. 2026-11094), none of which implements sections 71103 to 71106 or 71108 on its face from the titles; their texts were not read. The medicaid.gov guidance page, read on 2026-11-03, lists guidance for section 71107 (letter of 2026-03-06 and slide deck posted 2026-04-03) and for other sections of the law (71109, 71115 to 71118, 71401), but none for sections 71103 to 71106 or 71108. The HHS press release of 2025-07-17 was read; later state results of the duplicate-enrollment rechecks were not found. Work requirements and cost sharing are covered in c14-05, whose proposal also includes more robust eligibility determinations, so this record overlaps c14-05 on that one item.",
-  "updated_at": "2026-11-03"
+  "uncertainties": "Mandate text on page 467 was checked. Sections 71103 to 71106 were read in the CMS informational bulletin of 2025-11-18 and sections 71103 to 71108 in the CMS legislation overview slide on the medicaid.gov host; section 71107 was read in State Medicaid Director Letter #26-001. The GovInfo body text of Public Law 119-21 is truncated before Subtitle B, so the statutory text, including the $1 million home equity amount (taken from the MACPAC September 2025 summary), was not read. The CMS bulletin states that the 3 percent error-rate threshold existed in prior law and that section 71106 restricts rather than removes the Secretary's waiver authority. No enhanced contingency fee or 90/10 match for fraud systems appears in the CMS summaries; this is an absence in summaries, not a check of the statute. A Federal Register API search of CMS documents published since 2026-04-01 (run 2026-11-03) returned a proposed rule on indirect hold harmless thresholds, the CY 2027 physician fee schedule proposed rule, an information collection notice and the community engagement rule (Doc. 2026-11094), none of which implements sections 71103 to 71106 or 71108 on its face from the titles; their texts were not read. The medicaid.gov guidance page, read on 2026-11-03, lists guidance for section 71107 (letter of 2026-03-06 and slide deck posted 2026-04-03) and for other sections of the law (71109, 71115 to 71118, 71401), but none for sections 71103 to 71106 or 71108. The HHS press release of 2025-07-17 was read; later state results of the duplicate-enrollment rechecks were not found. Work requirements and cost sharing are covered in c14-05, whose proposal also includes more robust eligibility determinations, so this record overlaps c14-05 on that one item. The CRUSH proposed rule was read on the govinfo.gov host only to about character 200,000 of about 1.2 million; the Medicaid eligibility, audit and disallowance sections were read, while the provider enrollment and managed care sections and the regulatory text were not, so the absence of contingency fee, 90/10 match or asset test provisions is an absence in the part read.",
+  "updated_at": "2026-11-20"
 }

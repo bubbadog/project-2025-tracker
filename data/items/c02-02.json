@@ -25,10 +25,14 @@
     {
       "date": "2026-10-30",
       "note": "Independent review on 2026-10-30 confirmed EO 14215 on govinfo.gov and the Trump v. Slaughter slip opinion on supremecourt.gov, kept the stage at implemented, and moved the Slaughter decision from the timeline to context."
+    },
+    {
+      "date": "2026-11-27",
+      "note": "Refutation check of 2026-11-27 holds: a Federal Register API search found no document revoking or amending Executive Order 14215."
     }
   ],
   "id": "c02-02",
-  "last_checked": "2026-10-30",
+  "last_checked": "2026-11-27",
   "layer": 1,
   "match": "direct",
   "mechanism": "executive_order",
@@ -39,36 +43,18 @@
   "progress": 90,
   "proposal": "The Mandate says regulatory analysis and OIRA review under Executive Order 12866 should also apply to historically independent agencies, as the Justice Department's Office of Legal Counsel found legally permissible, while keeping EO 12866 as the foundation of OIRA review.",
   "redteam": {
-    "date": "2026-10-15",
+    "date": "2026-11-27",
     "evidence": [
       {
-        "date": "2026-10-15",
-        "note": "Proposed rule states OMB review consistent with EO 14215; shows the requirement operating.",
-        "source": "Federal Register (SEC proposed rule)",
-        "url": "https://www.federalregister.gov/documents/2026/10/15/2026-21037/investment-company-cross-trading"
-      },
-      {
-        "date": "2026-10-13",
-        "note": "States OMB review consistent with EO 14215.",
-        "source": "Federal Register (CFTC proposed rule)",
-        "url": "https://www.federalregister.gov/documents/2026/10/13/2026-20888/regulation-crypto-asset-transactions-and-regulation-crypto-asset-markets"
-      },
-      {
-        "date": "2026-08-28",
-        "note": "Describes the EO 14215 requirement that independent agencies submit significant actions to OIRA.",
-        "source": "Federal Register (EEOC proposed rule)",
-        "url": "https://www.federalregister.gov/documents/2026/08/28/2026-17641/federal-sector-equal-employment-opportunity"
-      },
-      {
-        "date": "2025",
-        "note": "Appeared in search; law-firm commentary only, no ruling or carve-out reported.",
-        "source": "Gibson Dunn",
-        "url": "https://www.gibsondunn.com/independent-no-more-implications-of-the-trump-administration-s-actions-on-independent-agencies/"
+        "date": "2026-11-27",
+        "note": "Results contained no document revoking or amending EO 14215 (first 47 of 98 results seen; unrelated hits).",
+        "source": "Federal Register API",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=14215&conditions[publication_date][gte]=2026-06-01&per_page=50"
       }
     ],
-    "note": "No court ruling against EO 14215 and no carve-out surfaced. SEC, CFTC, NRC, EEOC and STB documents dated August to October 2026 cite OIRA review under the order, so the practice continues after Trump v. Slaughter.",
+    "note": "No court order or rescission found. The earlier redteam of 2026-10-15 (Federal Register preambles citing EO 14215 review) was not re-tested.",
     "verdict": "holds",
-    "what_was_tested": "Searched for any court ruling limiting EO 14215, any agency carve-out or rescission, and any effect of Trump v. Slaughter on OIRA review; queried the Federal Register API for documents citing EO 14215 published since 2026-06-01 to see whether independent agencies still report OIRA review."
+    "what_was_tested": "Whether EO 14215 was rescinded, enjoined, vacated or superseded after the latest timeline date (2025-05-13)."
   },
   "related_ids": [
     "c17-02",
@@ -212,5 +198,5 @@
   "title": "Require OIRA review of rules from historically independent agencies",
   "tracked": true,
   "uncertainties": "The Supreme Court decided Trump v. Slaughter (No. 25-332) on 2026-06-29; the slip opinion on supremecourt.gov was read except for its closing pages, and the portion read does not mention OIRA review or EO 14215, so the decision is treated as context rather than a step on this recommendation. Sources reviewed on 2026-10-15 and 2026-10-30 showed no ruling, lawsuit outcome or rescission limiting EO 14215; only 2025 law-firm and press commentary appeared. The Federal Register listing of documents citing the order was read only for its first page of 46 matches, and the volume of independent-agency rules actually reviewed was not measured. The Gibson Dunn page date was not confirmed.",
-  "updated_at": "2026-10-30"
+  "updated_at": "2026-11-27"
 }

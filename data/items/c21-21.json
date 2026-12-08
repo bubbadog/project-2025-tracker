@@ -32,10 +32,14 @@
     {
       "date": "2026-10-18",
       "note": "Primary-source lift review: reread the Commerce advisory committee page on commerce.gov and confirmed the termination notice details from the researcher's federalregister.gov read. No stage change (in_progress 35); confidence 72 to 75."
+    },
+    {
+      "date": "2026-11-27",
+      "note": "Uncertainties updated with routine 2026 charter and nomination actions for retained Commerce committees (trade.gov, govinfo.gov, federalregister.gov), which were not added as events because they do not show a review or reconstitution; stage stays in_progress at 35."
     }
   ],
   "id": "c21-21",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-11-27",
   "layer": 3,
   "match": "partial",
   "mechanism": "agency_action",
@@ -60,13 +64,16 @@
   "review": {
     "flags": [
       "No stage change: in_progress 35. in_progress 45 to 50 remains defensible if the two rounds are treated as completing the abolition part.",
-      "Confidence 72 to 75 after the Commerce page was reread in review."
+      "Confidence 72 to 75 after the Commerce page was reread in review.",
+      "2026-11-27: the researcher's three proposed events (ITAC 11 charter, NIST and NOAA nomination notices) were not accepted as timeline events because routine renewals and nomination calls for retained committees do not show a statutory review or reconstitution; they are noted in uncertainties. The NOAA event also cited a govinfo PDF address that was not read; the federalregister.gov page was read in review."
     ],
-    "mandate_check": "not_checked",
-    "mandate_note": "Per the record's page (666) and proposal field, the text asks for a review of all Commerce advisory committees on entering office, abolition of those not required by statute, reconstitution of the rest as sources of expert advice, and attention to FACA compliance and committees written into regulations. The chapter text was not available this run.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "verified",
+    "mandate_note": "Page 666 re-read: review all committees on entering office for whether statute requires them, abolish those not required, reconstitute membership of the rest as sources of expert advice, and consider FACA compliance and committees written into regulations. Paraphrase accurate.",
+    "model": "claude-opus-5-5",
+    "previous_model": "claude-opus",
+    "previous_reviewer": "independent AI reviewer (primary-source lift)",
+    "reviewed_at": "2026-11-27",
+    "reviewer": "independent reviewer",
     "source_checks": [
       {
         "note": "Checked 2026-10-18: updated 2026-07-14; 14 discretionary committees terminated effective 2025-02-28; three presidential and one discretionary committee ended 2025-09-30; 51 stated, 45 unmarked of 65 listed, 20 terminated or lapsed; no statutory classification and no reconstitution. Supports in_progress at the low to middle end.",
@@ -77,6 +84,11 @@
         "note": "Read by the researcher 2026-10-18 and in the 2026-10-16 review: 90 FR 24383, 14 terminations effective 2025-02-28 under EO 14217; no department-wide review or reconstitution.",
         "result": "supports",
         "url": "https://www.federalregister.gov/documents/2025/06/10/2025-10398/notice-of-termination-of-14-discretionary-federal-advisory-committees"
+      },
+      {
+        "note": "Read 2026-11-27: 91 FR 53605, Doc. 2026-16908, 2026-08-19, nominations for SAB standing working groups; no rechartering or reconstitution; does not bear on in_progress 35.",
+        "result": "does_not_support",
+        "url": "https://www.federalregister.gov/documents/2026/08/19/2026-16908/solicitation-of-nominations-for-membership-on-the-noaa-science-advisory-board-sab"
       }
     ]
   },
@@ -144,6 +156,6 @@
   ],
   "title": "Review Commerce advisory committees, abolish non-statutory ones, reconstitute the rest",
   "tracked": true,
-  "uncertainties": "The termination notice (90 FR 24383, Doc. 2025-10398, Docket DOC-2025-0010) was read by the researcher and the Commerce advisory committee page was reread in review on 2026-10-18. The notice was signed by a departmental open-government official and states the Secretary's finding. The Commerce page states a committee count of 51 while its tables list 45 committees without a terminated or lapsed marker, and its narrative accounts for 18 terminations while the tables label 20 (two are lapsed NIST and USPTO panels), so counts are approximate. The page does not classify active committees as statutory or discretionary, so whether non-statutory committees remain was not established, and it says nothing about reconstitution or membership changes. A Federal Register API search for Commerce committee documents did not surface a department-wide review or reconstitution notice. Reconstitution may have occurred without public notice; membership rosters were not reviewed. A Government Executive report on NOAA committee terminations was seen only as a search result and is not relied on. Overlap: c21-02 tracks the Census Bureau committees, which are among those terminated.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "The termination notice (90 FR 24383, Doc. 2025-10398, Docket DOC-2025-0010) was read by the researcher and the Commerce advisory committee page was reread in review on 2026-10-18. The notice was signed by a departmental open-government official and states the Secretary's finding. The Commerce page states a committee count of 51 while its tables list 45 committees without a terminated or lapsed marker, and its narrative accounts for 18 terminations while the tables label 20 (two are lapsed NIST and USPTO panels), so counts are approximate. The page does not classify active committees as statutory or discretionary, so whether non-statutory committees remain was not established, and it says nothing about reconstitution or membership changes. A Federal Register API search for Commerce committee documents did not surface a department-wide review or reconstitution notice. Reconstitution may have occurred without public notice; membership rosters were not reviewed. A Government Executive report on NOAA committee terminations was seen only as a search result and is not relied on. Overlap: c21-02 tracks the Census Bureau committees, which are among those terminated. Freshness check of 2026-11-27: the Commerce advisory committee page was read again and states no update date and no review, statutory classification or reconstitution; its tables still list 20 committees as terminated or lapsed and 45 active. A Federal Register API query for advisory committee documents from Commerce since 2026-07-01 (first page of two, truncated) showed meeting and nomination notices and no department-wide review or termination notice. Routine actions on retained committees were seen and not treated as events, since they show ordinary operation rather than a review or reconstitution: a 2026 to 2030 charter for ITAC 11 signed 2026-07-13 (trade.gov, excerpt did not name the committee in full), a NIST request for nominations to seven existing committees (91 FR 45251, Doc. 2026-14585, 2026-07-20, govinfo.gov) and a NOAA Science Advisory Board working-group nominations notice (91 FR 53605, Doc. 2026-16908, 2026-08-19, federalregister.gov, re-read in review). A Federal Register entry of 2026-11-06 for the U.S. IOOS Advisory Committee and other notices were seen only in listings and not read.",
+  "updated_at": "2026-11-27"
 }

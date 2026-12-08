@@ -5,9 +5,9 @@
     "Some items (S corporation shareholder limits, Dodd-Frank disclosure repeals) need Congress"
   ],
   "chapter": "27",
-  "confidence": 74,
+  "confidence": 76,
   "confidence_label": "medium",
-  "confidence_reason": "Pages 830 and 831 were checked against the chapter text; the Federal Register API record of the FINRA exam notice (91 FR 63335) and the correction notice text on govinfo.gov were read in this review; the stage rests on the CAT steps and the May 2026 proposals, which were read in earlier reviews and not reopened here.",
+  "confidence_reason": "Pages 830 and 831 were checked and the 2026-11-24 CAT proposal was read in part on govinfo.gov; the offering-reform proposals remain unadopted and several sub-elements were not found, so confidence stays medium.",
   "durability": {
     "level": "medium",
     "why": "Final SEC rules last until a later Commission amends them, while the CAT cost changes are plan amendments and exemptions that are easier to reverse."
@@ -40,10 +40,14 @@
     {
       "date": "2026-11-03",
       "note": "Federal Register publication of the SEC accredited investor exam notice (91 FR 63335, 2026-10-05) was added, with a 2026-11-03 correction noted; stage unchanged. Independent review confirmed in_progress 28, verified the 2026-10-05 FINRA exam notice on the Federal Register API and found the 2026-11-03 correction changes only comment-submission instructions (govinfo.gov)."
+    },
+    {
+      "date": "2026-11-27",
+      "note": "Independent review: added the SEC proposed rule of 2026-11-24 restructuring the Consolidated Audit Trail (91 FR 76034) from govinfo.gov; it retains the CAT, and the stage in_progress 28 is unchanged."
     }
   ],
   "id": "c27-04",
-  "last_checked": "2026-11-03",
+  "last_checked": "2026-11-27",
   "layer": 1,
   "match": "partial",
   "mechanism": "agency_rule",
@@ -79,13 +83,16 @@
     },
     "flags": [
       "correction notice substance verified on govinfo.gov and uncertainties updated",
-      "no final SEC capital formation rule found in the record's sources"
+      "no final SEC capital formation rule found in the record's sources",
+      "Stage in_progress 28 kept; the CAT proposal retains the program and does not count toward termination."
     ],
     "mandate_check": "verified",
-    "mandate_note": "Pages 830 and 831 list simplifying Regulation A and CF with blue sky preemption, widening or dropping the accredited investor limit, micro-offering and finder exemptions, permanent EGC relief, terminating the CAT and replacing Rule 144; the proposal matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-11-03",
-    "reviewer": "independent review",
+    "mandate_note": "pp.830 to 831 list Regulation A and CF simplification with blue sky preemption, accredited investor changes, micro-offering and finder exemptions, permanent EGC relief, ending the CAT and replacing Rule 144; the proposal matches.",
+    "model": "claude-opus-5-5",
+    "prior_model": "claude-opus",
+    "prior_reviewer": "independent review",
+    "reviewed_at": "2026-11-27",
+    "reviewer": "independent reviewer",
     "source_checks": [
       {
         "note": "Notice and request for comment, 91 FR 63335-63344, 2026-10-05, Release No. 33-11445, File No. 4-931, comments close 2026-12-04; a request for comment only, consistent with in_progress resting on proposals and CAT cost steps.",
@@ -101,6 +108,11 @@
         "note": "Not reopened in this review; earlier reviews read it as a concept release proposing no termination, which keeps the CAT item short of the recommendation.",
         "result": "supports",
         "url": "https://www.sec.gov/newsroom/press-releases/2026-37-sec-seeks-public-comment-consolidated-audit-trail-other-audit-trails-data-sources"
+      },
+      {
+        "note": "Read 2026-11-27 (first 100,000 of about 668,000 characters): proposed rule, 91 FR 76034, Release 34-106950, File S7-2026-40, RIN 3235-AN54, comments to 2027-01-25; rescinds Rule 613, adds Rule 17a-26, CAT retained under Commission control; Part V.E.1 rejects elimination. Diverges from the terminate sub-element; stage unchanged.",
+        "result": "partial",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-24/pdf/2026-23951.pdf"
       }
     ],
     "stage_change_reason": "Stage in_progress kept at 28: the CAT exemption and cost-reducing plan amendment are operative partial steps, and the offering, reporting and filer-status rules are formal proposals with comments closed; nothing is final and the CAT is not terminated, so the record sits at the low end of in_progress."
@@ -206,10 +218,17 @@
       "publisher": "Federal Register / SEC",
       "title": "Potential Designation of Passage of an Accredited Investor Exam (correction, 91 FR 69282)",
       "url": "https://www.federalregister.gov/documents/2026/11/03/C1-2026-20310/potential-designation-of-passage-of-an-accredited-investor-exam-to-be-developed-by-finra-as"
+    },
+    {
+      "date": "2026-11-24",
+      "kind": "primary",
+      "publisher": "Federal Register / GovInfo (SEC)",
+      "title": "Restructuring the Governance and Funding Model of the Consolidated Audit Trail (91 FR 76034)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-24/pdf/2026-23951.pdf"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "SEC action so far is mostly proposals. In May 2026 the SEC proposed registered offering reform (91 FR 31022, published 2026-05-26: broader Form S-3 shelf eligibility and, through a definition of qualified purchaser, preemption of state registration for all registered offerings, not only exchange-listed ones), optional semiannual reporting, and simplified filer categories with wider scaled disclosure; a law-firm alert dated 2026-09-01 reports that all comment periods had closed and that final rules were expected soon, with no adoption reported; Federal Register listings of SEC final rules published from 2026-06-01 through 2026-10-17 show only technical and administrative rules. On 2026-09-30 the SEC requested comment on possible new routes to accredited investor status (a FINRA-developed exam and certain professional credentials), without proposing rule text for them; the FINRA exam notice was published in the Federal Register on 2026-10-05 (91 FR 63335) with comments due 2026-12-04. On the Consolidated Audit Trail it exempted certain personal-data reporting (2025-02-10), approved an amendment to cut its costs (2026-03-27) and issued a concept release on its future (2026-04-16, Release No. 34-105251), which seeks comment before any rulemaking and proposes no termination; the CAT remains in operation. Changes to Regulation A, Regulation CF, micro-offerings, finders and Rule 144 were not found in the sources reviewed.",
+  "status_summary": "SEC action so far is mostly proposals. In May 2026 the SEC proposed registered offering reform (91 FR 31022, published 2026-05-26: broader Form S-3 shelf eligibility and, through a definition of qualified purchaser, preemption of state registration for all registered offerings, not only exchange-listed ones), optional semiannual reporting, and simplified filer categories with wider scaled disclosure; a law-firm alert dated 2026-09-01 reports that all comment periods had closed and that final rules were expected soon, with no adoption reported; Federal Register listings of SEC final rules published from 2026-06-01 through 2026-10-17 show only technical and administrative rules. On 2026-09-30 the SEC requested comment on possible new routes to accredited investor status (a FINRA-developed exam and certain professional credentials), without proposing rule text for them; the FINRA exam notice was published in the Federal Register on 2026-10-05 (91 FR 63335) with comments due 2026-12-04. On the Consolidated Audit Trail it exempted certain personal-data reporting (2025-02-10), approved an amendment to cut its costs (2026-03-27) and issued a concept release on its future (2026-04-16, Release No. 34-105251), which seeks comment before any rulemaking and proposes no termination; the CAT remains in operation. Changes to Regulation A, Regulation CF, micro-offerings, finders and Rule 144 were not found in the sources reviewed. On 2026-11-24 the SEC proposed rescinding Rule 613 and moving CAT reporting to a Commission-overseen repository under a new Rule 17a-26 (91 FR 76034), expressly rejecting elimination of the CAT; this restructures rather than ends the program.",
   "timeline": [
     {
       "date": "2025-02-10",
@@ -266,10 +285,17 @@
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.federalregister.gov/documents/2026/10/05/2026-20310/potential-designation-of-passage-of-an-accredited-investor-exam-to-be-developed-by-finra-as"
+    },
+    {
+      "date": "2026-11-24",
+      "event": "The SEC published a proposed rule, Restructuring the Governance and Funding Model of the Consolidated Audit Trail (91 FR 76034, Release No. 34-106950, File No. S7-2026-40, RIN 3235-AN54; comments due 2027-01-25), which would rescind Rule 613 (the exchange-and-FINRA national market system plan) and add Rule 17a-26 so that exchanges and broker-dealers report to a central repository overseen by the Commission; the release considers eliminating the CAT as an alternative and rejects it, so the CAT is retained under Commission control.",
+      "kind": "primary",
+      "source": "Federal Register (SEC)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-24/pdf/2026-23951.pdf"
     }
   ],
   "title": "Reduce SEC barriers to capital formation and terminate the Consolidated Audit Trail",
   "tracked": true,
-  "uncertainties": "The registered offering proposal (91 FR 31022) was read in review on 2026-10-17 through about 100,000 of 115,000 characters on federalregister.gov, covering its summary and main proposals; the semiannual reporting and filer-status proposals were read only as titles and summaries. The Federal Register lists of SEC proposed and final rules since 2025-01-20 (first 40 each) showed no Regulation A, Regulation CF, accredited investor, micro-offering, finder or Rule 144 rulemaking, but SEC staff statements, exemptive orders or items on the Unified Agenda were not checked. The SEC's digital asset actions (Mandate p. 835) are not covered here. Progress is a judgment call: proposals are not final, and only the CAT exemption and cost amendment are operative. A Federal Register query for SEC final rules published since 2026-06-01, run 2026-10-17, returned eight technical or administrative items (EDGAR Filer Manual, quorum requirement, Form PF compliance date, governance technical amendments, delegations, FDTA data standards, Form X-17A-5, a correction) and no final offering, reporting or filer-status rule. The CAT concept release (Release No. 34-105251) seeks comment on basic aspects of the CAT, including what the release calls its existential aspects, but proposes no rule; its 2026-04-20 Federal Register date was not verified in this review. The 2026-09-30 accredited investor items are requests for comment whose comment periods run from a later Federal Register publication. A correction document to the FINRA exam notice (FR Doc. C1-2026-20310, 91 FR 69282, published 2026-11-03) was read on govinfo.gov: it replaces the ADDRESSES section (comment submission instructions for File No. 4-931) and changes no dates, so the 2026-12-04 comment deadline stands; it is a clerical correction and is not entered as an event.",
-  "updated_at": "2026-11-03"
+  "uncertainties": "The registered offering proposal (91 FR 31022) was read in review on 2026-10-17 through about 100,000 of 115,000 characters on federalregister.gov, covering its summary and main proposals; the semiannual reporting and filer-status proposals were read only as titles and summaries. The Federal Register lists of SEC proposed and final rules since 2025-01-20 (first 40 each) showed no Regulation A, Regulation CF, accredited investor, micro-offering, finder or Rule 144 rulemaking, but SEC staff statements, exemptive orders or items on the Unified Agenda were not checked. The SEC's digital asset actions (Mandate p. 835) are not covered here. Progress is a judgment call: proposals are not final, and only the CAT exemption and cost amendment are operative. A Federal Register query for SEC final rules published since 2026-06-01, run 2026-10-17, returned eight technical or administrative items (EDGAR Filer Manual, quorum requirement, Form PF compliance date, governance technical amendments, delegations, FDTA data standards, Form X-17A-5, a correction) and no final offering, reporting or filer-status rule. The CAT concept release (Release No. 34-105251) seeks comment on basic aspects of the CAT, including what the release calls its existential aspects, but proposes no rule; its 2026-04-20 Federal Register date was not verified in this review. The 2026-09-30 accredited investor items are requests for comment whose comment periods run from a later Federal Register publication. A correction document to the FINRA exam notice (FR Doc. C1-2026-20310, 91 FR 69282, published 2026-11-03) was read on govinfo.gov: it replaces the ADDRESSES section (comment submission instructions for File No. 4-931) and changes no dates, so the 2026-12-04 comment deadline stands; it is a clerical correction and is not entered as an event. Update 2026-11-27: the CAT proposal of 2026-11-24 was read in part (first 100,000 of about 668,000 characters); cost-savings estimates and effective dates were not seen. It retains the CAT, so it does not terminate it as the Mandate recommends. A related SEC exemptive relief order on CAT cost recovery for Period 4 of the financial accountability milestones (FR Doc. 2026-23950, 2026-11-25) was listed but not read.",
+  "updated_at": "2026-11-27"
 }

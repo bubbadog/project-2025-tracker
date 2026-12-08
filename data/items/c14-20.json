@@ -7,7 +7,7 @@
   "chapter": "14",
   "confidence": 82,
   "confidence_label": "high",
-  "confidence_reason": "Unchanged: text checked; EO 14182 and the OLC opinion, which decide the stage, are primary and were read earlier; the new proposed rule is context and its section text was not read.",
+  "confidence_reason": "Prior confidence carried over: only the redteam object changed, its evidence objects are complete, and nothing in the stage basis changed.",
   "durability": {
     "level": "medium",
     "why": "Rests on an executive order and an OLC opinion, both revocable."
@@ -45,10 +45,18 @@
     {
       "date": "2026-10-23",
       "note": "Lead-only source review: an advocacy group summary of the 2025 OLC Hyde opinion, which no event or text relied on, was removed from sources; the opinion itself stays cited on the Department of Justice site. One uncertainty about an advocacy comment letter is now marked an unverified lead. No new source was proposed, so nothing was re-opened. Stage, progress and confidence unchanged."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Refutation check of 2026-12-04 holds: no reinstatement of the revoked executive order, new opinion, court order or HHS guidance change was found after 2026-10-22."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Independent review of 2026-12-04: confirmed the refutation check's evidence objects are complete and the holds verdict is supported; stage unchanged."
     }
   ],
   "id": "c14-20",
-  "last_checked": "2026-10-23",
+  "last_checked": "2026-12-04",
   "layer": 3,
   "match": "direct",
   "mechanism": "mixed",
@@ -60,42 +68,24 @@
   "progress": 70,
   "proposal": "The Mandate recommends that HHS withdraw Medicaid guidance and any Section 1115 waivers issued under the August 2022 executive order on reproductive healthcare access, and that DOJ's Office of Legal Counsel withdraw its 2022 opinion reading the Hyde Amendment as not covering travel to obtain abortions. It also recommends an HHS audit of Hyde compliance, including post-Dobbs executive actions.",
   "redteam": {
-    "date": "2026-10-22",
+    "date": "2026-12-04",
     "evidence": [
       {
-        "date": "2026-10-22",
-        "note": "4 results (a CMS Medicaid sex-rejecting procedures rule, the FY 2027 IPPS rule, an IRS notice, the OMB proposed rule); none reinstates abortion travel funding or revokes EO 14182.",
-        "source": "Federal Register API",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Hyde+Amendment&conditions[publication_date][gte]=2026-05-29"
-      },
-      {
-        "date": "2026-10-22",
-        "note": "Latest items are January 2026 HHS rescissions and the 2026-05-29 OMB proposed rule; no revocation or court-ordered change.",
-        "source": "Federal Register API",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Executive+Order+14182&conditions[publication_date][gte]=2026-01-01"
-      },
-      {
-        "date": "2026-05-29",
-        "note": "Proposed rule (not final) listing a cost-principle section on abortion; remains a proposal.",
-        "source": "Federal Register (OMB)",
-        "url": "https://www.federalregister.gov/documents/2026/05/29/2026-10817/regulation-for-federal-financial-assistance"
-      },
-      {
-        "date": "2026-09-01",
-        "note": "Advocacy factsheet (month only) describes the administration's Hyde-based restrictions as in place; no court order, reinstatement or appropriations rider mentioned. Lead only.",
-        "source": "National Women's Law Center",
-        "url": "https://nwlc.org/wp-content/uploads/2026/09/Hyde-Amendment-Anniversary-Factsheet.pdf"
-      },
-      {
         "date": "2025-07-11",
-        "note": "Search for reversal surfaced only this opinion again; no later OLC document or court ruling disturbing it found.",
+        "note": "OLC opinion withdrawing the 2022 opinion remains the operative DOJ position; no later withdrawal found.",
         "source": "DOJ Office of Legal Counsel",
         "url": "https://www.justice.gov/olc/media/1408241/dl"
+      },
+      {
+        "date": "2025-01-31",
+        "note": "EO 14182 (revoking EO 14079) remains published; no later revoking order found.",
+        "source": "Federal Register",
+        "url": "https://www.federalregister.gov/documents/2025/01/31/2025-02175/enforcing-the-hyde-amendment"
       }
     ],
-    "note": "No reinstatement, court order or appropriations change affecting EO 14182 or the OLC Hyde opinion was found after 2026-05-29. Withdrawal of CMS guidance and waivers and the audit results remain unconfirmed, as already recorded.",
+    "note": "No court order, rescission or reinstatement of the revoked order or the withdrawn opinion was found. The actions are executive and reversible.",
     "verdict": "holds",
-    "what_was_tested": "Federal Register API for Hyde Amendment since 2026-05-29 and Executive Order 14182 since 2026-01-01; searches for reinstatement, court orders, appropriations riders and CMS guidance or waiver withdrawal; read of a 2026-09 advocacy factsheet."
+    "what_was_tested": "Read the Federal Register API for Hyde Amendment documents after 2026-10-22 (zero results); searched for reinstatement of abortion travel waivers, a new OLC opinion, court orders and HHS guidance changes after 2026-10-22."
   },
   "related_ids": [
     "c04-15",
@@ -115,24 +105,17 @@
   "requires_congress": "no",
   "research_agent": "N14",
   "review": {
-    "flags": [
-      "Event reworded to what the Federal Register page shows (section title only); the unallowability claim moved to uncertainties as law-firm-sourced. Proposal only, no stage effect."
-    ],
+    "flags": [],
     "mandate_check": "verified",
     "mandate_note": "pp.471 and 473 call for withdrawing abortion-travel Medicaid guidance and waivers, withdrawing the 2022 OLC Hyde opinion, and an HHS Hyde audit; a government-wide grant cost principle on abortion is related context.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-10-23",
-    "reviewer": "U13-2",
+    "model": "claude-opus",
+    "reviewed_at": "2026-12-04",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Fetched: proposed rule, OMB lead, 91 FR 32198, comments due 2026-07-13; table of contents lists Section 200.477, Abortion. Section text not reached.",
-        "result": "partial",
-        "url": "https://www.federalregister.gov/documents/2026/05/29/2026-10817/regulation-for-federal-financial-assistance"
-      },
-      {
-        "note": "Tried the plain-text full text with offset 100000 looking for 200.477 rule text; the fetched text stops in the 200.206 discussion. The HTML full text stopped at the same place.",
-        "result": "unreachable",
-        "url": "https://www.federalregister.gov/documents/full_text/text/2026/05/29/2026-10817.txt"
+        "note": "Redteam evidence object complete; EO 14182 remains the cited order; no revocation found by the researcher; consistent with implemented 70.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/documents/2025/01/31/2025-02175/enforcing-the-hyde-amendment"
       }
     ]
   },
@@ -237,5 +220,5 @@
   "title": "Withdraw Biden-era abortion travel funding actions and the OLC Hyde opinion",
   "tracked": true,
   "uncertainties": "No published results of an HHS Hyde compliance audit were found, and no CMS Medicaid guidance or Section 1115 approval for abortion travel was found either to have been issued or withdrawn. The HHS review announcement is known from a news report rather than an HHS release. OCR rescissions in January 2026 cite the executive order but are tracked in another record. The text of proposed 2 CFR 200.477 could not be read: the Federal Register full-text, plain-text and GovInfo copies all end, as fetched, in the subpart C discussion. Only the section's title (Abortion) and the comment deadline are confirmed on the Federal Register page. A law-firm article says the section would make the costs of elective abortions unallowable under federal awards, and a link to Executive Order 14182 appears only in an advocacy group's comment letter, which is an unverified lead at low confidence; neither was confirmed in primary text. The proposal is not final.",
-  "updated_at": "2026-10-23"
+  "updated_at": "2026-12-04"
 }

@@ -4,9 +4,9 @@
     "Damages would need legislation or a settlement authority; none was found"
   ],
   "chapter": "14",
-  "confidence": 65,
+  "confidence": 68,
   "confidence_label": "medium",
-  "confidence_reason": "Chapter text pp. 475 to 476 checked; the FY 2026 inpatient final rule on federalregister.gov was read in its executive summary only, and the absence of a damages program rests on a limited search, so the record stays medium.",
+  "confidence_reason": "The inpatient, psychiatric facility and rehabilitation facility final rules confirm removal of the staff vaccination reporting measure, the psychiatric rule re-read in review on govinfo.gov; the absence of any damages or mask step rests on limited searches.",
   "durability": {
     "level": "medium",
     "why": "The 2023 withdrawal and the 2025 measure removals are final rules that later rulemaking could reverse; no damages mechanism exists."
@@ -32,10 +32,14 @@
     {
       "date": "2026-10-18",
       "note": "Primary-source review re-read the FY 2026 inpatient payment final rule on federalregister.gov, confirmed the reporting measure removal, and kept the stage at proposed 5."
+    },
+    {
+      "date": "2026-11-27",
+      "note": "Added the FY 2026 inpatient rehabilitation and inpatient psychiatric facility final rules of 2025-08-05 (read on govinfo.gov), which also remove the staff COVID-19 vaccination reporting measure; stage stays proposed at 5."
     }
   ],
   "id": "c14-46",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-11-27",
   "layer": 3,
   "match": "parallel",
   "mechanism": "agency_rule",
@@ -60,18 +64,31 @@
   "review": {
     "flags": [
       "Stage kept at proposed 5 (parallel); not_started 0 remains the alternative because the mandate itself was withdrawn in 2023 before the period and the in-period step concerns a reporting measure only.",
-      "The Federal Register API query listed as a primary source is a database check, not an action; it is kept as a source but is not a timeline event."
+      "The Federal Register API query listed as a primary source is a database check, not an action; it is kept as a source but is not a timeline event.",
+      "2026-11-27: two 2025-08-05 final rules (IRF CMS-1829-F; IPF CMS-1831-F) added as parallel events; stage proposed 5 kept since they concern a reporting measure, not a requirement or damages."
     ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Pages 475 and 476 ask CMS to announce nonenforcement of and revoke the COVID-19 vaccination mandate on Medicare and Medicaid hospitals, refrain from general mask mandates on facilities or personnel, and pay damages to professionals dismissed because of the mandate; the paraphrase fits (the text names hospitals, the record adds other facilities, which matches the scope of the 2021 rule).",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "verified",
+    "mandate_note": "Pages 475 to 476 re-read: CMS should announce nonenforcement of and revoke the COVID-19 vaccination mandate, refrain from general mask mandates, and pay damages to professionals dismissed over the mandate. Paraphrase accurate.",
+    "model": "claude-opus-5-5",
+    "previous_model": "claude-opus",
+    "previous_reviewer": "independent AI reviewer (primary-source lift)",
+    "reviewed_at": "2026-11-27",
+    "reviewer": "independent reviewer",
     "source_checks": [
       {
         "note": "90 FR 36536, doc 2025-14681, CMS-1833-F, effective 2025-10-01; executive summary I.A.2.f confirms removal of the HCP COVID-19 vaccination measure from Hospital IQR from CY 2024 reporting; removal section body not displayed.",
         "result": "supports",
         "url": "https://www.federalregister.gov/documents/2025/08/04/2025-14681/medicare-program-hospital-inpatient-prospective-payment-systems-for-acute-care-hospitals-ipps-and"
+      },
+      {
+        "note": "Read 2026-11-27 (first 100,000 characters): CMS-1831-F, RIN 0938-AV46, 90 FR 37628, published 2025-08-05, effective 2025-10-01, finalizes removal of the COVID-19 HCP vaccination measure from the IPFQR Program. Supports a parallel step at proposed 5.",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-05/html/2025-14781.htm"
+      },
+      {
+        "note": "Not re-read in review; researcher read the first 100,000 characters (CMS-1829-F, 90 FR 37678, removal from the IRF QRP).",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-05/pdf/2025-14780.pdf"
       }
     ]
   },
@@ -124,10 +141,24 @@
       "publisher": "Federal Register",
       "title": "Federal Register API search for the COVID-19 Vaccination Coverage among Healthcare Personnel measure in rules, 2025-01-20 onward (seven payment rules)",
       "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22COVID-19+Vaccination+Coverage+among+Healthcare+Personnel%22&conditions[publication_date][gte]=2025-01-20&conditions[type][]=RULE&order=newest"
+    },
+    {
+      "date": "2025-08-05",
+      "kind": "primary",
+      "publisher": "GovInfo (Federal Register)",
+      "title": "Medicare Program; FY 2026 Inpatient Rehabilitation Facility Prospective Payment System final rule (CMS-1829-F), 90 FR 37678",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-05/pdf/2025-14780.pdf"
+    },
+    {
+      "date": "2025-08-05",
+      "kind": "primary",
+      "publisher": "GovInfo (Federal Register)",
+      "title": "Medicare Program; FY 2026 Inpatient Psychiatric Facilities Prospective Payment System Rate Update final rule (CMS-1831-F), 90 FR 37628",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-05/html/2025-14781.htm"
     }
   ],
   "stage": "proposed",
-  "status_summary": "The staff vaccination mandate was withdrawn before the period: CMS published a final rule on 2023-06-05, effective 2023-08-04, removing the requirements, so the nonenforcement and revocation items were satisfied before 2025-01-20 and are not counted. Since the period began, CMS has removed the COVID-19 vaccination coverage among health care personnel reporting measure from quality programs, starting with the FY 2026 hospital inpatient final rule published 2025-08-04, a parallel step away from tracking staff vaccination. No CMS action on damages for dismissed workers and no CMS facility mask mandate was found.",
+  "status_summary": "The staff vaccination mandate was withdrawn before the period: CMS published a final rule on 2023-06-05, effective 2023-08-04, removing the requirements, so the nonenforcement and revocation items were satisfied before 2025-01-20 and are not counted. Since the period began, CMS has removed the COVID-19 vaccination coverage among health care personnel reporting measure from quality programs, starting with the FY 2026 hospital inpatient final rule published 2025-08-04, a parallel step away from tracking staff vaccination. No CMS action on damages for dismissed workers and no CMS facility mask mandate was found. The same measure was also removed from the inpatient rehabilitation facility and inpatient psychiatric facility quality reporting programs in final rules published 2025-08-05.",
   "timeline": [
     {
       "date": "2025-08-04",
@@ -135,10 +166,24 @@
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.federalregister.gov/documents/2025/08/04/2025-14681/medicare-program-hospital-inpatient-prospective-payment-systems-for-acute-care-hospitals-ipps-and"
+    },
+    {
+      "date": "2025-08-05",
+      "event": "CMS published the FY 2026 inpatient rehabilitation facility prospective payment system final rule (CMS-1829-F, RIN 0938-AV48, 90 FR 37678, effective 2025-10-01), which finalizes removal of the COVID-19 Vaccination Coverage among Healthcare Personnel measure from the IRF Quality Reporting Program beginning with the FY 2026 program.",
+      "kind": "primary",
+      "source": "GovInfo (Federal Register)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-05/pdf/2025-14780.pdf"
+    },
+    {
+      "date": "2025-08-05",
+      "event": "CMS published the FY 2026 inpatient psychiatric facilities prospective payment system rate update final rule (CMS-1831-F, RIN 0938-AV46, 90 FR 37628, effective 2025-10-01), which finalizes removal of the COVID-19 Vaccination Coverage Among Healthcare Personnel measure from the Inpatient Psychiatric Facility Quality Reporting Program.",
+      "kind": "primary",
+      "source": "GovInfo (Federal Register)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-05/html/2025-14781.htm"
     }
   ],
   "title": "End the CMS staff COVID-19 vaccine mandate, avoid mask mandates, pay dismissed workers",
   "tracked": true,
-  "uncertainties": "Mandate text on pages 475 and 476 was checked. The 2023 final rule (88 FR 36485) was read on the Federal Register host (page truncated at the end). The FY 2026 inpatient final rule (90 FR 36536, CMS-1833-F) was re-read on the Federal Register host in its executive summary, which confirms removal of the health care personnel COVID-19 vaccination measure from the Hospital Inpatient Quality Reporting Program beginning with the CY 2024 reporting period; the body of the removal section (X.C.4.b) was not displayed in the web version. A Federal Register API query found seven payment rules since 2025-01-20 that discuss the measure; removals from other programs (outpatient, ambulatory surgical center, psychiatric, rehabilitation, skilled nursing) were seen only in search excerpts and are not listed as events. Two web searches on reinstatement, back pay or damages for health care workers returned nothing relevant to CMS, so absence of a damages step rests on a limited search. The measure is a reporting measure, not a vaccination requirement, which is why the match is parallel. Records c04-02 (military reinstatement) and c00-21 (Foreword mask and vaccine item) cover related items.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "Mandate text on pages 475 and 476 was checked. The 2023 final rule (88 FR 36485) was read on the Federal Register host (page truncated at the end). The FY 2026 inpatient final rule (90 FR 36536, CMS-1833-F) was re-read on the Federal Register host in its executive summary, which confirms removal of the health care personnel COVID-19 vaccination measure from the Hospital Inpatient Quality Reporting Program beginning with the CY 2024 reporting period; the body of the removal section (X.C.4.b) was not displayed in the web version. A Federal Register API query found seven payment rules since 2025-01-20 that discuss the measure; removals from the IRF and inpatient psychiatric facility quality reporting programs were read on govinfo.gov (first pages of each rule, 2026-11-27) and are listed as events; removals from the outpatient, ambulatory surgical center and skilled nursing programs were seen only in search excerpts and are not listed. A web search for 2026 rules found no CMS action on damages for dismissed workers or a facility mask mandate; the FY 2027 skilled nursing final rule (CMS-1843-F, 2026-07-31) appeared in results but was not read. Two web searches on reinstatement, back pay or damages for health care workers returned nothing relevant to CMS, so absence of a damages step rests on a limited search. The measure is a reporting measure, not a vaccination requirement, which is why the match is parallel. Records c04-02 (military reinstatement) and c00-21 (Foreword mask and vaccine item) cover related items.",
+  "updated_at": "2026-11-27"
 }

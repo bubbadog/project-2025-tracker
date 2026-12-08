@@ -41,10 +41,14 @@
     {
       "date": "2026-11-03",
       "note": "Freshness check added H.R. 9544 (introduced 2026-06-30, risk adjustment and benchmark changes, no default enrollment) from govinfo.gov; the other bills show no new action and stage is unchanged. Independent review confirmed proposed 10 and verified the new H.R. 9544 event and its bill status on govinfo.gov; no field changes."
+    },
+    {
+      "date": "2026-11-27",
+      "note": "Independent review: added the CMS CY 2028 Medicare Advantage proposed rule (91 FR 76314) from govinfo.gov, including its ADVaNCE MA model and a default-enrollment comment solicitation, as parallel administrative context; stage proposed 10 unchanged."
     }
   ],
   "id": "c14-37",
-  "last_checked": "2026-11-03",
+  "last_checked": "2026-11-27",
   "layer": 3,
   "match": "partial",
   "mechanism": "mixed",
@@ -76,13 +80,17 @@
       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3467.xml"
     },
     "flags": [
-      "H.R. 9544 verified as related context; it does not move the stage"
+      "H.R. 9544 verified as related context; it does not move the stage",
+      "Corrected the event: the researcher's text said no default-enrollment item was in the part read; the rule solicits comment on an optional default enrollment process.",
+      "Stage proposed 10 kept (parallel only)."
     ],
     "mandate_check": "verified",
-    "mandate_note": "Pages 464 and 465 list legislative proposals: make Medicare Advantage the default, give beneficiaries direct control of Medicare dollars, remove policies that micromanage plans, replace the formula payment model with competitive bidding, reconfigure risk adjustment, and remove limits on drug, hospice and medical savings account benefits; the proposal matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-11-03",
-    "reviewer": "independent review",
+    "mandate_note": "pp.464 to 465 list legislative proposals: Medicare Advantage as the default, direct beneficiary control of Medicare dollars, competitive bidding, a reconfigured risk adjustment model and removal of benefit limits; the proposal matches.",
+    "model": "claude-opus-5-5",
+    "prior_model": "claude-opus",
+    "prior_reviewer": "independent review",
+    "reviewed_at": "2026-11-27",
+    "reviewer": "independent reviewer",
     "source_checks": [
       {
         "note": "Save MEDICARE Act of 2026: excludes chart review and health risk assessment diagnoses, favorable selection benchmark adjustment, RADV timelines, mostly from 2028; no default enrollment, competitive bidding or MSA provision. Touches risk adjustment in a different direction; does not raise the stage.",
@@ -98,6 +106,11 @@
         "note": "Not reopened in this review; earlier review read it as introduction, referral and sponsor remarks only, which keeps proposed 10.",
         "result": "supports",
         "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3467.xml"
+      },
+      {
+        "note": "Read 2026-11-27 (first 100,000 of about 1,946,000 characters): CMS-4214-P2, RIN 0938-AV88, 91 FR 76314, comments to 2027-01-19; mandatory 1115A ADVaNCE MA model with an alternative quality program, targeted supplemental benefits and shadow-tested risk adjustment; comment solicitation on an optional default enrollment process. Administrative and parallel only; stage unchanged.",
+        "result": "partial",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-25/pdf/2026-23960.pdf"
       }
     ],
     "stage_change_reason": "The recommendation is legislative; the one aligned bill (H.R. 3467) has only introduction, referral and sponsor remarks recorded, which is the low end of proposed. CMS rule-level changes are parallel and do not raise the stage."
@@ -186,10 +199,17 @@
       "publisher": "GovInfo",
       "title": "BILLSTATUS H.R. 9544",
       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9544.xml"
+    },
+    {
+      "date": "2026-11-25",
+      "kind": "primary",
+      "publisher": "Federal Register / GovInfo (CMS)",
+      "title": "Medicare Program; Contract Year 2028 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, and PACE (91 FR 76314)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-25/pdf/2026-23960.pdf"
     }
   ],
   "stage": "proposed",
-  "status_summary": "H.R. 3467, introduced 2025-05-15 and referred to Ways and Means and Energy and Commerce, would from 2028 automatically enroll eligible beneficiaries in the lowest-premium Medicare Advantage plan, change the benchmark and risk adjustment and address hospice; bill status on GovInfo lists only introduction, referral and sponsor remarks in the Congressional Record on 2025-06-03, with no committee action recorded. H.R. 6114, introduced 2025-11-18, would instead bar HHS from using previously appropriated funds to make Medicare Advantage the default, and also shows referral only. H.R. 9544, introduced 2026-06-30, would instead revise Medicare Advantage risk adjustment and benchmarks from 2028 and has no default enrollment provision; bill status lists referral to committees and a 2026-07-17 subcommittee referral. CMS separately issued the CY 2027 Medicare Advantage final rule (published 2026-04-06, effective 2026-06-01), which rescinds several plan requirements, and the CY 2027 rate announcement, which keeps the 2024 risk model; these administrative steps do not count toward a legislative recommendation. No bill replacing the payment formula with competitive bidding or giving beneficiaries direct control of Medicare dollars was found.",
+  "status_summary": "H.R. 3467, introduced 2025-05-15 and referred to Ways and Means and Energy and Commerce, would from 2028 automatically enroll eligible beneficiaries in the lowest-premium Medicare Advantage plan, change the benchmark and risk adjustment and address hospice; bill status on GovInfo lists only introduction, referral and sponsor remarks in the Congressional Record on 2025-06-03, with no committee action recorded. H.R. 6114, introduced 2025-11-18, would instead bar HHS from using previously appropriated funds to make Medicare Advantage the default, and also shows referral only. H.R. 9544, introduced 2026-06-30, would instead revise Medicare Advantage risk adjustment and benchmarks from 2028 and has no default enrollment provision; bill status lists referral to committees and a 2026-07-17 subcommittee referral. CMS separately issued the CY 2027 Medicare Advantage final rule (published 2026-04-06, effective 2026-06-01), which rescinds several plan requirements, and the CY 2027 rate announcement, which keeps the 2024 risk model; these administrative steps do not count toward a legislative recommendation. No bill replacing the payment formula with competitive bidding or giving beneficiaries direct control of Medicare dollars was found. The CY 2028 Medicare Advantage proposed rule (published 2026-11-25, 91 FR 76314) proposes a mandatory section 1115A model (ADVaNCE MA) that would shadow-test an alternative risk adjustment method for information only, and seeks comment on an optional default-enrollment process for an organization's own commercial or Marketplace enrollees; these are administrative steps parallel to the legislative recommendations.",
   "timeline": [
     {
       "date": "2025-05-15",
@@ -218,10 +238,17 @@
       "kind": "primary",
       "source": "GovInfo",
       "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9544ih/xml/BILLS-119hr9544ih.xml"
+    },
+    {
+      "date": "2026-11-25",
+      "event": "CMS published the proposed rule Medicare Program; Contract Year 2028 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, and Programs of All-Inclusive Care for the Elderly (91 FR 76314, FR Doc. 2026-23960; CMS-4214-P2; RIN 0938-AV88; docket CMS-2026-3533; comments due 2027-01-19), which includes a proposed mandatory section 1115A model for Medicare Advantage, Aligning Data and Value to Nurture Competition and Efficiency in Medicare Advantage (ADVaNCE MA), that would test an alternative quality program and shadow-test an alternative risk adjustment methodology for informational use only In the part read, CMS also seeks comment on an optional process, modeled on Medicaid default enrollment, to move individuals from an organization's commercial or Marketplace plans into its MA plan at initial coverage election unless they choose otherwise (under consideration, not proposed text); no competitive bidding proposal was seen.",
+      "kind": "primary",
+      "source": "Federal Register (CMS)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-25/pdf/2026-23960.pdf"
     }
   ],
   "title": "Make Medicare Advantage the default; competitive bidding and new risk adjustment",
   "tracked": true,
-  "uncertainties": "Mandate text on pages 464 and 465 was checked. H.R. 3467 text was read on GovInfo in earlier passes and its bill status in this review; it contains no medical savings account provision and does not amend the bidding process directly. The CY 2027 final rule page was truncated and its hospice, medical savings account and bidding content was not read. The bill search for competitive bidding or direct beneficiary spending control was limited, so a related bill could exist. Related record c14-17 covers RADV audits. H.R. 9544 touches the risk adjustment item but would lower or tighten Medicare Advantage payment rather than reconfigure it toward the Mandate's proposal (inference), so it is recorded without changing the stage. The bill status records for H.R. 3467 (latest action 2025-06-03) and H.R. 6114 (referral 2025-11-18) were re-opened on 2026-11-03 and show no further action. Two further searches (2026-11-03) for default enrollment or competitive bidding bills and for CMS Medicare Advantage rules after April 2026 found only coverage of the CY 2027 rule and rate notice already cited.",
-  "updated_at": "2026-11-03"
+  "uncertainties": "Mandate text on pages 464 and 465 was checked. H.R. 3467 text was read on GovInfo in earlier passes and its bill status in this review; it contains no medical savings account provision and does not amend the bidding process directly. The CY 2027 final rule page was truncated and its hospice, medical savings account and bidding content was not read. The bill search for competitive bidding or direct beneficiary spending control was limited, so a related bill could exist. Related record c14-17 covers RADV audits. H.R. 9544 touches the risk adjustment item but would lower or tighten Medicare Advantage payment rather than reconfigure it toward the Mandate's proposal (inference), so it is recorded without changing the stage. The bill status records for H.R. 3467 (latest action 2025-06-03) and H.R. 6114 (referral 2025-11-18) were re-opened on 2026-11-03 and show no further action. Two further searches (2026-11-03) for default enrollment or competitive bidding bills and for CMS Medicare Advantage rules after April 2026 found only coverage of the CY 2027 rule and rate notice already cited. Update 2026-11-27: the CY 2028 proposed rule was read in part (first 100,000 of about 1,946,000 characters); the ADVaNCE MA model design, start date and payment terms were not seen. An executive model testing risk adjustment is at most parallel to the legislative recommendations; stage left at proposed. Review 2026-11-27: in the same part read, CMS solicits comment on an optional seamless or default enrollment process for individuals aging in from an organization's commercial or Marketplace plans; this is narrower than making Medicare Advantage the default for all beneficiaries and is not a legislative change.",
+  "updated_at": "2026-11-27"
 }
