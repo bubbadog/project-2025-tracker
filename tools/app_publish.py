@@ -106,8 +106,10 @@ def check_key(path):
         raise SystemExit("ERROR: key file does not look like a PEM private key")
 
 
-def checked_tip(bundle, ref, skip_ui):
-    cmd = [sys.executable, os.path.join(ROOT, "tools", "fallback_export.py"), bundle]
+def checked_tip(bundle, ref, skip_ui, max_age_days):
+    cmd = [sys.executable, os.path.join(ROOT, "tools", "fallback_export.py"), bundle, "--data-only"]
+    if max_age_days:
+        cmd += ["--max-age-days", str(max_age_days)]
     if ref:
         cmd += ["--ref", ref]
     if skip_ui:
@@ -134,6 +136,7 @@ def main():
     ap.add_argument("--ref")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--skip-ui", action="store_true")
+    ap.add_argument("--max-age-days", type=float, default=4, help="refuse a bundle older than this (0 = no limit)")
     ap.add_argument("--app-id", default=os.environ.get("TRACKER_APP_ID"))
     ap.add_argument("--key", default=os.environ.get("TRACKER_APP_KEY") or os.path.expanduser("~/.config/tracker-publisher/key.pem"))
     ap.add_argument("--repo", default=REPO)
@@ -142,7 +145,7 @@ def main():
         raise SystemExit("ERROR: set TRACKER_APP_ID or pass --app-id")
     check_key(args.key)
 
-    tip = checked_tip(os.path.abspath(args.bundle), args.ref, args.skip_ui)
+    tip = checked_tip(os.path.abspath(args.bundle), args.ref, args.skip_ui, args.max_age_days)
     branch, subject = branch_name(tip)
     body = run(["git", "log", "-1", "--format=%b", tip]).stdout.strip()
     jwt = app_jwt(args.app_id, args.key)
