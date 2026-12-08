@@ -157,6 +157,56 @@ def check_diff(base, tip, env):
     return sorted(set(problems))
 
 
+DATA_PREFIXES = ("data/items/", "data/runs/", "data/meta/")
+DATA_FILES = ("MAINTAINING.md",)
+MAX_BLOB_BYTES = 5 * 1024 * 1024
+MAX_CHANGED_PATHS = 500
+
+
+def check_scope(base, tip):
+    """App route only: every changed path must be a data path (the same rule as
+    the author-guard check), every file a plain non-executable blob, and nothing
+    may collide with an existing path on a case-insensitive filesystem. This runs
+    BEFORE any code from the bundle's tree is executed."""
+    problems = []
+    raw = git("-c", "core.quotePath=true", "diff", "--raw", "--no-renames", "--no-abbrev", f"{base}..{tip}")
+    rows = [r for r in raw.splitlines() if r.startswith(":")]
+    if len(rows) > MAX_CHANGED_PATHS:
+        problems.append(f"scope: {len(rows)} changed paths, more than {MAX_CHANGED_PATHS}")
+    existing = {}
+    for name in git("ls-tree", "-r", "--name-only", base).splitlines():
+        existing.setdefault(name.lower(), set()).add(name)
+    for row in rows:
+        meta, _, path = row.partition("\t")
+        fields = meta[1:].split()
+        old_mode, new_mode, _old_sha, new_sha, status = fields[0], fields[1], fields[2], fields[3], fields[4]
+        ok_path = path.startswith(DATA_PREFIXES) or path in DATA_FILES
+        if not ok_path or ".." in path.split("/") or path.startswith('"'):
+            problems.append(f"scope: path outside the data folders: {path}")
+            continue
+        if new_mode != "000000" and new_mode != "100644":
+            problems.append(f"scope: {path} has mode {new_mode}; only plain files (100644) are allowed")
+        if new_mode != "000000":
+            size = int(git("cat-file", "-s", new_sha))
+            if size > MAX_BLOB_BYTES:
+                problems.append(f"scope: {path} is {size} bytes, over {MAX_BLOB_BYTES}")
+        clash = existing.get(path.lower(), set()) - {path}
+        if clash and new_mode != "000000":
+            problems.append(f"scope: {path} collides with an existing path that differs only in case or form")
+    return sorted(set(problems))
+
+
+def check_age(base, tip, max_days):
+    """Refuse a stale bundle: the newest commit must be at most max_days old."""
+    stamps = [int(t) for t in git("log", "--format=%at", f"{base}..{tip}").split()]
+    if not stamps:
+        return []
+    age = (time.time() - max(stamps)) / 86400
+    if age > max_days:
+        return [f"freshness: the newest commit is {age:.1f} days old, over the limit of {max_days}"]
+    return []
+
+
 def ui_test(args):
     chrome = args.chrome or os.environ.get("UITEST_CHROME") or ""
     if not chrome:
@@ -257,6 +307,10 @@ def main():
     ap.add_argument("--chrome")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-wait", action="store_true")
+    ap.add_argument("--data-only", action="store_true",
+                    help="app route: refuse any change outside the data folders before running anything from the bundle")
+    ap.add_argument("--max-age-days", type=float, default=0,
+                    help="refuse a bundle whose newest commit is older than this many days (0 = no limit)")
     ap.add_argument("--wait-minutes", type=int, default=25)
     args = ap.parse_args()
     bundle = os.path.abspath(args.bundle)
@@ -304,6 +358,17 @@ def main():
         problems.append("no private identifier list (TRACKER_FORBIDDEN_WORDS or .private/forbidden_words.txt); "
                         "the deploy job would catch a hit only after the push, so this tool requires it")
     problems += check_diff(main_sha, tip, env)
+    if args.max_age_days:
+        problems += check_age(main_sha, tip, args.max_age_days)
+    if args.data_only:
+        scope = check_scope(main_sha, tip)
+        if scope:
+            # Nothing from the bundle's tree is run: its validator could be the change.
+            problems += scope
+            for p in problems:
+                fail(p)
+            print(f"\nNot published: {len(problems)} problem(s). Nothing from the bundle was run and nothing was pushed.")
+            return 1
 
     print("3. validate --strict, build_snapshot and the browser test on the bundle's tree")
     rc = 0
