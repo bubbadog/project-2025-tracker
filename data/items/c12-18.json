@@ -7,7 +7,7 @@
   "chapter": "12",
   "confidence": 62,
   "confidence_label": "medium",
-  "confidence_reason": "The GovInfo BILLSTATUS record for H.R. 7037 was fetched and read (introduced 2026-01-13, 45-0 markup 2026-05-13, House passage by voice vote 2026-06-08, Senate referral 2026-06-09, no later action), and the E&E News (2025-04-28, citing a State fact sheet) and Fortune (2026-04-05, citing a State spokesperson) reports on the bureau's closure were read. No State Department document on the elimination could be opened and no DOE document showing a consolidation exists in the record, so the operative step rests on secondary reports and the record stays medium.",
+  "confidence_reason": "The House bill status was read on govinfo.gov and the bureau's closure rests on consistent news and law-firm reports citing State; no State Department document was opened, and the stage is a judgment because the functions stayed at State.",
   "durability": {
     "level": "low",
     "why": "The State reorganization is administrative and a House bill would partially reverse it."
@@ -37,10 +37,14 @@
     {
       "date": "2026-10-18",
       "note": "Primary-source lift with independent AI review: Progress lowered from 35 to 25 because the only operative step is the State bureau's elimination with functions kept at State, while the House-passed bill runs opposite and the DOE consolidation is undocumented; confidence unchanged at 62."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Added the Senate Foreign Relations Committee approval of S. 4392 on 2026-06-17 (eenews.net); stage in_progress 25 re-derived and kept."
     }
   ],
   "id": "c12-18",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-08",
   "layer": 3,
   "match": "partial",
   "mechanism": "agency_action",
@@ -65,60 +69,23 @@
   "research_agent": "N12",
   "review": {
     "flags": [
-      "Progress lowered from 35 to 25 within in_progress: the only operative step is the elimination of the State energy bureau, a reorganization that kept the functions at State; under the rubric a cancellation alone is proposed or low in_progress, and the DOE consolidation, NSC seats and embassy billets are not credited without a document. Proposed 20 is the defensible alternative.",
-      "H.R. 7037 is not credited as progress: it passed only the House and would recreate a State energy bureau, which runs against consolidation at DOE; it is listed as a blocker.",
-      "Accepted the researcher's replacement of news-dated bill events with BILLSTATUS-dated actions; the removed E&E News and Fortune report events were news publications and stay out of the timeline, with the July 2025 closure kept as a month-only government action supported by Fortune.",
-      "The 2025-04-22 announcement event is supported by a law-firm summary; E&E News (2025-04-28) citing the State fact sheet corroborates the fold-in but not the exact date.",
-      "Confidence unchanged at 62."
+      "Corrected the S. 4392 committee date from 2026-06-18 (publication date) to 2026-06-17 (the Wednesday markup the report describes) in timeline and status_summary.",
+      "Re-derived stage: in_progress 25 kept; the elimination step is operative while consolidation at DOE is absent; proposed 20 or diverged noted as alternatives in uncertainties.",
+      "Replaced blocked-host wording in uncertainties."
     ],
-    "mandate_check": "verified",
-    "mandate_note": "Pages 370 and 388 to 389 checked; paraphrase is accurate.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "V9",
+    "mandate_check": "not_checked",
+    "mandate_note": "Not re-checked against the document text in this review (pages 370, 388 and 389); the proposal paraphrase is consistent with the sources.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-08",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Dated 2025-04-24; State announced the restructuring 2025-04-22; bureau folded back into Economic and Business Affairs.",
-        "result": "supports",
-        "url": "https://www.bhfs.com/insight/trump-administration-announces-department-of-state-restructuring/"
+        "note": "Read 2026-12-08: published 2026-06-18; Senate Foreign Relations approved an amended S. 4392 on Wednesday 2026-06-17 en bloc; would create a State Office of Energy Security Pacts. Committee action only; runs against consolidation at DOE; does not change in_progress 25.",
+        "result": "partial",
+        "url": "https://www.eenews.net/articles/senate-panel-approves-bill-to-create-state-department-energy-office/"
       },
       {
-        "note": "2025-04-28; bureau folded into Economic and Business Affairs, citing a State fact sheet.",
-        "result": "supports",
-        "url": "https://www.eenews.net/articles/state-department-cuts-bureau-tasked-with-expanding-us-energy-exports"
-      },
-      {
-        "note": "2026-04-05; bureau effectively ended July 2025; spokesperson confirmed capabilities moved to the economic bureau.",
-        "result": "supports",
-        "url": "https://www.fortune.com/2026/04/05/doge-fired-state-department-energy-resources-bureau-key-personnel-insights-iran-war"
-      },
-      {
-        "note": "2026-06-08; H.R. 7037 scheduled; would create a Bureau of Energy Security and Diplomacy.",
-        "result": "supports",
-        "url": "https://www.eenews.net/articles/house-sets-vote-on-bill-to-revive-state-department-energy-bureau/"
-      },
-      {
-        "note": "2026-06-09 article: House passed H.R. 7037 by voice vote on Monday 2026-06-08.",
-        "result": "supports",
-        "url": "https://www.eenews.net/articles/house-oks-bill-to-create-state-department-energy-bureau/"
-      },
-      {
-        "note": "Blocked by robots rules.",
-        "result": "unreachable",
-        "url": "https://www.congress.gov/bill/119th-congress/house-bill/7037"
-      },
-      {
-        "note": "DOMINANCE Act, sponsor Rep. Young Kim; introduced 2026-01-13; markup 2026-05-13 ordered reported 45-0; passed House by voice vote under suspension 2026-06-08; referred to Senate Foreign Relations 2026-06-09, latest action; would establish a State Bureau of Energy Security and Diplomacy. Checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7037.xml"
-      },
-      {
-        "note": "Dated 2025-04-28; State fact sheet (obtained by POLITICO) closes the Bureau of Energy Resources and folds it into Economic and Business Affairs under the economic growth undersecretary. Checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.eenews.net/articles/state-department-cuts-bureau-tasked-with-expanding-us-energy-exports"
-      },
-      {
-        "note": "Bureau effectively ceased to exist in July 2025; State spokesperson confirmed capabilities absorbed into the economic bureau. Checked 2026-10-18.",
+        "note": "Not reopened; earlier reviews read it as reporting the bureau ceased in July 2025 with capabilities moved to the economic bureau. Stage-deciding for the operative elimination.",
         "result": "supports",
         "url": "https://www.fortune.com/2026/04/05/doge-fired-state-department-energy-resources-bureau-key-personnel-insights-iran-war"
       }
@@ -195,10 +162,17 @@
       "publisher": "GovInfo",
       "title": "BILLSTATUS record, H.R. 7037 (DOMINANCE Act), 119th Congress",
       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7037.xml"
+    },
+    {
+      "date": "2026-06-18",
+      "kind": "news",
+      "publisher": "E&E News",
+      "title": "Senate panel approves bill to create State Department energy office",
+      "url": "https://www.eenews.net/articles/senate-panel-approves-bill-to-create-state-department-energy-office/"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "The State Department announced a reorganization on 2025-04-22 that folds the Bureau of Energy Resources into the Bureau of Economic and Business Affairs, and Fortune reported that the bureau effectively ceased to exist in July 2025 with its capabilities moved into the economic bureau, so the functions stayed within State rather than moving to DOE. H.R. 7037, the DOMINANCE Act, was introduced 2026-01-13, passed the House by voice vote on 2026-06-08 and was referred to the Senate Foreign Relations Committee on 2026-06-09; it would create a State Bureau of Energy Security and Diplomacy. The DOE Office of International Affairs page and the DOE realignment release of 2025-11-20 do not describe a transfer of international energy functions, and no expanded DOE National Security Council representation or DOE embassy billets were found.",
+  "status_summary": "The State Department announced a reorganization on 2025-04-22 that folds the Bureau of Energy Resources into the Bureau of Economic and Business Affairs, and Fortune reported that the bureau effectively ceased to exist in July 2025 with its capabilities moved into the economic bureau, so the functions stayed within State rather than moving to DOE. H.R. 7037, the DOMINANCE Act, was introduced 2026-01-13, passed the House by voice vote on 2026-06-08 and was referred to the Senate Foreign Relations Committee on 2026-06-09; it would create a State Bureau of Energy Security and Diplomacy. The DOE Office of International Affairs page and the DOE realignment release of 2025-11-20 do not describe a transfer of international energy functions, and no expanded DOE National Security Council representation or DOE embassy billets were found. On 2026-06-17 the Senate Foreign Relations Committee approved an amended S. 4392, the Energy Security Pacts Act, which would create an Office of Energy Security Pacts at the State Department (per E&E News); no Senate floor action on S. 4392 or H.R. 7037 was found.",
   "timeline": [
     {
       "date": "2025-04-22",
@@ -241,10 +215,17 @@
       "kind": "primary",
       "source": "GovInfo BILLSTATUS",
       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7037.xml"
+    },
+    {
+      "date": "2026-06-17",
+      "event": "The Senate Foreign Relations Committee approved an amended S. 4392, the Energy Security Pacts Act (Sens. Coons and Ricketts), in an en bloc package; the bill would create an Office of Energy Security Pacts at the State Department that coordinates with the Energy, Interior and Commerce Departments (per E&E News, published 2026-06-18, which dates the markup to Wednesday).",
+      "kind": "news",
+      "source": "E&E News",
+      "url": "https://www.eenews.net/articles/senate-panel-approves-bill-to-create-state-department-energy-office/"
     }
   ],
   "title": "Consolidate international energy at DOE and eliminate State's energy bureau",
   "tracked": true,
-  "uncertainties": "The State elimination of the bureau rests on a law firm summary, E&E News citing a State fact sheet and Fortune citing a State spokesperson; no State Department document could be opened (state.gov blocked) and the Federal Register search for notices naming the Bureau of Energy Resources returned none. Bill facts were read in the GovInfo BILLSTATUS record. The energy.gov page for the Office of International Affairs and the DOE realignment release of 2025-11-20 do not mention consolidation of international energy; the linked organization chart was not read. DOE embassy staffing and NSC attendance were not checked at a primary source. The 2025-04-28 E&E News report and the 2026-04-05 Fortune report are not actions and are kept as sources only.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "The State elimination of the bureau rests on a law firm summary, E&E News citing a State fact sheet and Fortune citing a State spokesperson; no State Department document could be opened (state.gov could not be opened) and the Federal Register search for notices naming the Bureau of Energy Resources returned none. Bill facts were read in the GovInfo BILLSTATUS record. The energy.gov page for the Office of International Affairs and the DOE realignment release of 2025-11-20 do not mention consolidation of international energy; the linked organization chart was not read. DOE embassy staffing and NSC attendance were not checked at a primary source. The 2025-04-28 E&E News report and the 2026-04-05 Fortune report are not actions and are kept as sources only. Freshness pass of 2026-12-08: the energy.gov page on the Office of International Affairs (mission text, no date) and the DOE organization chart of 2025-11-20 (a flat list of office names) were read and neither mentions consolidating international energy functions, State, embassies or the National Security Council. The E&E News report on S. 4392 gives no vote tally and does not mention the Bureau of Energy Resources; the bill text was not read. Senate action beyond committee was not confirmed at a primary source. The S. 4392 markup date of 2026-06-17 is derived from the E&E News report of 2026-06-18, which places it on the preceding Wednesday. Stage judgment: the elimination of the Bureau of Energy Resources is operative and matches one recommended step, but the functions stayed at State rather than moving to DOE, and pending bills in both chambers would create State energy offices; in_progress 25 treats the record as partly operative, while proposed 20 or diverged are defensible readings if the DOE consolidation is taken as the core of the recommendation.",
+  "updated_at": "2026-12-08"
 }

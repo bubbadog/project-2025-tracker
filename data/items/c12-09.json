@@ -7,13 +7,13 @@
   "chapter": "12",
   "confidence": 74,
   "confidence_label": "medium",
-  "confidence_reason": "The stage-deciding final rule (90 FR 48221) was fetched and read, and the Energy Secretary's request notice (90 FR 42963) was confirmed through its API record; the blanket certificate proposal was read by the researcher, the 2026-02-24 confirmation rule only as an API record, and FERC's response to the request and individual certificate orders were not found or examined, so the stage could be understated.",
+  "confidence_reason": "The stage-deciding final rule (90 FR 48221) and the 2026-10-15 draft policy statement were read on Federal Register hosts; the 2025-09-12 termination order was read only as a copy hosted by Penn State Agricultural Law (research institution, corroborated by a law-firm post), and the need-only and project-only standards remain unadopted, so medium.",
   "durability": {
     "level": "medium",
     "why": "A final FERC rule needs new rulemaking to reverse, but policy statements, DOE requests and blanket certificate limits can be changed by later commissions; judicial review could also alter outcomes."
   },
   "est_completion": {
-    "basis": "The blanket certificate rule could be finalized in 2027 after comments closed in July 2026; the need-only and project-only NEPA standards have no pending FERC proceeding in the sources reviewed.",
+    "basis": "Inference: the blanket certificate rule could be finalized in 2027 after comments closed in July 2026, and the draft air-review policy statement (comments closed 2026-11-16) could be finalized in 2027; the need-only and project-only NEPA standards have no pending FERC proceeding in the sources reviewed.",
     "window": "2027"
   },
   "history": [
@@ -24,10 +24,14 @@
     {
       "date": "2026-10-18",
       "note": "Primary-source lift with independent AI review: Stage in_progress 35 confirmed against the final rule at 90 FR 48221; citations and wording tightened; confidence raised to 74."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Added FERC's 2025-09-12 order terminating the certificate policy proceeding (copy on aglaw.psu.edu, corroborated by morganlewis.com) and the 2026-10-15 draft policy statement on environmental review (public-inspection.federalregister.gov); stage unchanged."
     }
   ],
   "id": "c12-09",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-08",
   "layer": 2,
   "match": "partial",
   "mechanism": "mixed",
@@ -44,9 +48,9 @@
     "c00-15"
   ],
   "remaining": [
-    "FERC action on the Energy Secretary's request to rescind the 2022 draft certificate policy statement (outcome not found).",
-    "A FERC policy or rule limiting certificate decisions to market need and limiting NEPA review to the pipeline's own effects (none found).",
+    "A FERC policy or rule limiting certificate decisions to market need and limiting NEPA review to the pipeline's own effects (none found; the 2025-09-12 order keeps the 1999 framework).",
     "A final blanket certificate rule (comments closed 2026-07-27).",
+    "A final policy statement in Docket No. PL26-3-000 (comments closed 2026-11-16).",
     "Any measure on landowner protection and compensation, which the Mandate says Congress, states and FERC should consider (none found).",
     "FERC's treatment of climate considerations in LNG facility reviews (not assessed here; the DOE export side is tracked under c12-04)."
   ],
@@ -54,35 +58,31 @@
   "research_agent": "D4",
   "review": {
     "flags": [
-      "Accepted researcher's updates: FR citations added, statement that the rule leaves certificate standards in place, uncertainties updated after the blanket certificate proposal was read in full.",
-      "Edited the status_summary sentence on environmental effects to match the rule text: the rule says it changes only the construction start date and does not alter a project's environmental effects.",
-      "judgment call: in_progress 35 kept; proposed (20) is defensible because the operative rule is procedural and the need-only and project-only NEPA standards are not adopted."
+      "Draft policy statement event now carries the draft's own title; status_summary no longer asserts what the draft excludes, only that the notice does not address upstream or downstream emissions.",
+      "Added a Morgan Lewis post to corroborate the termination order; confidence held at 74 (below the 79 cap for a research-institution copy).",
+      "remaining: replaced the stale item on the Secretary's request with the outcome and added the PL26-3-000 final statement.",
+      "Uncertainties note the 2025-08-21 versus 2025-08-29 date difference for the Secretary's proposal."
     ],
-    "mandate_check": "verified",
-    "mandate_note": "Page 407 says FERC should limit certificate decisions to need for the gas and limit NEPA analysis to the pipeline's own impacts, and that Congress, states and FERC should consider landowner protection; page 408 says FERC should not use climate change to stop LNG projects and should ensure needed pipelines are reviewed and built in a timely manner; page 406 gives background. The paraphrase is accurate, but the LNG climate point duplicates c12-04.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "V8",
+    "mandate_check": "not_checked",
+    "mandate_note": "Not re-checked against the document text in this review (pages 406 to 408); the proposal paraphrase is consistent with the sources.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-08",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Final rule published 2025-10-10, effective 2025-11-10, removes 18 CFR 157.23, which barred construction authorizations while rehearing was pending; FERC cites delay reduction, reliability and resource adequacy and discusses Executive Orders 14154 and 14156 as context; 23 comments (12 supporting, 11 opposing). It also notes a temporary waiver of the rule issued 2025-06-18.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2025/10/10/2025-19533/removal-of-regulations-limiting-authorizations-to-proceed-with-construction-activities-pending"
-      },
-      {
-        "note": "Reviewer's Federal Register query returns only the 2025-09-05 notice of the Energy Secretary's request to rescind the 2022 draft certificate policy statement and the 2026-05-27 blanket certificate proposal; no FERC document rescinding the draft or adopting a new certificate policy appears, consistent with the record.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22certificate%20policy%20statement%22&conditions[agencies][]=federal-energy-regulatory-commission&conditions[publication_date][gte]=2025-08-01&per_page=20&order=newest"
-      },
-      {
-        "note": "Read: 90 FR 48221, docket RM25-9-000, issued 2025-10-07, published 2025-10-10, effective 2025-11-10; removes 18 CFR 157.23 and the cross-reference in 153.4; 23 comments (12 support, 11 oppose); FERC continues to apply existing NGA section 3 and 7 standards and the rule does not alter project environmental effects. Speeds procedure only. Checked 2026-10-18.",
+        "note": "Read 2026-12-08: Order Terminating Proceeding, 192 FERC 61,216, Docket Nos. PL18-1-000 and PL18-1-001, issued 2025-09-12; withdraws the draft Updated Certificate Policy Statement and keeps the 1999 framework. Research institution copy, no official copy found; resolves the pending request but adopts no need-only standard. Consistent with in_progress 35.",
         "result": "partial",
-        "url": "https://www.federalregister.gov/documents/2025/10/10/2025-19533/removal-of-regulations-limiting-authorizations-to-proceed-with-construction-activities-pending"
+        "url": "https://aglaw.psu.edu/wp-content/uploads/2025/10/9.12.25.FERC_.Term_.Policy.pdf"
       },
       {
-        "note": "API record: 90 FR 42963, published 2025-09-05, dockets PL18-1-000 and PL18-1-001; metadata only. Checked 2026-10-18.",
+        "note": "Read 2026-12-08: dated 2025-09-19; confirms the 2025-09-12 termination and continued use of the 1999 statement; gives 2025-08-21 for the Secretary's proposal.",
         "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents/2025-17044.json"
+        "url": "https://www.morganlewis.com/blogs/powerandpipes/2025/09/ferc-terminates-proceeding-to-update-1999-certificate-policy-statement"
+      },
+      {
+        "note": "Read 2026-12-08: FR Doc. 2026-21442, Docket No. PL26-3-000, dated 2026-10-15, scheduled for publication 2026-10-20, comments due 2026-11-16; draft would generally drop air dispersion modeling requests; no greenhouse gas or upstream and downstream discussion seen. Draft only; consistent with in_progress 35.",
+        "result": "partial",
+        "url": "https://public-inspection.federalregister.gov/2026-21442.pdf"
       }
     ]
   },
@@ -158,10 +158,45 @@
       "publisher": "Hunton Andrews Kurth",
       "title": "DOE Directs FERC to Rescind the Updated Certificate Policy Statement",
       "url": "https://www.hunton.com/the-nickel-report/doe-directs-ferc-to-rescind-the-updated-certificate-policy-statement"
+    },
+    {
+      "date": "2025-09-12",
+      "kind": "primary",
+      "publisher": "FERC (copy of the order hosted by Penn State Agricultural Law)",
+      "title": "Order Terminating Proceeding, 192 FERC ¶ 61,216 (Docket Nos. PL18-1-000 and PL18-1-001)",
+      "url": "https://aglaw.psu.edu/wp-content/uploads/2025/10/9.12.25.FERC_.Term_.Policy.pdf"
+    },
+    {
+      "date": "2026-10-20",
+      "kind": "primary",
+      "publisher": "Federal Register (public inspection)",
+      "title": "Environmental Review of Natural Gas Act Applications; Notice of Availability of Draft Policy Statement (Docket No. PL26-3-000; FR Doc. 2026-21442)",
+      "url": "https://public-inspection.federalregister.gov/2026-21442.pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "kind": "primary",
+      "publisher": "FERC",
+      "title": "Item C-2 | Docket No. PL26-3-000: FERC launches NEPA overhaul to accelerate natural gas projects",
+      "url": "https://ferc.gov/news-events/news/ferc-launches-nepa-overhaul-accelerate-natural-gas-projects"
+    },
+    {
+      "date": "2026-10-15",
+      "kind": "primary",
+      "publisher": "FERC",
+      "title": "Item C-2 | Docket No. PL26-3-000: Chairman's statement regarding the draft policy statement on environmental review",
+      "url": "https://www.ferc.gov/news-events/news/chairman-swetts-statement-regarding-item-c-2-draft-policy-statement-environmental"
+    },
+    {
+      "date": "2025-09-19",
+      "kind": "news",
+      "publisher": "Morgan Lewis",
+      "title": "FERC Terminates Proceeding to Update 1999 Certificate Policy Statement",
+      "url": "https://www.morganlewis.com/blogs/powerandpipes/2025/09/ferc-terminates-proceeding-to-update-1999-certificate-policy-statement"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "As of 2026-10-18 FERC has made pipeline approvals faster in procedure, but the Mandate's two specific standards (need-only certificate decisions and project-only NEPA review) were not found adopted in the Federal Register. On 2025-08-29 the Energy Secretary used section 403 of the DOE Organization Act to ask FERC to rescind its never-finalized 2022 draft certificate policy statement and keep the 1999 framework; FERC published the request on 2025-09-05 (90 FR 42963) for comment through 2025-09-09 and the notice states that action remains pending, with no outcome found. FERC issued a final rule on 2025-10-10 (90 FR 48221, effective 2025-11-10, confirmed 2026-02-24) removing 18 CFR 157.23, which barred construction authorization while rehearing was pending; it received 23 comments, 11 opposed and 12 in support, and the rule states that FERC continues to apply the existing Natural Gas Act standards and that the change affects only when construction may begin, not a project's environmental effects. On 2026-05-27 FERC proposed raising blanket certificate cost limits (91 FR 31371; prior-notice cap from 41.1 to 86 million dollars); comments closed 2026-07-27 and no final rule was found.",
+  "status_summary": "As of 2026-12-08 FERC has made pipeline approvals faster in procedure, but the Mandate's two specific standards (need-only certificate decisions and project-only NEPA review) were not found adopted in the Federal Register. On 2025-08-29 the Energy Secretary used section 403 of the DOE Organization Act to ask FERC to rescind its never-finalized 2022 draft certificate policy statement and keep the 1999 framework; FERC published the request on 2025-09-05 (90 FR 42963) for comment through 2025-09-09; FERC withdrew the draft statement and terminated the proceeding by order of 2025-09-12 (192 FERC ¶ 61,216), stating that the 1999 framework continues to apply. FERC issued a final rule on 2025-10-10 (90 FR 48221, effective 2025-11-10, confirmed 2026-02-24) removing 18 CFR 157.23, which barred construction authorization while rehearing was pending; it received 23 comments, 11 opposed and 12 in support, and the rule states that FERC continues to apply the existing Natural Gas Act standards and that the change affects only when construction may begin, not a project's environmental effects. On 2026-05-27 FERC proposed raising blanket certificate cost limits (91 FR 31371; prior-notice cap from 41.1 to 86 million dollars); comments closed 2026-07-27 and no final rule was found. On 2026-10-15 FERC issued a draft policy statement on environmental review of Natural Gas Act applications (Docket No. PL26-3-000; comments due 2026-11-16) under which FERC would generally stop asking for air dispersion modeling for compressor stations and LNG facilities; the notice concerns operational air effects and does not address upstream or downstream emissions, and no final policy statement was found.",
   "timeline": [
     {
       "date": "2025-06-24",
@@ -176,6 +211,13 @@
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.federalregister.gov/documents/2025/09/05/2025-17044/certification-of-new-interstate-natural-gas-facilities-notice-of-secretary-of-energy-proposal-to"
+    },
+    {
+      "date": "2025-09-12",
+      "event": "FERC issued an Order Terminating Proceeding (192 FERC ¶ 61,216, Docket Nos. PL18-1-000 and PL18-1-001) withdrawing the draft Updated Certificate Policy Statement and closing the proceeding; the order states that the 1999 Certificate Policy Statement continues to provide the framework for reviewing proposed natural gas projects.",
+      "kind": "primary",
+      "source": "FERC (copy hosted by Penn State Agricultural Law)",
+      "url": "https://aglaw.psu.edu/wp-content/uploads/2025/10/9.12.25.FERC_.Term_.Policy.pdf"
     },
     {
       "date": "2025-10-10",
@@ -197,10 +239,17 @@
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.federalregister.gov/documents/2026/05/27/2026-10498/revisions-to-the-blanket-certificate-program"
+    },
+    {
+      "date": "2026-10-15",
+      "event": "FERC issued a notice of availability of a Draft Policy Statement on Efficient Environmental Reviews of Natural Gas Project Applications (Environmental Review of Natural Gas Act Applications, Docket No. PL26-3-000; FR Doc. 2026-21442, scheduled for Federal Register publication 2026-10-20; comments due 2026-11-16), under which FERC would generally stop asking applicants for air dispersion modeling for compressor stations and LNG facilities and would rely instead on applicable state and federal air quality rules and applicants' compliance with them in its analysis of operational air effects.",
+      "kind": "primary",
+      "source": "Federal Register (public inspection)",
+      "url": "https://public-inspection.federalregister.gov/2026-21442.pdf"
     }
   ],
   "title": "Narrow FERC gas pipeline review to market need and project-level NEPA; speed approvals",
   "tracked": true,
-  "uncertainties": "FERC's response to the Energy Secretary's request was not found in the Federal Register (the notice itself says action remains pending), so the draft statement may or may not have been rescinded; a web search on 2026-10-18 surfaced only law-firm posts and the notice. The blanket certificate proposal was read in full (about 116,000 characters, in two parts); it does not mention executive orders and does not adopt a NEPA scope standard, though it proposes removing compressor station expansions from a categorical exclusion. The 2026-02-24 confirmation rule was read as a Federal Register API record only (abstract and dates), not in full text. No Federal Register document addressed limiting NEPA review to a pipeline's own effects or greenhouse gas analysis in certificate cases. FERC orders on individual certificates and ferc.gov orders were not examined. Overlaps with c12-04, which covers DOE LNG export approvals and the FERC climate point.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "FERC's 2025-09-12 termination order was read as a copy hosted by Penn State Agricultural Law, not on ferc.gov, and no Federal Register citation for it was found. The blanket certificate proposal was read in full (about 116,000 characters, in two parts); it does not mention executive orders and does not adopt a NEPA scope standard, though it proposes removing compressor station expansions from a categorical exclusion. The 2026-02-24 confirmation rule was read as a Federal Register API record only (abstract and dates), not in full text. No Federal Register document addressed limiting NEPA review to a pipeline's own effects or greenhouse gas analysis in certificate cases. FERC orders on individual certificates and ferc.gov orders were not examined. Overlaps with c12-04, which covers DOE LNG export approvals and the FERC climate point. The 2026-10-15 draft policy statement was read from the Federal Register public inspection copy and FERC pages; the excerpt read does not mention greenhouse gases, and whether it changes the scope of effects analyzed beyond the modeling point was not determined. No final blanket certificate rule appeared in a Federal Register search of FERC final rules as of 2026-12-08. The termination order and Morgan Lewis both date the Energy Secretary's proposal to 2025-08-21, while the Federal Register notice and this record use 2025-08-29 (the signed DOE letter on energy.gov is labeled 2025-08-29); the difference was not resolved. An official ferc.gov or Federal Register copy of the termination order was not located in this review; Morgan Lewis (2025-09-19) and Oil and Gas Journal coverage corroborate the 2025-09-12 termination.",
+  "updated_at": "2026-12-08"
 }

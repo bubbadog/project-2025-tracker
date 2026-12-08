@@ -7,7 +7,7 @@
   "chapter": "19",
   "confidence": 76,
   "confidence_label": "medium",
-  "confidence_reason": "Text checked at page 631; DOT's FY2027 budget estimates and the govinfo bill status for H.R. 7148 were read, and the Senate committee release confirms the FY2026 amount, but the enacted division text and the House report were not opened (the FY2027 House figure comes from a CRS mirror), so the record stays medium.",
+  "confidence_reason": "The FY2026 enacted level, the FY2027 request and the House and Senate committee figures all keep funding at or above the FY2026 level, so blocked 5 holds; the Senate figure rests on an undated majority summary dated by its release page and the enacted text was not read, so confidence stays medium.",
   "durability": {
     "level": "low",
     "why": "Funding levels are reset in annual appropriations."
@@ -33,10 +33,14 @@
     {
       "date": "2026-10-18",
       "note": "Independent review (primary-source lift): DOT's FY2027 Office of the Secretary budget estimates on transportation.gov and the H.R. 7148 bill status on govinfo.gov were read, the FY2027 request and House committee action were added, and stage blocked 5 was kept."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Independent review added the Senate Appropriations Committee majority's FY2027 Transportation-HUD bill release of 2026-11-16 (595 million dollars for Essential Air Service, appropriations.senate.gov) and kept the 2026-12-04 continuing resolution status from a Steptoe newsletter as status context only; stage blocked 5 unchanged."
     }
   ],
   "id": "c19-11",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-08",
   "layer": 3,
   "match": "partial",
   "mechanism": "legislation",
@@ -56,34 +60,29 @@
   "restates_ids": [],
   "review": {
     "flags": [
-      "Stage blocked 5 kept rather than the researcher's proposed 10: the FY2027 request is a live cut proposal, but the House committee bill and the continuing resolution keep funding at or above the FY2026 level, so the effort is stalled in Congress; proposed 10 is also defensible.",
-      "The undated Railway Age source was replaced by the govinfo bill status record."
+      "Removed the 2026-12-04 newsletter timeline entry: a newsletter's status report is not an action on the program; its content is kept in the status summary and uncertainties.",
+      "Reworded the 2026-11-16 event to say the text was released (the release page does not say reported) and that the summary is undated."
     ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 631 recommends finally ending the Essential Air Service program, describing it as subsidizing flights to about 200 small airports and as a temporary deregulation measure made permanent. The paraphrase is accurate.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "not_checked",
+    "mandate_note": "Not re-checked against the document text in this review; the earlier review confirmed page 631 (finally end the Essential Air Service program).",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-08",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "FY2026 enacted 513.6 million; FY2027 request 142.0 million (down 371.6 million, about 72 percent); cost-control legislative proposal not specified; overflight-fee EAS 173.7 million pre-sequester; no elimination proposed.",
+        "note": "Release dated 11.16.26: the committee released the text of five FY2027 bills including Transportation-HUD; markup or reporting status not stated. Funding continues, consistent with blocked 5.",
         "result": "supports",
-        "url": "https://www.transportation.gov/sites/dot.gov/files/OST_FY_2027_Budget_Estimates_CJ.pdf"
+        "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-final-five-fy-2027-funding-bills"
       },
       {
-        "note": "H.R. 7148 became Public Law 119-75 on 2026-02-03.",
+        "note": "Undated majority summary: 595 million dollars for Essential Air Service; no comparison figures.",
         "result": "supports",
-        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7148.xml"
+        "url": "https://www.appropriations.senate.gov/imo/media/doc/thud_fy27_bill_summary.pdf"
       },
       {
-        "note": "Release dated 2026-02-03; 513.6 million for EAS; says the bill heads to the President, no signing date.",
-        "result": "supports",
-        "url": "https://www.appropriations.senate.gov/news/majority/congress-approves-fy-2026-transportation-housing-and-urban-development-appropriations-bill"
-      },
-      {
-        "note": "FY2027 House committee 538 million (H.R. 9170, reported 2026-06-03); no Senate bill; CR P.L. 119-103 signed 2026-09-02 through 2026-12-11 at FY2026 rates generally.",
-        "result": "supports",
-        "url": "https://www.everycrsreport.com/files/2026-09-03_R49341_4b80776e33c94143b1ee2df62b34cad65928d0a5.html"
+        "note": "No printed date (title gives 2026-12-04; text says the 2026-12-11 deadline is a week away); stopgap length unresolved, likely to 2027-03-19; no FY2027 bills enacted; does not mention the program. Kept as a status source, removed as a timeline event.",
+        "result": "partial",
+        "url": "https://www.steptoe.com/en/news-publications/the-topline-steptoe-appropriations-newsletter-december-4-2026.html"
       }
     ]
   },
@@ -157,10 +156,31 @@
       "publisher": "Congressional Research Service (EveryCRSReport mirror)",
       "title": "Transportation, Housing and Urban Development, and Related Agencies (THUD) Appropriations for FY2027 (R49341)",
       "url": "https://www.everycrsreport.com/files/2026-09-03_R49341_4b80776e33c94143b1ee2df62b34cad65928d0a5.html"
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "primary",
+      "publisher": "U.S. Senate Committee on Appropriations (majority)",
+      "title": "Senate Appropriations Committee Releases Final Five FY 2027 Funding Bills",
+      "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-final-five-fy-2027-funding-bills"
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "primary",
+      "publisher": "U.S. Senate Committee on Appropriations (majority)",
+      "title": "Transportation, Housing and Urban Development, and Related Agencies FY2027 bill summary",
+      "url": "https://www.appropriations.senate.gov/imo/media/doc/thud_fy27_bill_summary.pdf"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "news",
+      "publisher": "Steptoe",
+      "title": "The Topline: Steptoe Appropriations Newsletter, December 4, 2026",
+      "url": "https://www.steptoe.com/en/news-publications/the-topline-steptoe-appropriations-newsletter-december-4-2026.html"
     }
   ],
   "stage": "blocked",
-  "status_summary": "The FY2026 budget request proposed cutting roughly 308 million dollars from the Essential Air Service program, as discussed at a Senate appropriations subcommittee hearing on 2025-05-15. Congress did not adopt the cut: the Consolidated Appropriations Act, 2026 (H.R. 7148), which became Public Law 119-75 on 2026-02-03, provides 513.6 million dollars for the program per the Senate Appropriations Committee and DOT's FY2027 budget estimates. The FY2027 request asks 142.0 million dollars, 371.6 million below the FY2026 enacted level, with a legislative proposal to control program costs, but does not propose ending the program. The House Appropriations Committee reported its FY2027 bill (H.R. 9170) on 2026-06-03 with about 538 million dollars, no Senate bill had been proposed as of 2026-09-03, and a continuing resolution signed 2026-09-02 generally funds the account at FY2026 rates through 2026-12-11.",
+  "status_summary": "The FY2026 budget request proposed cutting roughly 308 million dollars from the Essential Air Service program, as discussed at a Senate appropriations subcommittee hearing on 2025-05-15. Congress did not adopt the cut: the Consolidated Appropriations Act, 2026 (H.R. 7148), which became Public Law 119-75 on 2026-02-03, provides 513.6 million dollars for the program per the Senate Appropriations Committee and DOT's FY2027 budget estimates. The FY2027 request asks 142.0 million dollars, 371.6 million below the FY2026 enacted level, with a legislative proposal to control program costs, but does not propose ending the program. The House Appropriations Committee reported its FY2027 bill (H.R. 9170) on 2026-06-03 with about 538 million dollars, no Senate bill had been proposed as of 2026-09-03, and a continuing resolution signed 2026-09-02 generally funds the account at FY2026 rates through 2026-12-11. On 2026-11-16 the Senate Appropriations Committee majority released the text of its FY2027 Transportation-HUD bill, whose summary lists 595 million dollars for the program; an appropriations newsletter from the law firm Steptoe, titled for 2026-12-04, reported that the continuing resolution expires 2026-12-11, that the length of a further stopgap was unresolved and that no FY2027 bills had been enacted. No proposal to end the program was found.",
   "timeline": [
     {
       "date": "2025-05-15",
@@ -189,10 +209,17 @@
       "kind": "primary",
       "source": "Congressional Research Service (mirror)",
       "url": "https://www.everycrsreport.com/files/2026-09-03_R49341_4b80776e33c94143b1ee2df62b34cad65928d0a5.html"
+    },
+    {
+      "date": "2026-11-16",
+      "event": "The Senate Appropriations Committee majority released the text of its FY2027 Transportation, Housing and Urban Development, and Related Agencies bill among five bills (release page dated 2026-11-16); the committee's undated bill summary lists 595 million dollars for Essential Air Service, with no FY2026 or request comparison.",
+      "kind": "primary",
+      "source": "U.S. Senate Committee on Appropriations (majority)",
+      "url": "https://www.appropriations.senate.gov/imo/media/doc/thud_fy27_bill_summary.pdf"
     }
   ],
   "title": "End the Essential Air Service subsidy program",
   "tracked": true,
-  "uncertainties": "The FY2026 enacted figure comes from the Senate Appropriations Committee release and DOT's FY2027 budget estimates; the enacted division text was not read, and the Public Law number and date come from the govinfo bill status record. The FY2027 request was read in DOT's Office of the Secretary budget estimates, which do not describe the specifics of the cost-control proposal. The FY2027 House committee figure, the absence of a Senate bill and the continuing resolution come from a CRS report of 2026-09-03 read on a mirror site; the House report itself was not opened. The FY2026 budget request document was not opened; that cut is known from a news report and a senator's release dated 2025-05-15.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "The FY2026 enacted figure comes from the Senate Appropriations Committee release and DOT's FY2027 budget estimates; the enacted division text was not read, and the Public Law number and date come from the govinfo bill status record. The FY2027 request was read in DOT's Office of the Secretary budget estimates, which do not describe the specifics of the cost-control proposal. The FY2027 House committee figure, the absence of a Senate bill and the continuing resolution come from a CRS report of 2026-09-03 read on a mirror site; the House report itself was not opened. The FY2026 budget request document was not opened; that cut is known from a news report and a senator's release dated 2025-05-15. The Senate FY2027 figure of 595 million dollars comes from a committee bill summary that carries no date; the 2026-11-16 dating comes from the committee's release page, which says the bill text was released and does not say whether the bill was marked up or reported, and the bill text was not read. The 2026-12-04 status comes from a law-firm newsletter whose page carries no printed date (the date is taken from its title); it is not treated as a timeline event, and whether a further continuing resolution was enacted before 2026-12-11 was not established.",
+  "updated_at": "2026-12-08"
 }

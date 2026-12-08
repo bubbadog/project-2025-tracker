@@ -6,7 +6,7 @@
   "chapter": "05",
   "confidence": 55,
   "confidence_label": "medium",
-  "confidence_reason": "The CRS budget analysis (reputable secondary) was re-read and supports the staffing proposal; Federal Register queries found no mission transfer, but the absence of a reorganization rests on a limited search and dhs.gov is blocked, so medium at the floor.",
+  "confidence_reason": "The reported text of H.R. 9310 was confirmed on govinfo.gov and the CRS budget analysis supports the Uniformed Division staffing proposal; the absence of any investigation transfer or field office closure rests on a limited search, so medium at the floor.",
   "durability": {
     "level": "medium",
     "why": "Any transfer of investigative missions would be structural and statutory, but none is under way."
@@ -40,10 +40,14 @@
     {
       "date": "2026-10-18",
       "note": "Independent review (primary-source lift) re-read CRS R48979 on everycrsreport.com and ran a Federal Register API query for Uniformed Division (0 results); dhs.gov remained blocked. No stage change (proposed 10); confidence 50 to 55."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Added the House Appropriations Committee report of H.R. 9310 (2026-06-12, govinfo.gov), which carries no investigation transfer or field office closure; stage unchanged."
     }
   ],
   "id": "c05-25",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-08",
   "layer": 3,
   "match": "partial",
   "mechanism": "mixed",
@@ -70,25 +74,25 @@
   "restates_ids": [],
   "review": {
     "flags": [
-      "No stage change: proposed 10, match partial. The Uniformed Division increase is a budget request, which counts as proposed; not_started is not defensible while the request exists, and nothing supports in_progress.",
-      "The Federal News Network January 2026 report on the FY2026 agreement was not added as a source because enactment was not confirmed; only the April 2026 request report was added.",
-      "Confidence 50 low to 55 medium."
+      "Timeline event and status_summary reworded to describe the bill's Secret Service provisions instead of the extent of text read.",
+      "Uncertainties: blocked-host wording replaced with could-not-be-opened wording.",
+      "Stage proposed 10 unchanged."
     ],
     "mandate_check": "not_checked",
-    "mandate_note": "Per the record's pages (157 to 158) and proposal fields: move non-protective Secret Service investigations to Justice and Treasury, close field offices not absorbed, place field agents in ICE offices, keep visitor logs for all presidential facilities and significantly expand the Uniformed Division. Chapter text not available this run; pages not re-checked.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_note": "Not re-checked against the document text in this review (pages 157 to 158); the proposal paraphrase is consistent with what the sources address.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-08",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Fetched 2026-10-18 (stage-deciding): DHS Budget Request Analysis FY2027 dated 2026-06-09; Secret Service gross request 3.45 billion dollars with 520 special agent, 256 Uniformed Division and 50 technical law enforcement positions; no restructuring, investigation transfer or field office closure. Supports proposed 10 for the Uniformed Division item only.",
+        "note": "Read 2026-12-08: H.R. 9310, H. Rept. 119-697, reported 2026-06-12 by the Committee on Appropriations; 3,253,270,000 dollars for Secret Service Operations and Support; Secret Service sections 237 to 241 contain no investigation transfer, field office closure or Uniformed Division staffing provision in the first 100,000 characters. Consistent with proposed 10; does not enact the staffing item.",
         "result": "partial",
-        "url": "https://www.everycrsreport.com/reports/R48979.html"
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9310rh/html/BILLS-119hr9310rh.htm"
       },
       {
-        "note": "Fetched 2026-10-18 (reviewer's own term variant): 0 documents; supports the absence of a published Uniformed Division or reorganization action.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Uniformed+Division%22&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
+        "note": "Read 2026-12-08: H.R. 8702, Secret Service Transfer Act of 2026, introduced 2026-05-07, referred to Judiciary and Homeland Security; moves the agency into the Executive Office of the President, not the Mandate's split. Correctly kept out of the timeline.",
+        "result": "does_not_support",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8702ih/html/BILLS-119hr8702ih.htm"
       }
     ]
   },
@@ -141,10 +145,17 @@
       "publisher": "Federal News Network",
       "title": "Secret Service budget request amps up hiring goals",
       "url": "https://federalnewsnetwork.com/hiring-retention/2026/04/secret-service-budget-request-amps-up-hiring-goals/"
+    },
+    {
+      "date": "2026-06-12",
+      "kind": "primary",
+      "publisher": "govinfo.gov",
+      "title": "H.R. 9310, Department of Homeland Security Appropriations Act, 2027 (reported in House, H. Rept. 119-697)",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9310rh/html/BILLS-119hr9310rh.htm"
     }
   ],
   "stage": "proposed",
-  "status_summary": "No transfer of Secret Service financial or cyber investigations to Justice or Treasury, and no field office closure plan, was found. CRS analysis of the FY2027 DHS budget request (dated 2026-06-09) describes a Secret Service request of 3.45 billion dollars that adds 520 special agent, 256 Uniformed Division and 50 technical law enforcement positions: the Uniformed Division increase is a proposal that aligns with the Mandate's staffing item, while the agent growth points to the existing dual-mission structure continuing. On visitor logs, a February 2025 news report quoted a White House official as saying visitor logs would not be released in the second term; the Mandate's ask concerns the Secret Service keeping logs, which the sources do not address.",
+  "status_summary": "No transfer of Secret Service financial or cyber investigations to Justice or Treasury, and no field office closure plan, was found. CRS analysis of the FY2027 DHS budget request (dated 2026-06-09) describes a Secret Service request of 3.45 billion dollars that adds 520 special agent, 256 Uniformed Division and 50 technical law enforcement positions: the Uniformed Division increase is a proposal that aligns with the Mandate's staffing item, while the agent growth points to the existing dual-mission structure continuing. On visitor logs, a February 2025 news report quoted a White House official as saying visitor logs would not be released in the second term; the Mandate's ask concerns the Secret Service keeping logs, which the sources do not address. On 2026-06-12 the House Appropriations Committee reported H.R. 9310 (H. Rept. 119-697), the FY2027 Department of Homeland Security appropriations bill, with 3,253,270,000 dollars for Secret Service Operations and Support; its Secret Service provisions do not transfer non-protective investigations, close field offices or place Secret Service agents in ICE offices, and no enactment was found.",
   "timeline": [
     {
       "date": "2026-06-09",
@@ -152,10 +163,17 @@
       "kind": "primary",
       "source": "Congressional Research Service via everycrsreport.com",
       "url": "https://www.everycrsreport.com/reports/R48979.html"
+    },
+    {
+      "date": "2026-06-12",
+      "event": "The House Appropriations Committee reported H.R. 9310, the Department of Homeland Security Appropriations Act, 2027 (H. Rept. 119-697), with 3,253,270,000 dollars for Secret Service Operations and Support; its Secret Service general provisions (sections 237 to 241) cover training reimbursements, protection of other agency heads, reprogramming, protective travel notice and an unfunded priorities list, and none transfers non-protective investigations, closes field offices or places Secret Service agents in ICE offices.",
+      "kind": "primary",
+      "source": "govinfo.gov",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9310rh/html/BILLS-119hr9310rh.htm"
     }
   ],
   "title": "Focus the Secret Service on protection, keep visitor logs, expand the Uniformed Division",
   "tracked": true,
-  "uncertainties": "Absence of evidence from a limited search: a Secret Service reorganization could exist without surfacing in the sources read. The CRS report (R48979, dated 2026-06-09) was re-read in review in part (the final 22,000 characters, mainly appendix tables, were not reached); it shows the FY2027 request adding 520 special agent, 256 Uniformed Division and 50 technical law enforcement positions and describes no field office closure, investigation transfer or ICE element. Federal Register API queries since 2025-01-20 for Secret Service (researcher: security zones, a prohibited area and routine notices) and for Uniformed Division (review, 2026-10-18: 0 results) found no reorganization. A January 2026 news report on a proposed FY2026 DHS spending agreement (3.3 billion dollars, a 46 million dollar hiring increase) was not confirmed as enacted from a primary source. The visitor log report concerns publication of White House logs, not whether the Secret Service keeps them, so it is context only. The structural split of the Secret Service in the DHS dismantling plan (page 134) is tracked in c05-01. Bills in the current Congress on moving Secret Service functions were not located, and congress.gov is blocked. The FY2027 request's release date was not pinned. dhs.gov budget documents are blocked.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "Absence of evidence from a limited search: a Secret Service reorganization could exist without surfacing in the sources read. The CRS report (R48979, dated 2026-06-09) was re-read in review in part (the final 22,000 characters, mainly appendix tables, were not reached); it shows the FY2027 request adding 520 special agent, 256 Uniformed Division and 50 technical law enforcement positions and describes no field office closure, investigation transfer or ICE element. Federal Register API queries since 2025-01-20 for Secret Service (researcher: security zones, a prohibited area and routine notices) and for Uniformed Division (review, 2026-10-18: 0 results) found no reorganization. A January 2026 news report on a proposed FY2026 DHS spending agreement (3.3 billion dollars, a 46 million dollar hiring increase) was not confirmed as enacted from a primary source. The visitor log report concerns publication of White House logs, not whether the Secret Service keeps them, so it is context only. The structural split of the Secret Service in the DHS dismantling plan (page 134) is tracked in c05-01. Bills in the current Congress on moving Secret Service functions were not located, and congress.gov could not be opened in this review. The FY2027 request's release date was not pinned. dhs.gov budget documents could not be opened in this review. Freshness pass of 2026-12-08: the reported text of H.R. 9310 was read on govinfo.gov through Title V only (about two thirds of the text); Uniformed Division staffing numbers and visitor logs were not found in the portion read. H.R. 8702 (Secret Service Transfer Act of 2026, introduced 2026-05-07, referred to the Judiciary and Homeland Security Committees) would move the whole agency into the Executive Office of the President rather than hand investigations to Justice and Treasury, and was read on govinfo.gov but not added as a timeline event because it does not match the recommendation. House action on the FY2027 bill and any Senate bill were not checked to final status.",
+  "updated_at": "2026-12-08"
 }

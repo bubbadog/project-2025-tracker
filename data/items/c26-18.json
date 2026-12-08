@@ -7,7 +7,7 @@
   "chapter": "26",
   "confidence": 82,
   "confidence_label": "high",
-  "confidence_reason": "Page 806 was checked against the chapter text; the NRC confirmation of the sunset rule effective date (91 FR 553), which decides that sunset provisions are operative, and the FERC correcting amendment (91 FR 5290) were read in their Federal Register API records in this review; coverage of other agencies and the absence of a commission rest on earlier searches.",
+  "confidence_reason": "The FERC, NRC and DOE sunset rules and the FERC partial rescission are read in the Federal Register, which decides that sunset provisions are operative for some energy regulators; whether the FERC sunsets lapsed on 2026-12-05 and the absence of a commission rest on searches, so in_progress 30 holds at high confidence.",
   "durability": {
     "level": "medium",
     "why": "Executive-order sunsets can be extended or revoked by agencies or a later President."
@@ -41,10 +41,14 @@
     {
       "date": "2026-11-03",
       "note": "FERC correcting amendment of 2026-02-06 (91 FR 5290) to its sunset direct final rule was added after opening it through the Federal Register API; stage unchanged. Independent review confirmed in_progress 30 and the new 2026-02-06 FERC correcting amendment event on the Federal Register API; no field changes."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Independent review confirmed FERC's 2025-12-18 partial rescission (90 FR 59046) withdraws only the 18 CFR 2.27 sunset and found no FERC extension of the 2026-12-05 sunset date on federalregister.gov; stage in_progress 30 unchanged."
     }
   ],
   "id": "c26-18",
-  "last_checked": "2026-12-01",
+  "last_checked": "2026-12-08",
   "layer": 3,
   "match": "partial",
   "mechanism": "mixed",
@@ -75,24 +79,24 @@
       "url": "https://www.federalregister.gov/documents/2025/04/15/2025-06466/zero-based-regulatory-budgeting-to-unleash-american-energy"
     },
     "flags": [
-      "FERC conditional sunset date of 2026-12-05 for 53 regulations is the next watch item (extension or lapse)",
-      "no Regulatory Reduction Commission found"
+      "Removed process wording about the copy read from the uncertainties and added the Federal Register citation 90 FR 59046 to the new event and status summary.",
+      "Watch item: whether the remaining FERC regulations ceased to have effect on 2026-12-05 and whether a CFR or Federal Register notice records it."
     ],
-    "mandate_check": "verified",
-    "mandate_note": "Page 806 lists less restrictive zoning and permit rules, occupational licensing reform, automatic sunsets for new regulations and a presidentially appointed Regulatory Reduction Commission sending annual repeal packages to Congress; the proposal matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-11-03",
-    "reviewer": "independent review",
+    "mandate_check": "not_checked",
+    "mandate_note": "Not re-checked against the document text in this review; the earlier review checked page 806 (automatic sunsets for new regulations and a presidentially appointed Regulatory Reduction Commission sending annual repeal packages to Congress).",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-08",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "NRC direct final rule confirmed effective 2026-01-08 with one amendment withdrawn, under Executive Order 14270; operative sunsets support in_progress 30.",
+        "note": "90 FR 59046, Docket RM25-14-001, effective 2026-01-20: withdraws only the 18 CFR 2.27 sunset amendment after a significant adverse comment; does not mention 2026-12-05. Remaining FERC sunsets stand, consistent with in_progress 30.",
         "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents/2026-00175.json"
+        "url": "https://www.federalregister.gov/documents/2025/12/18/2025-23294/implementation-of-the-executive-order-entitled-zero-based-regulatory-budgeting-to-unleash-american"
       },
       {
-        "note": "FERC correcting amendment, 91 FR 5290-5291, effective 2026-02-06, 18 CFR part 157, docket RM25-14-000, fixing an error in the 2025-10-21 sunset rule; supports the new event, no stage effect.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents/2026-02431.json"
+        "note": "First page of FERC 'sunset' results lists the 2025-10-21 rule and proposed rule, the 2025-12-18 partial rescission and the 2026-02-06 correction; no FERC sunset document dated November or December 2026 on that page.",
+        "result": "partial",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=sunset&conditions%5Bagencies%5D%5B%5D=federal-energy-regulatory-commission"
       }
     ],
     "stage_change_reason": "Conditional sunsets are operative for a defined set of energy and environment regulators through Executive Order 14270 and the FERC and NRC rules, while no commission or repeal-package process exists, so in_progress at 30 with a partial match stands."
@@ -195,10 +199,17 @@
       "publisher": "Federal Register / FERC",
       "title": "Implementation of the Executive Order Entitled Zero-Based Regulatory Budgeting To Unleash American Energy; Correction",
       "url": "https://www.federalregister.gov/documents/2026/02/06/2026-02431/implementation-of-the-executive-order-entitled-zero-based-regulatory-budgeting-to-unleash-american"
+    },
+    {
+      "date": "2025-12-18",
+      "kind": "primary",
+      "publisher": "Federal Register",
+      "title": "Implementation of the Executive Order Entitled \"Zero-Based Regulatory Budgeting To Unleash American Energy\"; Partial Recission (FR Doc. 2025-23294)",
+      "url": "https://www.federalregister.gov/documents/2025/12/18/2025-23294/implementation-of-the-executive-order-entitled-zero-based-regulatory-budgeting-to-unleash-american"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "Sunset provisions are operative for some energy regulators and no commission was found. Executive Order 14270 (signed 2025-04-09, 90 FR 15643) directs EPA, DOE, FERC, NRC and certain Interior and Army Corps components to add conditional sunset dates to covered existing regulations and to give new covered rules sunset dates no more than five years out; FERC published a direct final rule on 2025-10-21 (90 FR 48397), effective 2025-12-05, under which 53 listed regulations cease to have effect on 2026-12-05 unless extended (a correcting amendment of 2026-02-06, 91 FR 5290, fixed an error in that rule), and the NRC published a direct final rule on 2025-12-03 (90 FR 55621) whose effective date of 2026-01-08 it confirmed on 2026-01-08 (91 FR 553), withdrawing one amendment, with listed provisions sunsetting one year after the rule took effect unless extended. On 2026-04-08 the NRC published a final rule (91 FR 17757) adding a sunset date of 2027-04-08 to the aircraft impact assessment section it had withdrawn from the earlier rule. DOE published a direct final rule on 2026-05-29 (91 FR 31869) adding conditional sunset dates to 28 parts of its regulations, then withdrew it on 2026-07-09 (91 FR 42337) after adverse comments, leaving its companion proposed rule of 2026-05-29 (91 FR 31985) as the route. Executive Orders 14192 (ten-for-one repeal) and 14219 (review of all regulations) do not provide sunsets or a commission, and no presidentially appointed Regulatory Reduction Commission or annual repeal package to Congress was found.",
+  "status_summary": "Sunset provisions are operative for some energy regulators and no commission was found. Executive Order 14270 (signed 2025-04-09, 90 FR 15643) directs EPA, DOE, FERC, NRC and certain Interior and Army Corps components to add conditional sunset dates to covered existing regulations and to give new covered rules sunset dates no more than five years out; FERC published a direct final rule on 2025-10-21 (90 FR 48397), effective 2025-12-05, under which 53 listed regulations cease to have effect on 2026-12-05 unless extended (a partial rescission published 2025-12-18, 90 FR 59046, FR Doc. 2025-23294, effective 2026-01-20, withdrew the amendment to 18 CFR 2.27 after a significant adverse comment, and a correcting amendment of 2026-02-06, 91 FR 5290, fixed an error in that rule), and the NRC published a direct final rule on 2025-12-03 (90 FR 55621) whose effective date of 2026-01-08 it confirmed on 2026-01-08 (91 FR 553), withdrawing one amendment, with listed provisions sunsetting one year after the rule took effect unless extended. On 2026-04-08 the NRC published a final rule (91 FR 17757) adding a sunset date of 2027-04-08 to the aircraft impact assessment section it had withdrawn from the earlier rule. DOE published a direct final rule on 2026-05-29 (91 FR 31869) adding conditional sunset dates to 28 parts of its regulations, then withdrew it on 2026-07-09 (91 FR 42337) after adverse comments, leaving its companion proposed rule of 2026-05-29 (91 FR 31985) as the route. No FERC document extending or amending the 2026-12-05 sunset date was found in the Federal Register as of 2026-12-08. Executive Orders 14192 (ten-for-one repeal) and 14219 (review of all regulations) do not provide sunsets or a commission, and no presidentially appointed Regulatory Reduction Commission or annual repeal package to Congress was found.",
   "timeline": [
     {
       "date": "2025-04-15",
@@ -220,6 +231,13 @@
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.federalregister.gov/documents/2025/12/03/2025-21784/the-sunset-rule"
+    },
+    {
+      "date": "2025-12-18",
+      "event": "FERC published a partial rescission of its 2025-10-21 direct final rule (90 FR 59046, FR Doc. 2025-23294, Docket RM25-14-001, effective 2026-01-20), withdrawing the sunset amendment to 18 CFR 2.27 (NAESB Smart Grid Standards guidance) by removing paragraph (g) because of a significant adverse comment, and stating that the comment will be addressed in a later final rule on the companion proposed rule.",
+      "kind": "primary",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2025/12/18/2025-23294/implementation-of-the-executive-order-entitled-zero-based-regulatory-budgeting-to-unleash-american"
     },
     {
       "date": "2026-01-08",
@@ -259,6 +277,6 @@
   ],
   "title": "Ease trade adjustment with regulatory sunsets and a Regulatory Reduction Commission",
   "tracked": true,
-  "uncertainties": "The status of the DOE companion proposed rule (published 2026-05-29) after the withdrawal was not retrieved. Federal Register API queries through 2026-11-02 did not surface EPA, Interior or Army Corps sunset rules, and a search of that rulemaking did not identify one in the Federal Register; a blog report (unverified lead, chemical-facility-security-news host) said an EPA sunset final rule went to OMB in November 2025. Whether the FERC rule took effect without significant adverse comment was not confirmed beyond a later partial rescission notice effective 2026-01-20 seen in search results. The count of 53 FERC regulations is taken from the rule's own statement and could not be reproduced exactly from its table of contents. A further NRC notice of 2026-02-03 (FR Doc. 2026-02165), described as a confirmation with a correction, was not read, and the FERC correction of 2026-02-06 (FR Doc. 2026-02431) was read only through its Federal Register API summary, which does not say what the error was. Executive Orders 14192 and 14219 are context for deregulation, and the absence of a commission rests on searches and on Executive Order 14270 creating none. The match is partial because the sunsets cover regulations of named energy agencies, not new regulations generally, and are not framed as trade adjustment measures.",
-  "updated_at": "2026-11-03"
+  "uncertainties": "The status of the DOE companion proposed rule (published 2026-05-29) after the withdrawal was not retrieved. Federal Register API queries through 2026-11-02 did not surface EPA, Interior or Army Corps sunset rules, and a search of that rulemaking did not identify one in the Federal Register; a blog report (unverified lead, chemical-facility-security-news host) said an EPA sunset final rule went to OMB in November 2025. The FERC partial rescission (FR Doc. 2025-23294, effective 2026-01-20) was read on federalregister.gov in this review (90 FR 59046): it withdraws only the 18 CFR 2.27 amendment and does not mention the 2026-12-05 date, so the remaining sunset dates stand as published (inference). Whether the remaining regulations ceased to have effect on 2026-12-05 is not confirmed: searches of the Federal Register for FERC documents on sunsets and of the FERC news page (last updated October 2025, which does not mention an extension) found no FERC order or Federal Register document extending, amending or confirming the sunset, and no sunset rule from EPA, Interior or the Army Corps was found, as of 2026-12-08. The count of 53 FERC regulations is taken from the rule's own statement and could not be reproduced exactly from its table of contents. A further NRC notice of 2026-02-03 (FR Doc. 2026-02165), described as a confirmation with a correction, was not read, and the FERC correction of 2026-02-06 (FR Doc. 2026-02431) was read only through its Federal Register API summary, which does not say what the error was. Executive Orders 14192 and 14219 are context for deregulation, and the absence of a commission rests on searches and on Executive Order 14270 creating none. The match is partial because the sunsets cover regulations of named energy agencies, not new regulations generally, and are not framed as trade adjustment measures.",
+  "updated_at": "2026-12-08"
 }
