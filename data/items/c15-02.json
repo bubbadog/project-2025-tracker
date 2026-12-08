@@ -7,9 +7,9 @@
   "chapter": "15",
   "confidence": 85,
   "confidence_label": "high",
-  "confidence_reason": "Prior confidence carried over: the new court event was confirmed in the CalMatters report and does not change the stage basis (final rule effective 2026-12-14, not yet reached).",
+  "confidence_reason": "The final rule (91 FR 72978, effective 2026-12-14) is read on GovInfo and the multistate suit is confirmed by a filed complaint copy and news reports; no ruling has been found, so in_progress stands with high confidence.",
   "court_status": {
-    "basis": "Latest court event: on 2026-11-23, 22 states and the District of Columbia sued HUD in the District of Massachusetts to block the rule, after a suit in the Central District of California (reported 2026-11-18) seeking postponement of the 2026-12-14 effective date and an order setting the rule aside; a separate suit by housing agencies and local governments was reported the same day. No ruling, stay or injunction was found.",
+    "basis": "Latest court event: on 2026-11-23, 22 states and the District of Columbia sued HUD in the District of Massachusetts (No. 1:26-cv-15218) to block the rule, after a suit in the Central District of California (reported 2026-11-18) seeking postponement of the 2026-12-14 effective date and an order setting the rule aside; a separate suit by housing agencies and local governments was reported the same day. No ruling, stay or injunction was found.",
     "date": "2026-11-23",
     "state": "pending",
     "url": "https://calmatters.org/housing/2026/11/hud-mixed-status-lawsuit/"
@@ -50,10 +50,14 @@
     {
       "date": "2026-12-04",
       "note": "Independent review of 2026-12-04: confirmed on calmatters.org the 2026-11-23 suit by 22 states and the District of Columbia in the District of Massachusetts; court_status pending and stage unchanged."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Independent review confirmed the multistate suit's docket number (No. 1:26-cv-15218, D. Mass.) from a filed complaint copy on ag.ny.gov and found no ruling, stay or restraining order before the 2026-12-14 effective date; stage in_progress 45 unchanged."
     }
   ],
   "id": "c15-02",
-  "last_checked": "2026-12-04",
+  "last_checked": "2026-12-08",
   "layer": 1,
   "match": "direct",
   "mechanism": "agency_rule",
@@ -73,17 +77,30 @@
   "requires_congress": "no",
   "research_agent": "A11",
   "review": {
-    "flags": [],
-    "mandate_check": "verified",
-    "mandate_note": "Pages 509 and 515 (HUD chapter) ask HUD to restart the 2019 proposed rule barring noncitizens, including mixed-status families, from assisted housing and to align with DHS public-charge reforms; the paraphrase matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-12-04",
+    "flags": [
+      "The researcher text called the ag.ny.gov copy's case number a docket header and treated the whole filing as an unverified lead; the number is the court's ECF filing footer on a filed copy, which is acceptable as a copy of the filing, so the docket number was added to the status summary and court_status and the complaint copy added as a court source.",
+      "Status summary 'as of' date moved from 2026-12-04 to 2026-12-08 on the basis of searches finding no ruling."
+    ],
+    "mandate_check": "not_checked",
+    "mandate_note": "Not re-checked against the document text in this review; the record's proposal paraphrase (pages 509 and 515: restart the 2019 proposed rule barring noncitizens, including mixed-status families, from assisted housing and align with DHS public-charge reforms) matches what the earlier review recorded as verified.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-08",
     "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Article dated 2026-11-23: California, 21 other states and D.C. sued Monday in the U.S. District Court for Massachusetts to block the rule before 2026-12-14; separate suit by housing agencies and local governments the same day, court not named; no ruling. court_status pending and in_progress 45 stand.",
+        "note": "Filed copy: filing footer Case 1:26-cv-15218, Document 1, filed 11/23/26, D. Mass.; challenges 91 Fed. Reg. 72,978 effective 2026-12-14; seeks declaration, vacatur, injunction. Supports a pending suit and no ruling yet, consistent with in_progress.",
         "result": "supports",
-        "url": "https://calmatters.org/housing/2026/11/hud-mixed-status-lawsuit/"
+        "url": "https://ag.ny.gov/sites/default/files/court-filings/california-et-al-v-united-states-department-of-housing-and-urban-development-and-scott-turner-complaint-2026.pdf"
+      },
+      {
+        "note": "2026-11-23: San Francisco-led coalition of local governments and housing authorities files the fourth suit, in D. Mass.; no ruling mentioned; paywalled after the opening.",
+        "result": "partial",
+        "url": "https://news.bgov.com/immigration/hud-hit-with-fourth-lawsuit-to-block-mixed-status-family-rule"
+      },
+      {
+        "note": "Confirms the multistate suit in D. Mass. and other suits by tenant groups and cities; no case number and no ruling. Not added as a source (duplicates CalMatters).",
+        "result": "partial",
+        "url": "https://stateline.org/2026/11/23/22-states-sue-feds-over-rule-stripping-housing-aid-from-mixed-status-immigrant-families/"
       }
     ]
   },
@@ -195,10 +212,24 @@
       "publisher": "CalMatters",
       "title": "States sue HUD over rule affecting mixed-status families (CalMatters)",
       "url": "https://calmatters.org/housing/2026/11/hud-mixed-status-lawsuit/"
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "court",
+      "publisher": "New York State Office of the Attorney General (filed complaint copy)",
+      "title": "Complaint, State of California et al. v. U.S. Department of Housing and Urban Development et al. (D. Mass., No. 1:26-cv-15218, filed copy)",
+      "url": "https://ag.ny.gov/sites/default/files/court-filings/california-et-al-v-united-states-department-of-housing-and-urban-development-and-scott-turner-complaint-2026.pdf"
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "news",
+      "publisher": "Bloomberg Government",
+      "title": "HUD Hit With Fourth Lawsuit to Block Mixed-Status Family Rule",
+      "url": "https://news.bgov.com/immigration/hud-hit-with-fourth-lawsuit-to-block-mixed-status-family-rule"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "HUD published its final rule 'Housing and Community Development Act of 1980: Verification of Eligible Status' on 2026-11-12 (91 FR 72978, FR Doc. 2026-23003, RIN 2501-AE16), finalizing the proposal published 2026-02-20 (91 FR 8151); the rule takes effect 2026-12-14. It requires verification of status for every applicant and participant regardless of age, removes the option to decline to claim eligible status, and makes proration of assistance for mixed-status families a temporary condition pending verification where the statute permits, with an evidence-extension period of up to 60 days (30 days proposed). HUD's analysis in the rule estimates about 19,660 citizens or eligible noncitizens in affected programs have not yet provided proof of status and about 730 people previously declined to claim status. Because the rule is final but not yet effective, and the rule text read does not describe a complete bar on all mixed-status households, the record is in_progress; suits have been filed in the Central District of California (reported 2026-11-18) and by 22 states and the District of Columbia in the District of Massachusetts (2026-11-23), and no court ruling, stay or postponement was found as of 2026-12-04.",
+  "status_summary": "HUD published its final rule 'Housing and Community Development Act of 1980: Verification of Eligible Status' on 2026-11-12 (91 FR 72978, FR Doc. 2026-23003, RIN 2501-AE16), finalizing the proposal published 2026-02-20 (91 FR 8151); the rule takes effect 2026-12-14. It requires verification of status for every applicant and participant regardless of age, removes the option to decline to claim eligible status, and makes proration of assistance for mixed-status families a temporary condition pending verification where the statute permits, with an evidence-extension period of up to 60 days (30 days proposed). HUD's analysis in the rule estimates about 19,660 citizens or eligible noncitizens in affected programs have not yet provided proof of status and about 730 people previously declined to claim status. Because the rule is final but not yet effective, and the rule text read does not describe a complete bar on all mixed-status households, the record is in_progress; suits have been filed in the Central District of California (reported 2026-11-18) and by 22 states and the District of Columbia in the District of Massachusetts (2026-11-23, No. 1:26-cv-15218), and no court ruling, stay or postponement was found as of 2026-12-08.",
   "timeline": [
     {
       "date": "2025-02-19",
@@ -280,6 +311,6 @@
   ],
   "title": "Bar noncitizens, including mixed-status families, from federally assisted housing",
   "tracked": true,
-  "uncertainties": "Stateline (2026-02-24) reports that HUD's Secretary wrote that about 24,000 people in HUD-assisted housing are likely ineligible and cites HUD's earlier analyses at about 25,000 mixed-status households; it also cites a figure of 80,000 people from the Center on Budget and Policy Priorities, which is not a HUD estimate. HUD's own estimates in the proposed rule's Federal Register text were not read (the regulatory impact sections fell beyond the portion read); the final rule's estimates are given in the status summary. A Federal Register API query for HUD documents on the proposed rule's title after 2026-04-01 returned none, and a query for HUD documents on noncitizens after 2026-04-22 returned only the 2026-06-22 information collection notice and a 2026-09-30 Privacy Act notice for a HUD data system (which lists citizenship fields and does not describe a new verification process). One general web search (2026-10-13) found only commentary and comment letters from the proposal period; no final rule, OMB review notice, lawsuit or congressional action was found, but a lawsuit would not necessarily appear in those results. The DHS public charge final rule was read only in its first part (the housing assistance section was cut off), so how it treats HUD programs was not verified. Whether a final rule that ends proration fits Section 214 is a legal question not resolved (inference from the statute as described in HUD's proposal). Update 2026-11-13: the final rule text was read on GovInfo (Federal Register PDF, first part only, through about page 72990 of a document of roughly 420,000 characters); the regulatory text of 24 CFR 5.520 and the treatment of the statutory preservation of assistance for families assisted as of 1995 were not read, and the Federal Register web page itself could not be opened on federalregister.gov in this review. The HUD news release (HUD No. 26-091) gives no effective date and cites nearly 200,000 tenants with incomplete or unknown verification from a HUD and DHS audit, which is not a count of households affected by this rule. Review 2026-11-13: the GovInfo PDF of the final rule was read again; its header (Vol. 91, No. 217, page 72978), the DATES section (effective 2026-12-14), RIN 2501-AE16, docket FR-6524-F-02, the 16,238 comments and the impact estimates match the record. The portion read states that preservation of assistance is made available only to the extent required by statute and mentions 1995-06-19 only as the date verification through SAVE began, so whether families assisted as of that date keep assistance remains unverified. The HUD news release was read on hud.gov. Update 2026-12-01: the Central District of California suit rests on a Newsweek report of 2026-11-18 (major news), which names the plaintiffs and the relief sought but gives no case caption or number and no filing date beyond the weekday given (a Monday, taken as 2026-11-16); the docket was not opened, and a Bloomberg Government report of 2026-11-17 on the same suit was not readable beyond its opening lines. A complaint posted on a legal aid organization's website (an unverified lead from a litigant's own page) says a second class action, in the District of Massachusetts, was filed 2026-11-19; it is not counted as an event and its docket was not seen. Update 2026-12-04: the District of Massachusetts suit by 22 states and the District of Columbia rests on a CalMatters report of 2026-11-23, which gives no case number, no hearing date and no ruling; the court of the separate suit by housing agencies and local governments is not named there. Searches through 2026-12-04 found no ruling on any of the suits ahead of the 2026-12-14 effective date. The class action in the District of Massachusetts mentioned earlier from a legal aid page remains an unverified lead and may be one of these suits.",
-  "updated_at": "2026-12-04"
+  "uncertainties": "Stateline (2026-02-24) reports that HUD's Secretary wrote that about 24,000 people in HUD-assisted housing are likely ineligible and cites HUD's earlier analyses at about 25,000 mixed-status households; it also cites a figure of 80,000 people from the Center on Budget and Policy Priorities, which is not a HUD estimate. HUD's own estimates in the proposed rule's Federal Register text were not read (the regulatory impact sections fell beyond the portion read); the final rule's estimates are given in the status summary. A Federal Register API query for HUD documents on the proposed rule's title after 2026-04-01 returned none, and a query for HUD documents on noncitizens after 2026-04-22 returned only the 2026-06-22 information collection notice and a 2026-09-30 Privacy Act notice for a HUD data system (which lists citizenship fields and does not describe a new verification process). One general web search (2026-10-13) found only commentary and comment letters from the proposal period; no final rule, OMB review notice, lawsuit or congressional action was found, but a lawsuit would not necessarily appear in those results. The DHS public charge final rule was read only in its first part (the housing assistance section was cut off), so how it treats HUD programs was not verified. Whether a final rule that ends proration fits Section 214 is a legal question not resolved (inference from the statute as described in HUD's proposal). Update 2026-11-13: the final rule text was read on GovInfo (Federal Register PDF, first part only, through about page 72990 of a document of roughly 420,000 characters); the regulatory text of 24 CFR 5.520 and the treatment of the statutory preservation of assistance for families assisted as of 1995 were not read, and the Federal Register web page itself could not be opened on federalregister.gov in this review. The HUD news release (HUD No. 26-091) gives no effective date and cites nearly 200,000 tenants with incomplete or unknown verification from a HUD and DHS audit, which is not a count of households affected by this rule. Review 2026-11-13: the GovInfo PDF of the final rule was read again; its header (Vol. 91, No. 217, page 72978), the DATES section (effective 2026-12-14), RIN 2501-AE16, docket FR-6524-F-02, the 16,238 comments and the impact estimates match the record. The portion read states that preservation of assistance is made available only to the extent required by statute and mentions 1995-06-19 only as the date verification through SAVE began, so whether families assisted as of that date keep assistance remains unverified. The HUD news release was read on hud.gov. Update 2026-12-01: the Central District of California suit rests on a Newsweek report of 2026-11-18 (major news), which names the plaintiffs and the relief sought but gives no case caption or number and no filing date beyond the weekday given (a Monday, taken as 2026-11-16); the docket was not opened, and a Bloomberg Government report of 2026-11-17 on the same suit was not readable beyond its opening lines. A complaint posted on a legal aid organization's website (an unverified lead from a litigant's own page) says a second class action, in the District of Massachusetts, was filed 2026-11-19; it is not counted as an event and its docket was not seen. Update 2026-12-04: the District of Massachusetts suit by 22 states and the District of Columbia rests on a CalMatters report of 2026-11-23, which gives no case number, no hearing date and no ruling; the court of the separate suit by housing agencies and local governments is not named there. Searches through 2026-12-04 found no ruling on any of the suits ahead of the 2026-12-14 effective date. The class action in the District of Massachusetts mentioned earlier from a legal aid page remains an unverified lead and may be one of these suits. Update 2026-12-08: a copy of the multistate complaint posted on ag.ny.gov (a plaintiff state attorney general's page; used only as a copy of the filed document) bears the court's filing footer Case 1:26-cv-15218, Document 1, filed 11/23/26, in the District of Massachusetts, with the civil action number field in the caption left blank; it names 21 states and the District of Columbia through their attorneys general plus the Governor of Pennsylvania as plaintiffs and asks for a declaration, vacatur of the rule and an injunction. A Bloomberg Government report of 2026-11-23 describes the suit by San Francisco and other local governments and housing authorities as the fourth suit against the rule and places it in the District of Massachusetts; it was readable only in part. A file-stamped complaint dated 2026-11-19 on a legal aid organization's website (plaintiffs' counsel, an unverified lead) remains the only indication of the class action in the District of Massachusetts. Searches through 2026-12-08 found no ruling, stay or temporary restraining order in any of the suits.",
+  "updated_at": "2026-12-08"
 }

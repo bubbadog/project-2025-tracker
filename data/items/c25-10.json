@@ -7,7 +7,7 @@
   "chapter": "25",
   "confidence": 64,
   "confidence_label": "medium",
-  "confidence_reason": "CRS R43846 and IN12694 were fetched and read and support the request and enacted figures, and the public law was confirmed on GovInfo by number and date; the SBA budget justifications were blocked and the SBA chapter of the FY2027 Budget was not reached, and the absence of a ranking report rests on limited searches.",
+  "confidence_reason": "No ranking report has been found and the Senate committee summary and the Administrator's hearing statement add no evaluation step, so proposed 15 with a parallel match holds; the SBA budget justifications remain unread and the Senate figures rest on an undated majority summary, so confidence stays medium.",
   "durability": {
     "level": "low",
     "why": "Budget requests carry no force until enacted, and Congress has so far funded the programs."
@@ -37,10 +37,14 @@
     {
       "date": "2026-10-28",
       "note": "On 2026-10-28 wording that described how documents were obtained was replaced with wording that names the host and the kind of copy read; no fact, source, stage or confidence changed. No change of stage or progress."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Independent review added the Senate Appropriations Committee majority's FY2027 Financial Services and General Government bill release of 2026-11-16 (1 billion dollars for SBA, appropriations.senate.gov) and the SBA Administrator's 2026-07-14 House hearing statement (docs.house.gov), neither containing a program ranking; stage proposed 15 unchanged."
     }
   ],
   "id": "c25-10",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-08",
   "layer": 3,
   "match": "parallel",
   "mechanism": "mixed",
@@ -66,37 +70,28 @@
   "restates_ids": [],
   "review": {
     "flags": [
-      "Title shortened from 91 to under 90 characters",
-      "Replaced the CRS-report-as-event with the 2026-02-03 enactment of Public Law 119-75, confirmed on GovInfo",
-      "Confidence 64",
-      "V6: restored the FY2026 request figure of about 0.8 billion dollars, which the researcher removed as unsourced; CRS R43846, already cited, states it as a rounded total.",
-      "V6: proposed 15 with match parallel kept; budget requests are request-level steps and Congress funded the programs."
+      "Corrected the uncertainties sentence that still said FY2027 appropriations status was not checked, which conflicted with the new pass."
     ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Pages 758 to 759, Organizational Issues and Budget: Budget. Review program effectiveness, report to Congress within six months ranking programs by cost-effectiveness, hold the roughly 1 billion dollar budget constant meanwhile, then terminate, consolidate or reallocate. Paraphrase accurate.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "V6",
+    "mandate_check": "not_checked",
+    "mandate_note": "Not re-checked against the document text in this review; the earlier review confirmed pages 758 to 759 (review SBA programs, report to Congress within six months with a cost-effectiveness ranking, hold the budget constant meanwhile).",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-08",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Checked 2026-10-14. CRS IN12694 of 2026-05-27: FY2027 request 329.0 million dollars, minus 74.7 percent, ED 21.4 million, Advocacy 14.1 million; no effectiveness ranking described.",
+        "note": "Undated majority summary: SBA 1 billion dollars; Salaries and Expenses 260 million (63 million below FY2026 enacted); Veterans Business Outreach Centers 21 million; no evaluation or report language. No ranking step, consistent with proposed 15 parallel.",
         "result": "supports",
-        "url": "https://www.everycrsreport.com/reports/IN12694.html"
+        "url": "https://www.appropriations.senate.gov/imo/media/doc/fsgg_fy27_bill_summary.pdf"
       },
       {
-        "note": "Checked 2026-10-14. Public Law 119-75, H.R. 7148, approved 2026-02-03.",
+        "note": "Release dated 11.16.26 lists the FSGG bill among five whose text was released; markup status not stated.",
         "result": "supports",
-        "url": "https://www.govinfo.gov/app/details/PLAW-119publ75"
+        "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-final-five-fy-2027-funding-bills"
       },
       {
-        "note": "First 100000 characters read: FY2026 total request about 0.8 billion dollars (rounded), FY2026 appropriation 1.3 billion dollars (1,250.1 million in Table 2), 330.0 million for entrepreneurial development with all 16 programs funded in the enacted text (checked 2026-10-18).",
-        "result": "supports",
-        "url": "https://www.everycrsreport.com/files/2026-03-12_R43846_f3ddbb07ac73f36b782227ec42d347001c71eb38.html"
-      },
-      {
-        "note": "Re-read: dated 2026-05-27; FY2027 request 329.0 million dollars, 74.7 percent below FY2026; ED 21.4 million against 330.0 million; Advocacy 10.1 to 14.1 million; Administration rationale quoted, no independent evaluation; no FY2026 request total (checked 2026-10-18).",
-        "result": "supports",
-        "url": "https://www.everycrsreport.com/reports/IN12694.html"
+        "note": "Administrator's statement, House FSGG subcommittee, 2026-07-14: general efficiency and reorganization language; no cost-effectiveness ranking or report to Congress.",
+        "result": "partial",
+        "url": "https://docs.house.gov/meetings/AP/AP23/20260714/119442/HHRG-119-AP23-Wstate-LoefflerK-20260714.pdf"
       }
     ]
   },
@@ -149,10 +144,31 @@
       "publisher": "GovInfo",
       "title": "Public Law 119-75, Consolidated Appropriations Act, 2026 (GovInfo details)",
       "url": "https://www.govinfo.gov/app/details/PLAW-119publ75"
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "primary",
+      "publisher": "U.S. Senate Committee on Appropriations (majority)",
+      "title": "Senate Appropriations Committee Releases Final Five FY 2027 Funding Bills",
+      "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-final-five-fy-2027-funding-bills"
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "primary",
+      "publisher": "U.S. Senate Committee on Appropriations (majority)",
+      "title": "Financial Services and General Government FY2027 bill summary",
+      "url": "https://www.appropriations.senate.gov/imo/media/doc/fsgg_fy27_bill_summary.pdf"
+    },
+    {
+      "date": "2026-07-14",
+      "kind": "primary",
+      "publisher": "U.S. House Committee on Appropriations (docs.house.gov)",
+      "title": "Statement of Administrator Kelly Loeffler, House Appropriations Subcommittee hearing, 2026-07-14",
+      "url": "https://docs.house.gov/meetings/AP/AP23/20260714/119442/HHRG-119-AP23-Wstate-LoefflerK-20260714.pdf"
     }
   ],
   "stage": "proposed",
-  "status_summary": "No SBA review ranking its programs by cost-effectiveness and reported to Congress was found. The Administration's FY2026 request proposed about 0.8 billion dollars for SBA, but the Consolidated Appropriations Act, 2026 (Public Law 119-75, approved 2026-02-03) provided about 1.3 billion dollars, including 330 million for entrepreneurial development across all 16 programs, according to CRS. CRS reported on 2026-05-27 that the FY2027 request seeks 329.0 million dollars, a 74.7 percent cut, funds entrepreneurial development only for veterans outreach (21.4 million dollars), and raises the Office of Advocacy to 14.1 million dollars; the Administration describes the cut programs as failed counseling and training programs, and CRS cites no ranking or evaluation.",
+  "status_summary": "No SBA review ranking its programs by cost-effectiveness and reported to Congress was found. The Administration's FY2026 request proposed about 0.8 billion dollars for SBA, but the Consolidated Appropriations Act, 2026 (Public Law 119-75, approved 2026-02-03) provided about 1.3 billion dollars, including 330 million for entrepreneurial development across all 16 programs, according to CRS. CRS reported on 2026-05-27 that the FY2027 request seeks 329.0 million dollars, a 74.7 percent cut, funds entrepreneurial development only for veterans outreach (21.4 million dollars), and raises the Office of Advocacy to 14.1 million dollars; the Administration describes the cut programs as failed counseling and training programs, and CRS cites no ranking or evaluation. The Senate Appropriations Committee majority's FY2027 Financial Services and General Government bill, whose text was released on 2026-11-16, is summarized as providing 1 billion dollars for SBA, 21 million dollars for Veterans Business Outreach Centers and 260 million dollars for Salaries and Expenses (63 million below the FY2026 enacted level); no FY2027 SBA appropriation was found enacted as of 2026-12-08, and the SBA Administrator's 2026-07-14 House hearing statement describes no ranking of programs or report to Congress.",
   "timeline": [
     {
       "date": "2026-02-03",
@@ -167,10 +183,24 @@
       "kind": "primary",
       "source": "Congressional Research Service",
       "url": "https://www.everycrsreport.com/reports/IN12694.html"
+    },
+    {
+      "date": "2026-07-14",
+      "event": "The SBA Administrator's written statement for a House Appropriations subcommittee hearing described the FY2027 budget in general terms (efficiency, accountability, reorganization) and did not describe a ranking of SBA programs by cost-effectiveness or a report to Congress.",
+      "kind": "primary",
+      "source": "U.S. House Committee on Appropriations (docs.house.gov)",
+      "url": "https://docs.house.gov/meetings/AP/AP23/20260714/119442/HHRG-119-AP23-Wstate-LoefflerK-20260714.pdf"
+    },
+    {
+      "date": "2026-11-16",
+      "event": "The Senate Appropriations Committee majority released the text of its FY2027 Financial Services and General Government bill among five bills (release page dated 2026-11-16); the committee's undated bill summary lists 1 billion dollars for SBA, 21 million dollars for Veterans Business Outreach Centers and 260 million dollars for Salaries and Expenses, a 63 million dollar reduction from the FY2026 enacted level, with no separate entrepreneurial development line and no evaluation language.",
+      "kind": "primary",
+      "source": "U.S. Senate Committee on Appropriations (majority)",
+      "url": "https://www.appropriations.senate.gov/imo/media/doc/fsgg_fy27_bill_summary.pdf"
     }
   ],
   "title": "Rank SBA programs by cost-effectiveness, hold the budget flat, then end weak programs",
   "tracked": true,
-  "uncertainties": "The SBA FY2027 and FY2026 congressional budget justifications are listed on the legacy SBA site (FY2027 effective 2026-04-03) but the PDFs could not be opened in this review, so any program-evaluation language in them was not read. The FY2027 Budget of the U.S. Government PDF on whitehouse.gov was opened but the fetched text stopped before the SBA chapter (listed at printed page 71), so it was not read. The figure of about 0.8 billion dollars for the FY2026 SBA request is a rounded total stated in CRS R43846, which gives no exact figure. The public law was confirmed on GovInfo by number, bill and approval date; the SBA amounts come from CRS. One search in the latest research pass for an SBA effectiveness review found only budget documents. FY2027 appropriations status was not checked. The budget requests propose ending programs without the ranking report the chapter asks for first, and they cut rather than hold the budget constant, so the match is parallel.",
-  "updated_at": "2026-10-28"
+  "uncertainties": "The SBA FY2027 and FY2026 congressional budget justifications are listed on the legacy SBA site (FY2027 effective 2026-04-03) but the PDFs could not be opened in this review, so any program-evaluation language in them was not read. The FY2027 Budget of the U.S. Government PDF on whitehouse.gov was opened but the portion read stopped before the SBA chapter (listed at printed page 71), so it was not read. The figure of about 0.8 billion dollars for the FY2026 SBA request is a rounded total stated in CRS R43846, which gives no exact figure. The public law was confirmed on GovInfo by number, bill and approval date; the SBA amounts come from CRS. One search in the latest research pass for an SBA effectiveness review found only budget documents. FY2027 appropriations status was not checked before the 2026-12-08 pass. The budget requests propose ending programs without the ranking report the chapter asks for first, and they cut rather than hold the budget constant, so the match is parallel. The Senate FY2027 SBA figures come from a committee majority bill summary that carries no date; the 2026-11-16 dating comes from the committee's release page, which says the bill text was released and does not say whether the bill was marked up or reported. The Senate bill text was not read, and a read of the Senate Commerce, Justice, Science bill text did not reach an SBA section. The absence of an enacted FY2027 SBA appropriation rests on searches through 2026-12-08.",
+  "updated_at": "2026-12-08"
 }
