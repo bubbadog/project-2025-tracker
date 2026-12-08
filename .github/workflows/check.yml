@@ -18,23 +18,41 @@ concurrency:
 jobs:
 
   author-guard:
-    # Only the automation account (and Dependabot) may open pull requests that
-    # merge here (owner rule 2026-10-31, enforced 2026-11-13). Required by the
-    # main pull-request ruleset; on pushes to main it always passes.
+    # Only the automation identities may open pull requests that merge here
+    # (owner rule 2026-10-31, enforced 2026-11-13): bubbadog-claude, Dependabot,
+    # and the publisher app p2025-tracker-publisher[bot], which is further
+    # limited to claude/review-* branches of this repository whose diff touches
+    # only data/items, data/runs, data/meta and MAINTAINING.md (app route,
+    # 2026-12-07). Required by the main pull-request ruleset; on pushes to main
+    # it always passes.
     name: author-guard
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
-      - name: Pull request author is bubbadog-claude or Dependabot
+      - name: Pull request author is an automation identity
         env:
           EVENT: ${{ github.event_name }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$EVENT" != "pull_request" ]; then echo "not a pull request: pass"; exit 0; fi
           case "$AUTHOR" in
-            bubbadog-claude|dependabot\[bot\]) echo "author $AUTHOR allowed";;
-            *) echo "::error::pull request opened by '$AUTHOR'; only bubbadog-claude (or Dependabot) may open pull requests here"; exit 1;;
+            bubbadog-claude|dependabot\[bot\]) echo "author $AUTHOR allowed"; exit 0;;
+            p2025-tracker-publisher\[bot\]) ;;
+            *) echo "::error::pull request opened by '$AUTHOR'; only bubbadog-claude, Dependabot or the publisher app may open pull requests here"; exit 1;;
           esac
+          if [ "$HEAD_REPO" != "$REPO" ]; then echo "::error::app pull request must come from this repository"; exit 1; fi
+          printf '%s' "$HEAD_REF" | grep -Eq '^claude/review-[A-Za-z0-9._-]{1,60}$' || { echo "::error::app pull request must come from a claude/review-* branch"; exit 1; }
+          bad="$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)' | grep -Ev '^(data/items/|data/runs/|data/meta/)|^MAINTAINING\.md$' || true)"
+          if [ -n "$bad" ]; then echo "::error::app pull request touches files outside the data-only scope:"; echo "$bad"; exit 1; fi
+          echo "app pull request is data-only: allowed"
   validate:
     name: validate
     runs-on: ubuntu-latest
