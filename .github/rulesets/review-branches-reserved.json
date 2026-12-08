@@ -1,0 +1,37 @@
+{
+ "name": "review branches: reserved to the publisher app",
+ "target": "branch",
+ "source_type": "Repository",
+ "enforcement": "active",
+ "conditions": {
+  "ref_name": {
+   "include": [
+    "refs/heads/claude/review-*"
+   ],
+   "exclude": []
+  }
+ },
+ "rules": [
+  {
+   "type": "creation"
+  },
+  {
+   "type": "update"
+  },
+  {
+   "type": "non_fast_forward"
+  }
+ ],
+ "bypass_actors": [
+  {
+   "actor_id": 6108221,
+   "actor_type": "Integration",
+   "bypass_mode": "always"
+  },
+  {
+   "actor_id": 5,
+   "actor_type": "RepositoryRole",
+   "bypass_mode": "always"
+  }
+ ]
+}
