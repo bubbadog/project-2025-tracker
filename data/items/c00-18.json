@@ -7,7 +7,7 @@
   "chapter": "00",
   "confidence": 70,
   "confidence_label": "medium",
-  "confidence_reason": "A composite of three detailed records; the OPM rules were confirmed through the Federal Register API and the sibling court sources were opened, but the stage is a judgment across records and the litigation outcome is open.",
+  "confidence_reason": "Foreword pages 8 and 9 checked and the OPM final rule (91 FR 80776) read in part on federalregister.gov; the stage is derived from the detailed records c03-01, c03-06 and c03-09 rather than read directly.",
   "court_status": {
     "basis": "Derived from the latest court event across the detailed records: an amended complaint against the 2026-06-03 Schedule Policy/Career placement order was reported on 2026-06-25 in D.D.C. (c03-01), with no merits ruling or injunction found. Earlier, the Supreme Court stayed the injunction against Executive Order 14210 on 2025-07-08, and on 2026-01-02 the Ninth Circuit dismissed the government's appeal of a narrower shutdown-period reduction-in-force injunction that lapsed on 2026-01-30 (c03-06). The tracked actions are operative with litigation pending.",
     "date": "2026-06-25",
@@ -39,10 +39,14 @@
     {
       "date": "2026-10-28",
       "note": "Moved an OPM departure statistic and a press status report out of the timeline, added the 2026-09-18 and 2026-10-19 OPM rules, and updated the court status to pending using the Ninth Circuit dismissal and amended complaint verified in sibling records c03-06 and c03-01."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Added the OPM Promoting Employee Accountability final rule of 2026-12-09 (federalregister.gov, effective 2027-01-08) at unchanged stage; independently reviewed."
     }
   ],
   "id": "c00-18",
-  "last_checked": "2026-10-28",
+  "last_checked": "2026-12-11",
   "layer": 3,
   "match": "partial",
   "mechanism": "mixed",
@@ -65,7 +69,8 @@
   "remaining": [
     "Resolution of the pending suits over Schedule Policy/Career placements (c03-01)",
     "Elimination of wasteful offices beyond the entities named in the 2025 orders, and statutory consolidations that need Congress (c03-09)",
-    "Removal authority for career employees outside the covered positions"
+    "Removal authority for career employees outside the covered positions",
+    "Effective date of the OPM Promoting Employee Accountability rule (2027-01-08) and any court challenge to it"
   ],
   "requires_congress": "partial",
   "research_agent": "N00",
@@ -76,34 +81,19 @@
   ],
   "review": {
     "flags": [
-      "court_status updated from stayed to pending from sibling records",
-      "composite stage is a judgment"
+      "OPM event trimmed to provisions confirmed in the part read (reply-period terms and removal as default not confirmed).",
+      "Status summary no longer asserts that the rule does not address Schedule Policy/Career; that point is stated as undetermined."
     ],
     "mandate_check": "verified",
-    "mandate_note": "The prior review of 2026-10-14 confirmed the paraphrase against pages 8 to 9; the proposal and pages fields are consistent with it, and the chapter text was not re-read.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-28",
+    "mandate_note": "Printed pages 8 and 9 describe removing bureaucrats and using tools to fire supposedly un-fireable employees and shutter bureaus; the paraphrase fits.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-11",
     "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "API record: OPM final rule, published 2026-10-19, 91 FR 65924, effective 2026-11-18; clarifies administrative leave for deferred resignation programs and RIF notice periods.",
+        "note": "91 FR 80776, RIN 3206-AO91, 5 CFR parts 412, 432, 715 and 752, effective 2027-01-08; main provisions confirmed in the preamble; not yet effective, so it does not change the in_progress 60 derivation.",
         "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21320/administrative-leave-for-workforce-realignment-and-other-purposes"
-      },
-      {
-        "note": "API record: OPM proposed rule, 91 FR 59076, published 2026-09-18, comments close 2026-11-17, aligning excepted-service rules with Schedules Policy/Career and G.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2026/09/18/2026-19222/employment-in-the-excepted-service"
-      },
-      {
-        "note": "Ninth Circuit order of 2026-01-02 in No. 25-7998 granting the appellants' motion to dismiss under FRAP 42(b); order constitutes the mandate.",
-        "result": "supports",
-        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.457131/gov.uscourts.cand.457131.149.0.pdf"
-      },
-      {
-        "note": "Report of 2026-06-25: GAP and NARFE filed an amended complaint in D.D.C. against the 2026-06-03 order; filing date not given.",
-        "result": "supports",
-        "url": "https://news.bgov.com/daily-labor-report/groups-revive-challenge-to-trumps-at-will-civil-service-order"
+        "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24985/promoting-employee-accountability"
       }
     ]
   },
@@ -233,10 +223,24 @@
       "publisher": "Bloomberg Government (Daily Labor Report)",
       "title": "Groups Revive Challenge to Trump's At-Will Civil Service Order",
       "url": "https://news.bgov.com/daily-labor-report/groups-revive-challenge-to-trumps-at-will-civil-service-order"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "primary",
+      "publisher": "Federal Register",
+      "title": "Promoting Employee Accountability (final rule)",
+      "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24985/promoting-employee-accountability"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "primary",
+      "publisher": "Office of Personnel Management",
+      "title": "New OPM Rule Speeds Action on Poor Performance and Misconduct",
+      "url": "https://www.opm.gov/news/news-releases/new-opm-rule-speeds-action-on-poor-performance-and-misconduct/"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "The removal tools the Foreword describes are in place: Schedule Policy/Career was reinstated by order on 2025-01-20, made at-will by OPM's final rule of 2026-02-06 and applied to listed positions by Executive Order 14410 of 2026-06-03 (see c03-01), and workforce reduction orders, an OPM reduction-in-force rule effective for notices on or after 2026-09-02 and an OPM administrative leave final rule published 2026-10-19 followed (see c03-06). Shuttering offices has begun with orders eliminating the non-statutory functions of eleven named entities in 2025 (see c03-09), while Federal News Network reported three lawsuits over the placements pending in July 2026 with no court rulings. The Supreme Court stayed an injunction against Executive Order 14210 on 2025-07-08, and an amended complaint against the placement order was reported on 2026-06-25; the stage is derived from the three detailed records.",
+  "status_summary": "The removal tools the Foreword describes are in place: Schedule Policy/Career was reinstated by order on 2025-01-20, made at-will by OPM's final rule of 2026-02-06 and applied to listed positions by Executive Order 14410 of 2026-06-03 (see c03-01), and workforce reduction orders, an OPM reduction-in-force rule effective for notices on or after 2026-09-02 and an OPM administrative leave final rule published 2026-10-19 followed (see c03-06). Shuttering offices has begun with orders eliminating the non-statutory functions of eleven named entities in 2025 (see c03-09), while Federal News Network reported three lawsuits over the placements pending in July 2026 with no court rulings. The Supreme Court stayed an injunction against Executive Order 14210 on 2025-07-08, and an amended complaint against the placement order was reported on 2026-06-25; the stage is derived from the three detailed records. OPM published a further final rule on 2026-12-09, Promoting Employee Accountability (91 FR 80776, effective 2027-01-08), that streamlines performance-based removals and adverse actions for employees under chapters 43 and 75; it is a removal tool separate from Schedule Policy/Career, its application to Schedule Policy/Career positions was not determined, and it is not yet in effect.",
   "timeline": [
     {
       "date": "2025-01-20",
@@ -321,10 +325,17 @@
       "kind": "primary",
       "source": "Federal Register (OPM)",
       "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21320/administrative-leave-for-workforce-realignment-and-other-purposes"
+    },
+    {
+      "date": "2026-12-09",
+      "event": "OPM publishes the final rule Promoting Employee Accountability (91 FR 80776, FR Doc. 2026-24985, RIN 3206-AO91, docket OPM-2025-0012; 5 CFR parts 412, 432, 715 and 752; effective 2027-01-08), which sets a 30-day presumptive performance improvement period, removes any requirement to use progressive discipline, bars tables of penalties, narrows the comparator inquiry, limits official time for representation in disciplinary proceedings, restricts settlements that remove records of poor performance or misconduct and codifies a 10-day job-abandonment rule (5 CFR 715.203).",
+      "kind": "primary",
+      "source": "Federal Register (OPM final rule)",
+      "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24985/promoting-employee-accountability"
     }
   ],
   "title": "Fire un-fireable career bureaucrats and shutter wasteful federal bureaus and offices",
   "tracked": true,
-  "uncertainties": "Stage derivation: c03-01 is implemented 75, c03-06 is implemented 75, c03-09 is in_progress 30. The two firing-side records would support implemented, but the Foreword also asks to shutter bureaus and the detailed record on cutting duplicated functions is only in_progress 30, so the combined stage is in_progress 60, the top of the band. Implemented 65 is defensible. c03-07 (political appointees) was left out of restates_ids because the sentence is about removing bureaucrats, and appears in related_ids and in c00-20. The copy of c03-09 was not in the folder; its stage comes from the existing listing and the two entity-closing orders were read on federalregister.gov in this run. The number of employees affected by Executive Order 14410 comes from press reports cited in c03-01, not from the order. OPM's year-end 2025 statement that about 317,000 federal employees would leave in 2025 (over 90 percent through voluntary programs) is a statistical claim, not a government action, so it was moved out of the timeline; it includes voluntary departures, which are not removals. Searches on 2026-10-28 found no new ruling on Schedule Policy/Career placements or reduction-in-force plans. In review the court status was updated from the 2025-07-08 Supreme Court stay to pending, following the later court events verified in c03-06 (Ninth Circuit dismissal of 2026-01-02) and c03-01 (amended complaint reported 2026-06-25); the amended complaint's filing date is not stated in the report. A Federal News Network report of 2026-07-06 (close to 8,000 employees notified, three pending suits, no rulings) is a status report and is kept as a source rather than a timeline event. c03-06 also records the 2025-12-17 district court injunction on shutdown-period reductions in force (running through 2026-01-30), which is not repeated here.",
-  "updated_at": "2026-10-28"
+  "uncertainties": "Stage derivation: c03-01 is implemented 75, c03-06 is implemented 75, c03-09 is in_progress 30. The two firing-side records would support implemented, but the Foreword also asks to shutter bureaus and the detailed record on cutting duplicated functions is only in_progress 30, so the combined stage is in_progress 60, the top of the band. Implemented 65 is defensible. c03-07 (political appointees) was left out of restates_ids because the sentence is about removing bureaucrats, and appears in related_ids and in c00-20. The copy of c03-09 was not in the folder; its stage comes from the existing listing and the two entity-closing orders were read on federalregister.gov in this run. The number of employees affected by Executive Order 14410 comes from press reports cited in c03-01, not from the order. OPM's year-end 2025 statement that about 317,000 federal employees would leave in 2025 (over 90 percent through voluntary programs) is a statistical claim, not a government action, so it was moved out of the timeline; it includes voluntary departures, which are not removals. Searches on 2026-10-28 found no new ruling on Schedule Policy/Career placements or reduction-in-force plans. In review the court status was updated from the 2025-07-08 Supreme Court stay to pending, following the later court events verified in c03-06 (Ninth Circuit dismissal of 2026-01-02) and c03-01 (amended complaint reported 2026-06-25); the amended complaint's filing date is not stated in the report. A Federal News Network report of 2026-07-06 (close to 8,000 employees notified, three pending suits, no rulings) is a status report and is kept as a source rather than a timeline event. c03-06 also records the 2025-12-17 district court injunction on shutdown-period reductions in force (running through 2026-01-30), which is not repeated here. Review of 2026-12-11: the Federal Register page of the 2026-12-09 OPM final rule was read to about character 100,000 of 431,000; the regulatory text, the coverage exclusions (section 752.401) and any litigation notes were not reached, and the OPM release read does not state the effective date. The rule does not alter the stage derivation (the firing-side records were already at implemented and the combined stage stays at the top of its band); no suit against the rule was found in searches of 2026-12-11. Whether it applies to Schedule Policy/Career positions, which are outside chapter 75 under the 2026-02-06 rule, was not determined. Independent review of 2026-12-11: the summary and preamble of the OPM rule were read on federalregister.gov; the exact reply-period terms and whether removal becomes the default action after an unsuccessful improvement period were not confirmed in the part read, so they are not stated in the timeline.",
+  "updated_at": "2026-12-11"
 }

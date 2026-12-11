@@ -4,9 +4,9 @@
     "Preemption of state law needs a statute or further court rulings; appellate decisions have gone both ways"
   ],
   "chapter": "05",
-  "confidence": 58,
+  "confidence": 60,
   "confidence_label": "medium",
-  "confidence_reason": "The CRS legal sidebar (reputable secondary, read in full) and the ICE standards page support the parallel executive revisions and the absence of a codifying bill; congress.gov could not be searched and the 2026 standards were not opened, so medium.",
+  "confidence_reason": "Page 140 was re-read and GAO-27-108039 was read in part in this review; the CRS legal sidebar and the ICE standards page were read earlier, while the 2026 standards were not opened and congress.gov was not searched.",
   "durability": {
     "level": "low",
     "why": "Detention standards are agency documents that can be rewritten, and state law outcomes depend on litigation."
@@ -36,10 +36,14 @@
     {
       "date": "2026-10-18",
       "note": "Independent review (primary-source lift) re-read CRS LSB11463 on everycrsreport.com and ran a Federal Register API query for detention standards (one unrelated result); congress.gov stayed blocked. No stage change (proposed 10); confidence 52 to 58."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Added ICE's transition to the National Detention Standards as reported in a 2026-12-03 GAO report (files.gao.gov), independently reviewed."
     }
   ],
   "id": "c05-32",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-11",
   "layer": 3,
   "match": "parallel",
   "mechanism": "mixed",
@@ -65,24 +69,18 @@
   "restates_ids": [],
   "review": {
     "flags": [
-      "No stage change: proposed 10, match parallel. not_started is defensible since the ICE revisions are executive and the text asks for codification.",
-      "Confidence 52 low to 58 medium."
+      "Re-dated the GAO-based event to the ICE action (by January 2026, month-only) instead of the report's publication date, since a report is not an event."
     ],
-    "mandate_check": "not_checked",
-    "mandate_note": "Per the record's pages and proposal fields: codify one nationwide detention standard for CBP and ICE that states cannot override, keeping flexibility for temporary facilities such as tents. Chapter text not available this run; pages not re-checked.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "verified",
+    "mandate_note": "Page 140 re-read: it says lower courts widened CBP's TEDS standards, producing differing standards by jurisdiction, that ICE has suffered similarly, and that a single nationwide detention standard should be codified that prevents states from mandating expansive standards on federal agencies. The paraphrase is accurate.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-11",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Fetched 2026-10-18 (stage-deciding): CRS sidebar dated 2026-07-29 lists pending detention bills that add standards, oversight or inspection rights, none preempting state law; describes case-by-case appellate rulings (GEO Group v. Newsom, CoreCivic v. Murphy struck state laws as applied; McHenry County v. Raoul, GEO Group v. Inslee upheld). Fully supports proposed 10 with a parallel match.",
-        "result": "supports",
-        "url": "https://www.everycrsreport.com/reports/LSB11463.html"
-      },
-      {
-        "note": "Fetched 2026-10-18 (reviewer's own term variant): one result, a 2025-10-27 DHS biometric entry-exit rule, unrelated; no rule setting a nationwide detention standard.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22detention+standards%22&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
+        "note": "Read 2026-12-11: GAO-27-108039 (2026-12-03) reports ICE moving PBNDS facilities to NDS for consistency, started by January 2026, and no ICE review of state and local requirements under the non-dedicated standards; no codified or preemptive standard. A parallel executive step consistent with proposed 10.",
+        "result": "partial",
+        "url": "https://files.gao.gov/reports/GAO-27-108039/index.html"
       }
     ]
   },
@@ -142,10 +140,17 @@
       "publisher": "Congressional Research Service",
       "title": "The Department of Homeland Security's Authority to Determine Detention Locations (CRS LSB11463)",
       "url": "https://www.everycrsreport.com/reports/LSB11463.html"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "primary",
+      "publisher": "GAO",
+      "title": "Immigration Detention: Additional Actions Needed to Ensure Appropriate Medical Care (GAO-27-108039)",
+      "url": "https://files.gao.gov/reports/GAO-27-108039/index.html"
     }
   ],
   "stage": "proposed",
-  "status_summary": "No bill or law codifying a single nationwide detention standard that displaces state rules was found; CRS noted in July 2026 that the pending detention bills it lists would add oversight and inspection requirements rather than uniformity. ICE revised its own standards by executive action: it issued Non-Dedicated Intergovernmental Service Agreement Standards on 2025-03-26 alongside National Detention Standards, Revised 2025, and on 2026-06-15 released further revisions that it said reduce the burden on contractors and move toward U.S. Marshals Service pretrial standards. State laws on detention have been decided case by case: per CRS, appellate courts struck down California's and New Jersey's laws as applied to private facilities and upheld Washington's inspection law and Illinois's contracting ban.",
+  "status_summary": "No bill or law codifying a single nationwide detention standard that displaces state rules was found; CRS noted in July 2026 that the pending detention bills it lists would add oversight and inspection requirements rather than uniformity. ICE revised its own standards by executive action: it issued Non-Dedicated Intergovernmental Service Agreement Standards on 2025-03-26 alongside National Detention Standards, Revised 2025, and on 2026-06-15 released further revisions that it said reduce the burden on contractors and move toward U.S. Marshals Service pretrial standards. State laws on detention have been decided case by case: per CRS, appellate courts struck down California's and New Jersey's laws as applied to private facilities and upheld Washington's inspection law and Illinois's contracting ban. GAO reported on 2026-12-03 (GAO-27-108039) that ICE is moving facilities from its performance-based standards to the National Detention Standards, described as aimed at greater consistency, and applies its non-dedicated standards without reviewing the state and local requirements those facilities follow; the report text read does not recommend a single nationwide standard that displaces state rules.",
   "timeline": [
     {
       "date": "2025-03-26",
@@ -153,6 +158,13 @@
       "kind": "primary",
       "source": "U.S. Immigration and Customs Enforcement",
       "url": "https://www.ice.gov/detain/detention-management/2025"
+    },
+    {
+      "date": "2026-01-01",
+      "event": "ICE had begun moving detention facilities from its Performance-Based National Detention Standards to the National Detention Standards by this month, to reduce the number of standards and promote consistency (month-only date; start date not given), and applies its non-dedicated standards as an overlay on state and local requirements without reviewing them, per GAO-27-108039 (published 2026-12-03).",
+      "kind": "primary",
+      "source": "GAO",
+      "url": "https://files.gao.gov/reports/GAO-27-108039/index.html"
     },
     {
       "date": "2026-06-15",
@@ -164,6 +176,6 @@
   ],
   "title": "Codify one nationwide detention standard that state rules cannot override",
   "tracked": true,
-  "uncertainties": "The Mandate item is mostly about CBP's transport, escort, detention and search standards (TEDS) and lower court rulings, with ICE mentioned briefly; CBP's standards were not checked. ICE's standards revisions are agency documents and are scored as a parallel step to the codification the Mandate asks for. The ICE 2025 standards page prints no issue date for the revised standards and does not mention state laws; the 2025-03-26 date is that of the companion non-dedicated standards. The 2026-06-15 release date is inferred from a news report dated 2026-06-16 of a Monday release; the 2026 standards were not opened. CRS LSB11463 (2026-07-29) was read in full by the researcher and re-read in review; it lists the Dignity for Detained Immigrants Act, H.R. 7347, H.R. 7335 and S. 4786 and describes no bill expressly preempting state rules or codifying a national standard, but it is limited to the bills it lists, and congress.gov, which is blocked, was not searched for others. A Federal Register API query for detention standards since 2025-01-20 (review, 2026-10-18) returned one unrelated DHS biometrics rule. Whether ICE now applies one standard to all facility types was not established. Detention of children and the Flores agreement are tracked in c05-22, and tent capacity for ICE in c05-05.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "The Mandate item is mostly about CBP's transport, escort, detention and search standards (TEDS) and lower court rulings, with ICE mentioned briefly; CBP's standards were not checked. ICE's standards revisions are agency documents and are scored as a parallel step to the codification the Mandate asks for. The ICE 2025 standards page prints no issue date for the revised standards and does not mention state laws; the 2025-03-26 date is that of the companion non-dedicated standards. The 2026-06-15 release date is inferred from a news report dated 2026-06-16 of a Monday release; the 2026 standards were not opened. CRS LSB11463 (2026-07-29) was read in full by the researcher and re-read in review; it lists the Dignity for Detained Immigrants Act, H.R. 7347, H.R. 7335 and S. 4786 and describes no bill expressly preempting state rules or codifying a national standard, but it is limited to the bills it lists, and congress.gov, which is blocked, was not searched for others. A Federal Register API query for detention standards since 2025-01-20 (review, 2026-10-18) returned one unrelated DHS biometrics rule. Whether ICE now applies one standard to all facility types was not established. Detention of children and the Flores agreement are tracked in c05-22, and tent capacity for ICE in c05-05. Freshness check 2026-12-11: the GAO report was read through its first 100,000 characters of about 134,000, so later sections were not reviewed. The ICE detention management page showed no revision after June 2026. No bill codifying a single standard was found in this pass, and CBP standards were still not checked. Review 2026-12-11: GAO-27-108039 was read in review (first 100,000 characters); it says ICE had started the move to the National Detention Standards by January 2026 without assessing its effect on medical care, and that DHS did not concur with GAO's recommendation to review state and local requirements before using the non-dedicated standards. The publication of the GAO report is not itself a government action on detention standards, so the timeline event is dated by ICE's transition (month-only) rather than by the report. GAO makes no recommendation for a single nationwide standard or preemption of state rules.",
+  "updated_at": "2026-12-11"
 }

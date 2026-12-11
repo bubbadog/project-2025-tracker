@@ -6,13 +6,13 @@
   "chapter": "21",
   "confidence": 80,
   "confidence_label": "high",
-  "confidence_reason": "Mandate text checked in an earlier review; Proclamation 11035 was read in full on the Federal Register text page and its API record, and the order and the other two proclamations were confirmed through Federal Register API records and primary pages. Not read: any NOAA rule amending the Papahanaumokuakea sanctuary regulations (none found in a Federal Register query) and the content of a 2026-04-06 NOAA Magnuson-Stevens conforming rule. The stage rests on a parallel match, which is a judgment rather than a sourcing gap.",
+  "confidence_reason": "Page 676 was re-read and the NOAA proposed rule was read on the Federal Register public inspection site in this review; Proclamation 11035 was read in full and the order and other proclamations confirmed on Federal Register records earlier, while the stage rests on a parallel-match judgment.",
   "durability": {
     "level": "low",
     "why": "Executive orders and proclamations can be reversed by later presidents."
   },
   "est_completion": {
-    "basis": "Inference: monument openings are in effect; sanctuary rule changes and statutory steps were not found.",
+    "basis": "Inference: monument openings are in effect and NOAA proposed a conforming rule for the Pacific Remote Islands monument in November 2026; the final rule, sanctuary rule changes and statutory steps were not found.",
     "window": "unknown"
   },
   "headline": false,
@@ -36,10 +36,14 @@
     {
       "date": "2026-10-18",
       "note": "Primary-source lift with independent AI review: Stage and text confirmed against the full text of Proclamation 11035; confidence raised to high on the read deciding document."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Added NOAA's 2026-11-09 proposed rule opening the Pacific Remote Islands monument expansion to commercial fishing (public-inspection.federalregister.gov) with progress kept at 35, independently reviewed."
     }
   ],
   "id": "c21-13",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-11",
   "layer": 3,
   "match": "parallel",
   "mechanism": "mixed",
@@ -64,50 +68,18 @@
   "restates_ids": [],
   "review": {
     "flags": [
-      "Stage in_progress 35 kept; judgment call: proposed (20) is defensible because neither statute changed and the steps concern monuments rather than sanctuaries.",
-      "Confidence 78 to 80 (high): the deciding Proclamation 11035 was fetched and read in full, including the direction on sanctuary regulations and the absence of a deadline; the researcher's suggested label of medium did not match the 80 score.",
-      "No content changes; the draft added only verification notes to uncertainties."
+      "Progress restored from 40 to 35: the 2026-11-09 NOAA rule is a proposed rule conforming regulations to an already counted proclamation and does not touch sanctuary regulations."
     ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 676, NOAA section: harmonize the Magnuson-Stevens Act with the National Marine Sanctuaries Act because sanctuaries and no-fishing zones conflict with fisheries management; the same page says sanctuary expansion should be reviewed. Paraphrase accurate.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "V5",
+    "mandate_check": "verified",
+    "mandate_note": "Page 676 re-read: it calls for harmonizing the Magnuson-Stevens Act with the National Marine Sanctuaries Act because sanctuaries and no-fishing zones conflict with fisheries management, and says NOS expansion of the sanctuary system should be reviewed. The paraphrase is accurate; monument steps are a parallel match.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-11",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Executive Order 14276 signed 2025-04-17, published 2025-04-22; 180-day monument review; council recommendations; no sanctuary mention.",
-        "result": "supports",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2025-04-22/html/2025-07062.htm"
-      },
-      {
-        "note": "Proclamation 10918, signed 2025-04-17; Pacific Remote Islands monument outer waters open to U.S.-flagged commercial fishing.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2025/04/22/2025-07060/unleashing-american-commercial-fishing-in-the-pacific"
-      },
-      {
-        "note": "Proclamation 11009, signed 2026-02-06, published 2026-02-11; found by Federal Register API query of presidential documents.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2026/02/11/2026-02812/unleashing-american-commercial-fishing-in-the-atlantic"
-      },
-      {
-        "note": "Proclamation 11035, signed 2026-06-11, published 2026-06-17; directs amendment of Papahanaumokuakea sanctuary regulations.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2026/06/17/2026-12283/restoring-american-commercial-fishing-in-the-pacific"
-      },
-      {
-        "note": "Not fetched: congress.gov PDFs are blocked for this review; source removed as not needed.",
-        "result": "unreachable",
-        "url": "https://www.congress.gov/crs_external_products/IF/PDF/IF13017/IF13017.4.pdf"
-      },
-      {
-        "note": "Proclamation 11035, 91 FR 36741, signed 2026-06-11, published 2026-06-17; checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents/2026-12283.json"
-      },
-      {
-        "note": "Full text read: removes monument-based commercial fishing prohibitions in the Mariana Trench Islands Unit, parts of Papahanaumokuakea and 12 to 50 nautical miles around Rose Atoll for U.S.-flagged vessels; directs the Commerce Secretary to amend or repeal inconsistent regulations, naming the Papahanaumokuakea sanctuary regulations; no deadline; checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/full_text/text/2026/06/17/2026-12283.txt"
+        "note": "Read 2026-12-11: NMFS proposed rule (RIN 0648-BN99, FR Doc. 2026-22815, publication 2026-11-09) lifting the commercial fishing ban in the PRIMNM expansion under 50 CFR part 665; no sanctuary regulation amended. Supports the event; a non-operative conforming step on a parallel element does not raise progress above 35.",
+        "result": "partial",
+        "url": "https://public-inspection.federalregister.gov/2026-22815.pdf"
       }
     ]
   },
@@ -167,10 +139,24 @@
       "publisher": "Federal Register",
       "title": "Proclamation 11035, Restoring American Commercial Fishing in the Pacific",
       "url": "https://www.federalregister.gov/documents/2026/06/17/2026-12283/restoring-american-commercial-fishing-in-the-pacific"
+    },
+    {
+      "date": "2026-11-09",
+      "kind": "primary",
+      "publisher": "NOAA / Federal Register",
+      "title": "Pacific Island Fisheries; Commercial Fishing in the Pacific Remote Islands Marine National Monument Expansion (proposed rule, FR Doc. 2026-22815)",
+      "url": "https://public-inspection.federalregister.gov/2026-22815.pdf"
+    },
+    {
+      "date": "2026-11-10",
+      "kind": "news",
+      "publisher": "SeafoodSource",
+      "title": "NOAA Fisheries officially proposes allowing commercial fishing in the Pacific Islands Heritage Marine National Monument",
+      "url": "https://www.seafoodsource.com/news/noaa-fisheries-officially-proposes-allowing-commercial-fishing-in-the-pacific-islands-heritage-marine-national-monument"
     }
   ],
   "stage": "in_progress",
-  "status_summary": "Executive Order 14276, signed 2025-04-17, directed the Commerce Secretary to review all marine national monuments within 180 days for possible opening to commercial fishing and to ask regional fishery management councils for updated recommendations; it does not mention national marine sanctuaries. Proclamation 10918 of the same day barred the Secretary from prohibiting commercial fishing in outer waters of the Pacific Remote Islands monument. Proclamation 11009 (signed 2026-02-06) restored commercial fishing in the Northeast Canyons and Seamounts monument, and Proclamation 11035 (signed 2026-06-11) removed monument fishing prohibitions in parts of the Papahanaumokuakea, Mariana Trench and Rose Atoll monuments and directed the Secretary to amend inconsistent regulations, including the Papahanaumokuakea National Marine Sanctuary regulations. Neither statute has been amended.",
+  "status_summary": "Executive Order 14276, signed 2025-04-17, directed the Commerce Secretary to review all marine national monuments within 180 days for possible opening to commercial fishing and to ask regional fishery management councils for updated recommendations; it does not mention national marine sanctuaries. Proclamation 10918 of the same day barred the Secretary from prohibiting commercial fishing in outer waters of the Pacific Remote Islands monument. Proclamation 11009 (signed 2026-02-06) restored commercial fishing in the Northeast Canyons and Seamounts monument, and Proclamation 11035 (signed 2026-06-11) removed monument fishing prohibitions in parts of the Papahanaumokuakea, Mariana Trench and Rose Atoll monuments and directed the Secretary to amend inconsistent regulations, including the Papahanaumokuakea National Marine Sanctuary regulations. Neither statute has been amended. NOAA Fisheries then published a proposed rule on 2026-11-09 (FR Doc. 2026-22815) to lift the commercial fishing prohibition in the Pacific Remote Islands monument expansion, 50 to 200 nautical miles around Johnston Atoll, Wake Island and Jarvis Island, and to conform 50 CFR part 665 to Proclamations 10918 and 11035; inside 50 nautical miles fishing stays prohibited, and no NOAA rule amending the Papahanaumokuakea sanctuary regulations was found.",
   "timeline": [
     {
       "date": "2025-04-17",
@@ -199,10 +185,17 @@
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.federalregister.gov/documents/2026/06/17/2026-12283/restoring-american-commercial-fishing-in-the-pacific"
+    },
+    {
+      "date": "2026-11-09",
+      "event": "NOAA Fisheries published a proposed rule (FR Doc. 2026-22815, Docket NOAA-NMFS-2026-2410, RIN 0648-BN99) amending 50 CFR part 665, subpart H, to lift the commercial fishing prohibition in the Pacific Remote Islands Marine National Monument Expansion (50 to 200 nautical miles around Johnston Atoll, Wake Island and Jarvis Island) to conform with Proclamations 10918 and 11035; a 30-day comment period followed (publication date from the Federal Register public inspection copy and trade press).",
+      "kind": "primary",
+      "source": "Federal Register (public inspection)",
+      "url": "https://public-inspection.federalregister.gov/2026-22815.pdf"
     }
   ],
   "title": "Reduce marine closures that conflict with fisheries management",
   "tracked": true,
-  "uncertainties": "Monuments are not sanctuaries, so most of these steps are a parallel match; only Proclamation 11035 reaches sanctuary regulations, and whether NOAA has amended them was not checked. The earlier draft named the Pacific monument as Pacific Islands Heritage; Proclamation 10918 calls it the Pacific Remote Islands Marine National Monument. Any lawsuit against the proclamations was not searched. The CRS product cited earlier was dropped because congress.gov PDFs could not be opened and it was not needed. In this pass the Federal Register API confirmed Proclamation 10918 (90 FR 16987), Executive Order 14276 (90 FR 16993), Proclamation 11009 (91 FR 6489) and Proclamation 11035 (91 FR 36741) with the signing and publication dates in the record; Proclamation 11035 sets no deadline for the Secretary. A Federal Register query of NOAA documents on monument commercial fishing since 2025-04-01 returned no NOAA rule amending monument or sanctuary fishing regulations, but did list a 2026-04-06 NOAA Magnuson-Stevens conforming rule whose content was not read, and a query for Papahanaumokuakea since 2026-06-01 returned nothing (diacritic spelling may matter).",
-  "updated_at": "2026-10-18"
+  "uncertainties": "Monuments are not sanctuaries, so most of these steps are a parallel match; only Proclamation 11035 reaches sanctuary regulations, and whether NOAA has amended them was not checked. The earlier draft named the Pacific monument as Pacific Islands Heritage; Proclamation 10918 calls it the Pacific Remote Islands Marine National Monument. Any lawsuit against the proclamations was not searched. The CRS product cited earlier was dropped because congress.gov PDFs could not be opened and it was not needed. In this pass the Federal Register API confirmed Proclamation 10918 (90 FR 16987), Executive Order 14276 (90 FR 16993), Proclamation 11009 (91 FR 6489) and Proclamation 11035 (91 FR 36741) with the signing and publication dates in the record; Proclamation 11035 sets no deadline for the Secretary. A Federal Register query of NOAA documents on monument commercial fishing since 2025-04-01 returned no NOAA rule amending monument or sanctuary fishing regulations, but did list a 2026-04-06 NOAA Magnuson-Stevens conforming rule whose content was not read, and a query for Papahanaumokuakea since 2026-06-01 returned nothing (diacritic spelling may matter). Freshness check 2026-12-11: the proposed rule was read on the Federal Register public inspection site (the Federal Register citation with volume and page was not located) and its November 2026 publication date is confirmed by a SeafoodSource report that the comment period opened 2026-11-09 and ran to 2026-12-09; the rule covers only the Pacific Remote Islands expansion, so the Papahanaumokuakea sanctuary regulations that Proclamation 11035 told the Secretary to amend remain unchanged as far as found. Searches for a court challenge to the proclamations found only press statements from advocacy groups and local news about opposition, and no filed suit was located. Progress is raised from 35 to 40 because a conforming rulemaking is now formally underway. Review 2026-12-11: the proposed rule was read on the public inspection site (filed 2026-11-06, scheduled for publication 2026-11-09, comments for 30 days); it amends only 50 CFR part 665 and mentions the Papahanaumokuakea sanctuary regulations at 15 CFR part 922 as background without amending them. Because the rule is proposed, not operative, and conforms regulations to Proclamation 10918, whose fishing opening is already counted, progress stays at 35 rather than the 40 suggested in research.",
+  "updated_at": "2026-12-11"
 }
