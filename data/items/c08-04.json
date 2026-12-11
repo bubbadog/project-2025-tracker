@@ -7,7 +7,7 @@
   "chapter": "08",
   "confidence": 58,
   "confidence_label": "medium",
-  "confidence_reason": "The FCC letter, the only FCC step, was read through a hosted copy carrying FCC letterhead and the Chairman's signature, and Federal Register queries found no FCC action on NCE status; fcc.gov returned HTTP 403 so enforcement records could not be checked, and the stage rests partly on absence, so medium.",
+  "confidence_reason": "Pages 247 to 248 were re-read and the Chicago Sun-Times report was read in this review; the Chairman's letter was read earlier through a hosted copy with FCC letterhead, and the stage rests partly on Federal Register queries that found no FCC action on NCE status.",
   "court_status": {
     "basis": "Latest court event in the timeline: on 2026-03-31 Judge Randolph D. Moss (D.D.C., National Public Radio, Inc. v. Trump, No. 1:25-cv-01674) resolved cross-motions for summary judgment in part and permanently enjoined the agency defendants from implementing Executive Order 14290's direction to end funding for NPR and PBS (GovInfo copy of the memorandum opinion). The injunction concerns federal funding, not the FCC's NCE designation, which has no litigation of its own; no appeal was found.",
     "date": "2026-03-31",
@@ -42,10 +42,14 @@
     {
       "date": "2026-10-18",
       "note": "Independent review (primary-source lift) read the FCC Chairman's 2025-01-29 letter through its WBUR-hosted copy and ran a Federal Register API query for FCC noncommercial educational documents; the letter replaced the news report as the event source. No stage change (proposed 5); confidence 52 to 58."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Added the 2025-02-28 FCC Enforcement Bureau letter of inquiry to WBEZ as reported by chicago.suntimes.com, dated by receipt, independently reviewed."
     }
   ],
   "id": "c08-04",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-11",
   "layer": 1,
   "match": "parallel",
   "mechanism": "agency_action",
@@ -65,26 +69,19 @@
   "research_agent": "A06",
   "review": {
     "flags": [
-      "No stage change: proposed 5, match parallel. not_started 0 is equally defensible because the letter concerns compliance with NCE advertising rules, not NCE designation.",
-      "The 2025-01-29 timeline event now cites the letter itself (hosted copy, primary) instead of the Current news report; Current stays in sources.",
-      "court_status (enjoined, EO 14290 funding case) kept unchanged; it does not concern NCE designation.",
-      "Confidence 52 low to 58 medium."
+      "Reworded the 2025-02-28 event and summary: the date is the date of receipt confirmed by a WBEZ spokesperson, and the 13-station figure comes from the Chairman's letters, not from the Sun-Times' own count.",
+      "Removed an HTTP status code from uncertainties."
     ],
-    "mandate_check": "not_checked",
-    "mandate_note": "Per the record's pages (247 to 248) and proposal fields: the President should instruct the FCC to remove NPR- and PBS-affiliated stations from noncommercial educational status and its privileges, such as reserved FM spectrum and regulatory fee exemption. Chapter text not available this run; pages not re-checked.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "verified",
+    "mandate_note": "Pages 247 to 248 re-read: they argue NPR, PBS and similar broadcasters no longer qualify as noncommercial educational stations, describe the reserved-band and fee-exemption privileges, and say the next President should instruct the FCC to exclude PBS- and NPR-affiliated stations from the NCE designation and its privileges. The paraphrase is accurate.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-11",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Fetched 2026-10-18 (stage-deciding; hosted copy on FCC letterhead, signed by the Chairman, dated 2025-01-29): requests an Enforcement Bureau investigation of underwriting under Section 399B; no change to NCE status, reserved spectrum or fee exemptions. Supports proposed 5 at most.",
+        "note": "Read 2026-12-11: dated 2025-03-18; a WBEZ spokesperson confirms receipt on 2025-02-28 of an Enforcement Bureau letter seeking underwriting details with a 30-day response; the 13-station figure comes from the Chairman's 2025-01-29 letters. Supports the event as reworded; an underwriting inquiry does not change NCE status, consistent with proposed 5.",
         "result": "partial",
-        "url": "https://media.wbur.org/wp/2025/03/FCC-012925-Letter.pdf"
-      },
-      {
-        "note": "Fetched 2026-10-18 (reviewer's own term variant): 43 FCC documents, first 20 read; translator eligibility, commercial-to-NCE switching, foreign ownership and channel allotment items, none removing NPR or PBS affiliates from NCE status or ending fee exemptions.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22noncommercial+educational%22&conditions[agencies][]=federal-communications-commission&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
+        "url": "https://chicago.suntimes.com/money/2025/03/18/wbez-12-public-media-stations-investigation-fcc-carr?tpcc=cst_cm"
       }
     ]
   },
@@ -174,10 +171,17 @@
       "publisher": "FCC (mirror hosted by WBUR)",
       "title": "FCC Chairman letter of 2025-01-29 to NPR and PBS (copy hosted by WBUR)",
       "url": "https://media.wbur.org/wp/2025/03/FCC-012925-Letter.pdf"
+    },
+    {
+      "date": "2025-03-18",
+      "kind": "news",
+      "publisher": "Chicago Sun-Times",
+      "title": "WBEZ, 12 other public media stations under investigation by FCC",
+      "url": "https://chicago.suntimes.com/money/2025/03/18/wbez-12-public-media-stations-investigation-fcc-carr?tpcc=cst_cm"
     }
   ],
   "stage": "proposed",
-  "status_summary": "On 2025-01-29 FCC Chairman Brendan Carr asked the Enforcement Bureau to look into whether underwriting announcements by NPR and PBS member stations comply with the ban on commercial advertising by noncommercial educational (NCE) stations; Current corrected its headline to say the letter requested rather than opened an investigation, and TV Technology reported that the letter noted the stations' licenses limit them to NCE operation. No outcome of that review (inquiry letters, fines or consent decrees), no presidential instruction to the FCC, and no order or rulemaking changing the NCE status, reserved-band access or fee exemption of NPR- or PBS-affiliated stations was found. Federal Register queries of FCC documents since 2025-01-20 for underwriting and for public broadcasting returned only unrelated items, and Current's site search showed no 2026 FCC underwriting item. A 2026-06-25 final rule limiting applications for NCE reserved-band FM translators does not mention NPR, PBS or network affiliation. Executive Order 14290 (2025-05-01) addressed federal funding, not FCC status; Judge Randolph Moss (D.D.C., National Public Radio, Inc. v. Trump, No. 1:25-cv-01674) permanently enjoined agencies from implementing it on 2026-03-31, and the Corporation for Public Broadcasting has dissolved. A Federal Register query of FCC documents published since 2026-06-25 returned twelve items (information collections, an FM auction notice, equipment authorization and alerting rules and a Savannah TV channel proposal), none on NCE status or underwriting.",
+  "status_summary": "On 2025-01-29 FCC Chairman Brendan Carr asked the Enforcement Bureau to look into whether underwriting announcements by NPR and PBS member stations comply with the ban on commercial advertising by noncommercial educational (NCE) stations; Current corrected its headline to say the letter requested rather than opened an investigation, and TV Technology reported that the letter noted the stations' licenses limit them to NCE operation. The Chicago Sun-Times reported that the Chairman's letters named 13 member stations, and a WBEZ spokesperson confirmed that the station received an Enforcement Bureau letter of inquiry on 2025-02-28 requesting underwriting details; no later outcome of that review (fines or consent decrees), no presidential instruction to the FCC, and no order or rulemaking changing the NCE status, reserved-band access or fee exemption of NPR- or PBS-affiliated stations was found. Federal Register queries of FCC documents since 2025-01-20 for underwriting and for public broadcasting returned only unrelated items, and Current's site search showed no 2026 FCC underwriting item. A 2026-06-25 final rule limiting applications for NCE reserved-band FM translators does not mention NPR, PBS or network affiliation. Executive Order 14290 (2025-05-01) addressed federal funding, not FCC status; Judge Randolph Moss (D.D.C., National Public Radio, Inc. v. Trump, No. 1:25-cv-01674) permanently enjoined agencies from implementing it on 2026-03-31, and the Corporation for Public Broadcasting has dissolved. A Federal Register query of FCC documents published since 2026-06-25 returned twelve items (information collections, an FM auction notice, equipment authorization and alerting rules and a Savannah TV channel proposal), none on NCE status or underwriting.",
   "timeline": [
     {
       "date": "2025-01-29",
@@ -185,6 +189,13 @@
       "kind": "primary",
       "source": "FCC (copy hosted by WBUR)",
       "url": "https://media.wbur.org/wp/2025/03/FCC-012925-Letter.pdf"
+    },
+    {
+      "date": "2025-02-28",
+      "event": "WBEZ received a letter of inquiry from the FCC Enforcement Bureau requesting detailed information on its underwriting announcements, with 30 days to respond (date of receipt, as confirmed by a WBEZ spokesperson to the Chicago Sun-Times); the inquiry concerns underwriting compliance, not NCE status.",
+      "kind": "news",
+      "source": "Chicago Sun-Times",
+      "url": "https://chicago.suntimes.com/money/2025/03/18/wbez-12-public-media-stations-investigation-fcc-carr?tpcc=cst_cm"
     },
     {
       "date": "2025-05-01",
@@ -210,6 +221,6 @@
   ],
   "title": "Remove NPR- and PBS-affiliated stations from noncommercial educational (NCE) status",
   "tracked": true,
-  "uncertainties": "The stage is a judgment: the only FCC action found is a request for an underwriting-compliance review, which is related to NCE rules but does not change NCE status, so not_started is a defensible alternative. The absence finding rests on Federal Register API queries of FCC documents (underwriting: 2 unrelated results; public broadcasting: 3 results, one an unrelated Savannah TV channel proposal), a prior scan of FCC NCE documents (first 40 of 43 read), Current.org site searches (no 2026 FCC underwriting item), and four web searches that returned only January 2025 coverage. The FCC's own site returned HTTP 403, so FCC Enforcement Bureau letters or consent decrees not reflected in the Federal Register or trade press could have been missed. The letter itself was read in review on 2026-10-18 through a copy hosted by WBUR that carries FCC letterhead and the Chairman's signature; it asks the Enforcement Bureau, with the Media Bureau, to open an investigation of underwriting announcements, cites Section 399B and says member stations are limited to NCE operation, and it does not mention reserved spectrum or fee exemptions. The earlier claim of a March 2025 Senate subcommittee inquiry rested on Wikipedia and stays dropped. Appeal status of the Moss ruling was not found. The 2026-04-23 date shown for the Clearinghouse source is the partial final judgment date given on that page. Freshness pass 2026-10-16: the Federal Register API for FCC documents since 2026-06-25 (twelve results, none on NCE status, public broadcasting or underwriting); GovInfo and Civil Rights Litigation Clearinghouse pages for the NPR case showed no notice of appeal, but their dockets may lag, so appeal status remains unconfirmed; web searches for an FCC underwriting outcome in 2026 returned only January 2025 coverage. CPB wind-down status and appropriations text were not separately searched beyond the case materials. Review check 2026-10-18: a Federal Register API query for noncommercial educational in FCC documents since 2025-01-20 returned 43 items; the first 20 read include the 2026-06-25 translator rule, a 2026-05-19 rule letting commercial licensees propose switching to NCE and a 2026-04-09 foreign ownership rule, none changing the NCE status of NPR- or PBS-affiliated stations or fee exemptions.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "The stage is a judgment: the only FCC action found is a request for an underwriting-compliance review, which is related to NCE rules but does not change NCE status, so not_started is a defensible alternative. The absence finding rests on Federal Register API queries of FCC documents (underwriting: 2 unrelated results; public broadcasting: 3 results, one an unrelated Savannah TV channel proposal), a prior scan of FCC NCE documents (first 40 of 43 read), Current.org site searches (no 2026 FCC underwriting item), and four web searches that returned only January 2025 coverage. The FCC's own site could not be opened in that pass, so FCC Enforcement Bureau letters or consent decrees not reflected in the Federal Register or trade press could have been missed. The letter itself was read in review on 2026-10-18 through a copy hosted by WBUR that carries FCC letterhead and the Chairman's signature; it asks the Enforcement Bureau, with the Media Bureau, to open an investigation of underwriting announcements, cites Section 399B and says member stations are limited to NCE operation, and it does not mention reserved spectrum or fee exemptions. The earlier claim of a March 2025 Senate subcommittee inquiry rested on Wikipedia and stays dropped. Appeal status of the Moss ruling was not found. The 2026-04-23 date shown for the Clearinghouse source is the partial final judgment date given on that page. Freshness pass 2026-10-16: the Federal Register API for FCC documents since 2026-06-25 (twelve results, none on NCE status, public broadcasting or underwriting); GovInfo and Civil Rights Litigation Clearinghouse pages for the NPR case showed no notice of appeal, but their dockets may lag, so appeal status remains unconfirmed; web searches for an FCC underwriting outcome in 2026 returned only January 2025 coverage. CPB wind-down status and appropriations text were not separately searched beyond the case materials. Review check 2026-10-18: a Federal Register API query for noncommercial educational in FCC documents since 2025-01-20 returned 43 items; the first 20 read include the 2026-06-25 translator rule, a 2026-05-19 rule letting commercial licensees propose switching to NCE and a 2026-04-09 foreign ownership rule, none changing the NCE status of NPR- or PBS-affiliated stations or fee exemptions. Freshness check 2026-12-11: the Sun-Times report was read; it describes the letter to one station and the station's statement that it believed it complied, and whether the Bureau sent letters to the other 12 stations or reached any outcome was not found. The stage is unchanged because the review concerns underwriting compliance, not NCE status. Review 2026-12-11: the Chicago Sun-Times report of 2025-03-18 was read; its account of the WBEZ letter rests on a station spokesperson, the paper does not say it saw the letter, and the letter's own date is not given, so 2025-02-28 is the date of receipt. The letter of inquiry is an enforcement step on underwriting, not a change to NCE designation, reserved-band access or fee exemption, so the stage stays proposed 5.",
+  "updated_at": "2026-12-11"
 }

@@ -4,9 +4,15 @@
     "Reversal by a future administration is possible because the changes are guidance-level."
   ],
   "chapter": "15",
-  "confidence": 82,
+  "confidence": 84,
   "confidence_label": "high",
-  "confidence_reason": "Stage-deciding HUD documents (Mortgagee Letter 2025-08 and the 2025-07-10 release) read on hud.gov in review and the 2026 OGC notice read on govinfo.gov; document text was checked at pages 508 and 515 in the 2026-10-13 review. Other appraisal-integrity actions beyond PAVE were not searched, which keeps progress short of completed.",
+  "confidence_reason": "Pages 508 and 515 were re-read in this review and the 2026-03-16 Colorado order was read on its RECAP copy; the stage-deciding Mortgagee Letter 2025-08 and HUD release were read on hud.gov in earlier reviews.",
+  "court_status": {
+    "basis": "The court dismissed a lender's challenge to the former appraisal policy as moot after HUD rescinded it; it did not review the rescission and left the rescission in effect.",
+    "date": "2026-03-16",
+    "state": "dismissed",
+    "url": "https://storage.courtlistener.com/recap/gov.uscourts.cod.239280/gov.uscourts.cod.239280.30.0_1.pdf"
+  },
   "durability": {
     "level": "medium",
     "why": "The changes rest on rescinded mortgagee letters and guidance rather than statute, so a later administration could restore them."
@@ -40,10 +46,14 @@
     {
       "date": "2026-10-27",
       "note": "refutation check (holds); no injunction, rescission or reversal found, stage held."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Added the 2026-03-16 District of Colorado dismissal as moot of a challenge to a rescinded appraisal letter (storage.courtlistener.com) and set court_status dismissed, independently reviewed."
     }
   ],
   "id": "c15-05",
-  "last_checked": "2026-10-27",
+  "last_checked": "2026-12-11",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_action",
@@ -55,30 +65,30 @@
   "progress": 80,
   "proposal": "The Mandate recommends that HUD immediately end the policies adopted under the Property Appraisal and Valuation Equity (PAVE) effort and reverse other actions it sees as undermining the integrity of real estate appraisals. It frames the PAVE work as duplicative of existing federal data collection and as introducing arbitrary procedures into appraisals.",
   "redteam": {
-    "date": "2026-10-27",
+    "date": "2026-12-11",
     "evidence": [
       {
-        "date": "2026-10-27",
-        "note": "HUD documents 2026-07-18 to 2026-10-27 (first page of 63): no appraisal-equity, PAVE or guidance reversal notice.",
-        "source": "Federal Register API",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=housing-and-urban-development-department&conditions%5Bpublication_date%5D%5Bgte%5D=2026-07-18&per_page=40"
+        "date": "2026-03-16",
+        "note": "Court treated the rescission of ML 2024-07 by ML 2025-08 as operative and dismissed the challenge as moot; no reversal.",
+        "source": "D. Colo. order, Rocket Mortgage v. HUD",
+        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cod.239280/gov.uscourts.cod.239280.30.0_1.pdf"
+      },
+      {
+        "date": "2026-01-29",
+        "note": "Concerns appraisals at foreclosure sales; it does not reinstate the rescinded appraisal-equity letters.",
+        "source": "HUD Mortgagee Letter 2026-03",
+        "url": "https://www.hud.gov/sites/dfiles/hudclips/documents/2026-03hsgml.pdf"
       },
       {
         "date": "2025-07-10",
-        "note": "Coverage of the 2025-07-10 dissolution of PAVE-created policies; no later reversal reported in search results.",
-        "source": "American Banker (trade press)",
-        "url": "https://www.americanbanker.com/news/hud-dissolves-policies-created-by-pave-task-force"
-      },
-      {
-        "date": "2025-07-10",
-        "note": "Primary document for the termination of PAVE-era policies (already in the record).",
+        "note": "Primary document for the termination of PAVE-era policies; searches found no later reversal.",
         "source": "HUD release",
         "url": "https://www.hud.gov/news/hud-no-25-092"
       }
     ],
-    "note": "No refutation found. Stage stays implemented because the changes are letters and withdrawals rather than rulemaking and are reversible.",
+    "note": "No injunction, vacatur, rescission or reinstatement found after the latest timeline date. The Colorado order supports that the rescission is operative. Stage stays implemented because the changes rest on letters and withdrawals and are reversible. A Federal Register query for HUD documents after 2026-10-27 was not repeated in this check.",
     "verdict": "holds",
-    "what_was_tested": "Searched for a court challenge, injunction, reinstatement or reversal of ML 2025-08 and the 2025-07-10 termination of PAVE-era letters, and queried the Federal Register for HUD documents since 2026-07-18 for any contrary or follow-on appraisal action."
+    "what_was_tested": "Searched for a court challenge, injunction, vacatur, reinstatement or new HUD action reversing Mortgagee Letter 2025-08, the 2025-07-10 termination of PAVE-era policies or the 2026-07-17 guidance withdrawal, covering the period after 2026-10-27."
   },
   "related_ids": [
     "c15-01"
@@ -90,31 +100,19 @@
   "research_agent": "N15",
   "review": {
     "flags": [
-      "No stage change: implemented 80, direct.",
-      "Confidence raised from 78 (medium) to 82 (high) because the HUD primary documents now replace trade-press sourcing.",
-      "Timeline events of 2025-03-19 and 2025-07-10 re-sourced from the National Association of Realtors page to the HUD mortgagee letter and release.",
-      "Alternative: completed 100 is not supported because the Handbook update and other appraisal-integrity actions were not verified."
+      "Accepted the new 2026-03-16 court event and court_status dismissed (the court left the rescission in effect).",
+      "Removed wording about fetching from the redteam note."
     ],
-    "mandate_check": "not_checked",
-    "mandate_note": "Per the record's proposal field, pages 508 and 515 recommend that HUD immediately end the PAVE policies and reverse other actions seen as undermining appraisal integrity; the chapter text was not available this run, and the 2026-10-13 review recorded that it had checked the page 508 bullet and footnote 28 on page 515.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-23",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "verified",
+    "mandate_note": "Page 508 re-read: it calls for immediately ending the PAVE policies and reversing actions that threaten appraisal integrity; note 28 on page 515 calls these efforts duplicative and arbitrary. The paraphrase is accurate.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-11",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Read 2026-10-18: ML 2025-08 dated 2025-03-19, effective immediately, rescinds ML 2024-07, ML 2024-16 and ML 2021-27 and restores prior appraisal requirements; Handbook 4000.1 update forthcoming. Fully supports implemented with a direct match; guidance-level, so short of completed.",
+        "note": "Read 2026-12-11: D. Colo. No. 24-cv-03368-GPG-TPO, order of 2026-03-16 dismissing the lender challenge to the ML 2024-07 policy as moot after its rescission (ripeness in the alternative); supports the court event, court_status dismissed and implemented 80.",
         "result": "supports",
-        "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-08hsgml.pdf"
-      },
-      {
-        "note": "Read 2026-10-18: release of 2025-07-10 terminates the three letters, describes the PAVE task force as effectively disbanded, and states fair housing and fair lending laws continue to be enforced.",
-        "result": "supports",
-        "url": "https://www.hud.gov/news/hud-no-25-092"
-      },
-      {
-        "note": "Not re-opened in review; researcher read it this run: 91 FR 44867, withdraws the 2022 appraisal elements of proof guidance among 13 documents, effective 2025-09-25.",
-        "result": "supports",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-17/html/2026-14432.htm"
+        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cod.239280/gov.uscourts.cod.239280.30.0_1.pdf"
       }
     ]
   },
@@ -189,10 +187,17 @@
       "publisher": "HUD",
       "title": "HUD Single Family Housing superseded policy documents",
       "url": "https://www.hud.gov/hudclips/sfhsuperseded"
+    },
+    {
+      "date": "2026-03-16",
+      "kind": "court",
+      "publisher": "U.S. District Court for the District of Colorado (CourtListener RECAP)",
+      "title": "Rocket Mortgage, LLC v. U.S. Department of Housing and Urban Development, No. 24-cv-03368-GPG-TPO (D. Colo.), order of 2026-03-16",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.cod.239280/gov.uscourts.cod.239280.30.0_1.pdf"
     }
   ],
   "stage": "implemented",
-  "status_summary": "HUD Mortgagee Letter 2025-08, issued 2025-03-19 and effective immediately, rescinded the FHA appraisal letters ML 2024-07, ML 2024-16 and ML 2021-27 and restored the earlier appraisal requirements. On 2025-07-10 HUD and OMB announced the end of policies introduced under the PAVE task force, effectively disbanding it, and stated that the Fair Housing Act and the Equal Credit Opportunity Act continue to be enforced. A HUD Office of General Counsel notice published 2026-07-17 (91 FR 44867) withdrew 13 guidance documents, including the 2022 appraisal elements of proof guidance, effective 2025-09-25. The changes rest on rescinded letters and withdrawn guidance rather than rulemaking.",
+  "status_summary": "HUD Mortgagee Letter 2025-08, issued 2025-03-19 and effective immediately, rescinded the FHA appraisal letters ML 2024-07, ML 2024-16 and ML 2021-27 and restored the earlier appraisal requirements. On 2025-07-10 HUD and OMB announced the end of policies introduced under the PAVE task force, effectively disbanding it, and stated that the Fair Housing Act and the Equal Credit Opportunity Act continue to be enforced. A HUD Office of General Counsel notice published 2026-07-17 (91 FR 44867) withdrew 13 guidance documents, including the 2022 appraisal elements of proof guidance, effective 2025-09-25. The changes rest on rescinded letters and withdrawn guidance rather than rulemaking. On 2026-03-16 the U.S. District Court for the District of Colorado dismissed as moot a lender's challenge to the policy of Mortgagee Letter 2024-07, citing its rescission by Mortgagee Letter 2025-08.",
   "timeline": [
     {
       "date": "2025-03-19",
@@ -209,6 +214,13 @@
       "url": "https://www.hud.gov/news/hud-no-25-092"
     },
     {
+      "date": "2026-03-16",
+      "event": "The U.S. District Court for the District of Colorado (No. 24-cv-03368-GPG-TPO) dismissed as moot a lender's challenge to the PAVE-era appraiser-bias policy of Mortgagee Letter 2024-07, because Mortgagee Letter 2025-08 had rescinded that letter and reverted the policy, and held in the alternative that the claims were not ripe.",
+      "kind": "court",
+      "source": "CourtListener RECAP (D. Colo.)",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.cod.239280/gov.uscourts.cod.239280.30.0_1.pdf"
+    },
+    {
       "date": "2026-07-17",
       "event": "HUD published a notice (91 FR 44867) withdrawing 13 guidance documents, including the 2022 appraisal elements of proof guidance, effective 2025-09-25.",
       "kind": "primary",
@@ -218,6 +230,6 @@
   ],
   "title": "End the Biden-era PAVE appraisal-equity policies",
   "tracked": true,
-  "uncertainties": "Mortgagee Letter 2025-08 and the HUD release of 2025-07-10 were read in full on hud.gov in review, and the 2026 OGC notice was read on govinfo.gov by the researcher; mortgagee letters are not published in the Federal Register. The release describes the task force as effectively disbanded in its headline but does not state a formal dissolution. The HUD superseded-documents page lists ML 2024-07 and ML 2021-27 as superseded but gives no supersession dates and omits ML 2024-16. The 2026 OGC notice does not mention PAVE, so it is recorded as a related guidance withdrawal. Whether Handbook 4000.1 was formally updated was not checked. The Mandate recommendation also covers other appraisal-integrity actions beyond PAVE, which were not separately searched. Law-firm and trade-press accounts (Orrick, HousingWire) are consistent with the HUD documents.",
-  "updated_at": "2026-10-27"
+  "uncertainties": "Mortgagee Letter 2025-08 and the HUD release of 2025-07-10 were read in full on hud.gov in review, and the 2026 OGC notice was read on govinfo.gov by the researcher; mortgagee letters are not published in the Federal Register. The release describes the task force as effectively disbanded in its headline but does not state a formal dissolution. The HUD superseded-documents page lists ML 2024-07 and ML 2021-27 as superseded but gives no supersession dates and omits ML 2024-16. The 2026 OGC notice does not mention PAVE, so it is recorded as a related guidance withdrawal. Whether Handbook 4000.1 was formally updated was not checked. The Mandate recommendation also covers other appraisal-integrity actions beyond PAVE, which were not separately searched. Law-firm and trade-press accounts (Orrick, HousingWire) are consistent with the HUD documents. Review 2026-12-11: the Colorado order of 2026-03-16 (Judge Gordon P. Gallagher) was read on a RECAP copy; it grants HUD's motion to dismiss as moot because the challenged policy had been rescinded, with prudential ripeness as an alternative ground, and does not say whether dismissal is with or without prejudice. The order's quoted title for the rescinding letter is printed inconsistently, but it identifies the 2025-03-19 letter that rescinds ML 2024-07.",
+  "updated_at": "2026-12-11"
 }
