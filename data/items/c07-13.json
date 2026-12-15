@@ -7,7 +7,7 @@
   "chapter": "07",
   "confidence": 72,
   "confidence_label": "medium",
-  "confidence_reason": "The deciding documents were fetched and read in review on 2026-10-18: GovInfo bill status for S. 4615 (reported 2026-05-20, S. Rept. 119-133 filed 2026-08-05, Calendar No. 420, no floor action) and S. 2342 (reported, never passed), and the Senate committee copy of Division F of P.L. 119-60 through Sec. 6703, which makes no NCSC transfer or authority expansion. The Division F text after Sec. 6703 was read only by title, the reported NCSC and FBI counterintelligence cuts rest on anonymous-source news, and the absence of an executive order or advisory board reinstatement rests on limited searching.",
+  "confidence_reason": "The reported text of H.R. 9624 (Sec. 404) and its bill status were read on govinfo.gov in this review; Sec. 441 was not reached in the portion re-read. Nothing is enacted, and the Senate bill and enacted FY2026 law rest on earlier reviews.",
   "durability": {
     "level": "low",
     "why": "NCSC's form is set by statute and by ODNI reorganization choices that could be revised in later authorization acts or by a later DNI."
@@ -37,10 +37,14 @@
     {
       "date": "2026-10-18",
       "note": "Primary-source lift with independent AI review: Proposed 5 confirmed against S. 4615 and S. 2342 bill status and Division F; two anonymous-source news rows removed from the timeline; confidence 60 to 72."
+    },
+    {
+      "date": "2026-12-15",
+      "note": "added the 2026-11-18 House report of H.R. 9624 (govinfo.gov), whose Sec. 404 amends the Counterintelligence Enhancement Act of 2002 on NCSC outreach; stage unchanged at proposed; independently reviewed (confidence 72)."
     }
   ],
   "id": "c07-13",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-15",
   "layer": 3,
   "match": "partial",
   "mechanism": "mixed",
@@ -62,90 +66,32 @@
     "An executive order or statute expanding NCSC's counterintelligence authorities, including the university threat.",
     "Enactment of a Commerce counterintelligence office or similar NCSC outreach role (S. 4615 Sec. 606).",
     "Added FBI counterintelligence resources and authorities.",
-    "Reinstating the National Security Higher Education Advisory Board and the National Security Business Alliance Council."
+    "Reinstating the National Security Higher Education Advisory Board and the National Security Business Alliance Council.",
+    "Enactment of H.R. 9624 Sec. 404 (NCSC outreach amendment to the Counterintelligence Enhancement Act of 2002) or Sec. 441 (FBI counterintelligence budget account); reported in the House on 2026-11-18, no floor vote recorded."
   ],
   "requires_congress": "partial",
   "research_agent": "N07a",
   "review": {
     "flags": [
-      "Removed two news rows (Defense One 2025-09-11, NPR 2026-10-06) from the timeline: each records a report from anonymous sources rather than a dated government action; both facts remain in status_summary and uncertainties with the sources cited.",
-      "Researcher's BILLSTATUS re-sourcing of S. 2342 and the added S. 4615 written-report row (2026-08-05) accepted; both confirmed in review.",
-      "Stage kept at proposed 5, match partial; the defensible alternative is diverged 0 if the reported FBI counterintelligence staffing losses are confirmed by official figures, which they were not.",
-      "No court_status: no court event is in the timeline.",
-      "Confidence raised from 60 to 72."
+      "Stage proposed 5 unchanged; Sec. 441 description rests on the researcher's reading."
     ],
     "mandate_check": "verified",
-    "mandate_note": "Page 218 asks the President and DNI to amplify NCSC's counterintelligence strategy, policy, outreach and governance roles by executive order or Counterintelligence Enhancement Act changes (including universities), keep operations at the FBI and CIA, give the FBI significantly more resources and authorities, and reinstate the two advisory bodies; the paraphrase is accurate.",
-    "model": "Claude Opus",
+    "mandate_note": "Page 218 asks the President and DNI to amplify NCSC's counterintelligence strategy, policy, outreach and governance roles by executive order or Counterintelligence Enhancement Act changes (including universities), keep operations at the FBI and CIA, give the FBI significantly more resources and authorities, and reinstate the two advisory bodies; the paraphrase is accurate. (document text check carried over from the review of 2026-10-18)",
+    "model": "claude-opus-5-5",
     "question": "Since 2025-01-20, has any operative action cut NCSC's authorities or FBI counterintelligence resources in a way that runs opposite to the text (diverged), or amplified NCSC, added FBI counterintelligence resources or revived the two advisory bodies (in_progress), or do only unenacted proposals exist (proposed)?",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "V2",
+    "reviewed_at": "2026-12-15",
+    "reviewer": "independent AI reviewer",
     "second_review": true,
     "source_checks": [
       {
-        "note": "S. 4615 reported 2026-05-20; Sec. 606 has the DNI, through the NCSC Director, seek a Commerce counterintelligence office by 2028-01-01; Sec. 601(e) would make the NCSC Director a DNI appointee; no NCSC-to-FBI transfer in text read through Sec. 611.",
-        "result": "supports",
-        "url": "https://www.intelligence.senate.gov/?p=16630"
-      },
-      {
-        "note": "NCSC kept and refocused on clearance reform, counterintelligence threats and leak investigations; no staffing or outreach detail; undated.",
-        "result": "supports",
-        "url": "https://archive.dni.gov/files/ODNI/documents/ODNI-20-Fact-Sheet.pdf"
-      },
-      {
-        "note": "2025-08-25 Safeguarding Academia bulletin by NCSC and partners; continuing outreach, no authority change. New to the record.",
-        "result": "supports",
-        "url": "https://www.odni.gov/3549/pr-26-25/"
-      },
-      {
-        "note": "2025-09-18: Street took office as NCSC Director after Senate confirmation; no authority change. New to the record.",
-        "result": "supports",
-        "url": "https://www.odni.gov/3556/pr-30-25/"
-      },
-      {
-        "note": "2025-09-11; NCSC leadership cut to one acting director per one former official; further cuts planned per anonymous sources; ODNI did not comment. Not an official action.",
+        "note": "Sec. 404 amends the Counterintelligence Enhancement Act to cover outreach to academia and public and private organizations and public dissemination of threat warnings; Sec. 441 not reached in the portion re-read. Unenacted; consistent with proposed 5.",
         "result": "partial",
-        "url": "https://www.defenseone.com/policy/2025/09/odni-likely-curtail-counterintelligence-center-latest-shake/408035/"
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9624rh/xml/BILLS-119hr9624rh.xml"
       },
       {
-        "note": "2025-09-12; restates the Defense One reporting; no figures.",
-        "result": "partial",
-        "url": "https://www.executivegov.com/articles/odni-ncsc-nctc-job-cuts-government-workforce"
-      },
-      {
-        "note": "2026-10-06, five anonymous sources; FBI calls it false; the article says no specific directive ordered the reduction.",
-        "result": "partial",
-        "url": "https://www.hppr.org/npr-news/2026-10-06/fbis-spy-hunting-squads-hit-with-deep-cuts-even-as-foreign-espionage-threats-soar"
-      },
-      {
-        "note": "FBI FY2025 10,673.7, FY2026 request 10,118.6, FY2026 enacted 10,624.5 million dollars (Public Law 119-74); no counterintelligence line.",
+        "note": "BILLSTATUS: introduced 2026-07-09, ordered reported 2026-07-20, reported 2026-11-18 (H. Rept. 119-886), Union Calendar No. 781; no floor vote. Nothing enacted; supports proposed.",
         "result": "supports",
-        "url": "https://www.everycrsreport.com/reports/R48643.html"
-      },
-      {
-        "note": "2026-07-16 notice renews DoD's National Security Education Board, not either advisory body in the text; no reinstatement found.",
-        "result": "does_not_support",
-        "url": "https://www.federalregister.gov/api/v1/documents/2026-14378.json"
-      },
-      {
-        "note": "S. 4615, FY2027 intelligence authorization: reported 2026-05-20 without written report, Calendar No. 420; written report S. Rept. 119-133 filed 2026-08-05; no floor action; record updated 2026-09-24. Checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4615.xml"
-      },
-      {
-        "note": "S. 2342, FY2026 intelligence authorization: reported 2025-07-17, Calendar No. 120, S. Rept. 119-51 filed 2025-07-29; no passage or enactment. Checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2342.xml"
-      },
-      {
-        "note": "Division F read through Sec. 6703(e)(1)(A), where the page text ends: no NCSC transfer or authority expansion; NCSC appears only in Sec. 6701 (added FBI, CIA and NSA coordination on the annual CCP influence report). Checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.intelligence.senate.gov/2025/12/18/intelligence-authorization-act-for-fiscal-year-2026-division-f-of-the-national-defense-authorization-act-for-fiscal-year-2026-public-law-119-60-dec-18-2025-119th-congress-in/"
-      },
-      {
-        "note": "P.L. 119-74 (H.R. 6938), Commerce, Justice, Science; Energy and Water; Interior appropriations, approved 2026-01-23, matching the timeline date. Checked 2026-10-18.",
-        "result": "supports",
-        "url": "https://www.govinfo.gov/app/details/PLAW-119publ74"
+        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9624.xml"
       }
     ]
   },
@@ -292,10 +238,24 @@
       "publisher": "GovInfo (BILLSTATUS)",
       "title": "BILLSTATUS record for S. 2202 (Intelligence Community Efficiency and Effectiveness Act of 2025)",
       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2202.xml"
+    },
+    {
+      "date": "2026-11-18",
+      "kind": "primary",
+      "publisher": "govinfo.gov (U.S. Government Publishing Office)",
+      "title": "H.R. 9624, Intelligence Authorization Act for Fiscal Year 2027, as reported in the House (text)",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9624rh/xml/BILLS-119hr9624rh.xml"
+    },
+    {
+      "date": "2026-11-18",
+      "kind": "primary",
+      "publisher": "govinfo.gov (U.S. Government Publishing Office)",
+      "title": "H.R. 9624 bill status (BILLSTATUS XML), 119th Congress",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9624.xml"
     }
   ],
   "stage": "proposed",
-  "status_summary": "Congressional proposals point in different directions and none is enacted. S. 2202 (introduced 2025-06-27) and the Senate-reported FY2026 intelligence authorization (S. 2342, reported 2025-07-17, Sec. 406) would have transferred NCSC to the FBI. The Senate intelligence committee's FY2027 bill (S. 4615, reported 2026-05-20) would have the DNI, through the NCSC Director, seek to establish an IC counterintelligence office at the Commerce Department (Sec. 606), a widening of NCSC's outreach role, while its Sec. 601(e) would make the NCSC Director a DNI appointee rather than a presidential appointee confirmed by the Senate. Division F of Public Law 119-60 (signed 2025-12-18) made no NCSC transfer or authority expansion; its counterintelligence items include DOD briefings for service members, FBI notices on assessments of candidates and officeholders, and added NCSC coordination on the annual report about Chinese Communist Party influence operations (Sec. 6701). ODNI's August 2025 fact sheet kept NCSC and focused it on clearance reform, counterintelligence threats and leak investigations. Defense One reported on 2025-09-11, mainly from anonymous former officials, that an earlier reorganization had cut NCSC's senior leadership to one acting director and that further cuts were being weighed; ODNI did not comment. NCSC and partner agencies issued a Safeguarding Academia bulletin for universities on 2025-08-25, and a Senate-confirmed NCSC Director took office in September 2025; neither changed NCSC's authorities. The FY2026 budget request proposed about 555 million dollars less for the FBI than FY2025, but the enacted FY2026 appropriation (Public Law 119-74) was about flat at 10.62 billion dollars, with no counterintelligence-specific figure published. NPR reported on 2026-10-06, from five anonymous sources, that FBI counterintelligence squads in many field offices were at 50 to 60 percent of positions filled as staff moved to violent crime, gang and immigration work without a specific directive to cut; the FBI called the reporting false and said its counterintelligence task forces exceed 1,500 personnel. No executive order or Counterintelligence Enhancement Act update covering universities and no reinstatement of the two advisory bodies was found.",
+  "status_summary": "Congressional proposals point in different directions and none is enacted. S. 2202 (introduced 2025-06-27) and the Senate-reported FY2026 intelligence authorization (S. 2342, reported 2025-07-17, Sec. 406) would have transferred NCSC to the FBI. The Senate intelligence committee's FY2027 bill (S. 4615, reported 2026-05-20) would have the DNI, through the NCSC Director, seek to establish an IC counterintelligence office at the Commerce Department (Sec. 606), a widening of NCSC's outreach role, while its Sec. 601(e) would make the NCSC Director a DNI appointee rather than a presidential appointee confirmed by the Senate. Division F of Public Law 119-60 (signed 2025-12-18) made no NCSC transfer or authority expansion; its counterintelligence items include DOD briefings for service members, FBI notices on assessments of candidates and officeholders, and added NCSC coordination on the annual report about Chinese Communist Party influence operations (Sec. 6701). ODNI's August 2025 fact sheet kept NCSC and focused it on clearance reform, counterintelligence threats and leak investigations. Defense One reported on 2025-09-11, mainly from anonymous former officials, that an earlier reorganization had cut NCSC's senior leadership to one acting director and that further cuts were being weighed; ODNI did not comment. NCSC and partner agencies issued a Safeguarding Academia bulletin for universities on 2025-08-25, and a Senate-confirmed NCSC Director took office in September 2025; neither changed NCSC's authorities. The FY2026 budget request proposed about 555 million dollars less for the FBI than FY2025, but the enacted FY2026 appropriation (Public Law 119-74) was about flat at 10.62 billion dollars, with no counterintelligence-specific figure published. NPR reported on 2026-10-06, from five anonymous sources, that FBI counterintelligence squads in many field offices were at 50 to 60 percent of positions filled as staff moved to violent crime, gang and immigration work without a specific directive to cut; the FBI called the reporting false and said its counterintelligence task forces exceed 1,500 personnel. No executive order or Counterintelligence Enhancement Act update covering universities and no reinstatement of the two advisory bodies was found. The House committee reported its FY2027 bill (H.R. 9624, H. Rept. 119-886) on 2026-11-18; its Sec. 404 would amend the Counterintelligence Enhancement Act of 2002 to add outreach to academia and others to the Center, and Sec. 441 would require separate FBI counterintelligence budget accounts. These are pending proposals, not enacted, and no House floor vote is recorded.",
   "timeline": [
     {
       "date": "2025-02-05",
@@ -366,10 +326,17 @@
       "kind": "primary",
       "source": "GovInfo (BILLSTATUS)",
       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4615.xml"
+    },
+    {
+      "date": "2026-11-18",
+      "event": "The House Permanent Select Committee on Intelligence reports H.R. 9624, the Intelligence Authorization Act for Fiscal Year 2027, as amended (H. Rept. 119-886); it is placed on the Union Calendar as Calendar No. 781, and no House floor vote is recorded. The reported text includes Sec. 404 (amends section 904(e)(7) of the Counterintelligence Enhancement Act of 2002 so the National Counterintelligence and Security Center carries out and coordinates counterintelligence outreach with other federal elements, state, local, Tribal and territorial governments, public and private organizations and academia, and public dissemination of threat warnings) and Sec. 441 (separate FBI budget accounts for counterterrorism and counterintelligence).",
+      "kind": "primary",
+      "source": "govinfo.gov",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9624rh/xml/BILLS-119hr9624rh.xml"
     }
   ],
   "title": "Expand NCSC authorities, add FBI counterintelligence resources, revive advisory councils",
   "tracked": true,
-  "uncertainties": "Stage is proposed because the only step that would amplify NCSC's role (S. 4615 Sec. 606) is in an unenacted committee-reported bill; the match is partial because that office covers one department's counterintelligence support, not the Mandate's broader authorities, university coverage or advisory boards. Rule applied: diverged needs an operative action running opposite to the text. The NCSC-to-FBI transfer proposals were not enacted; ODNI kept NCSC and a Senate-confirmed Director took office in September 2025; the reported NCSC leadership and staff cuts (Defense One, 2025-09-11) and FBI counterintelligence staffing losses (NPR, 2026-10-06) rest on anonymous sources, the FBI disputes the latter, and NPR reports no directive to cut; enacted FY2026 FBI funding was about flat, so the cut in the request did not become operative. Judgment: the Attorney General's 2025-02-05 disbanding of the FBI-led Foreign Influence Task Force (see c07-12) is a narrow change to foreign-influence work and was not treated as a cut to FBI counterintelligence resources overall. Parallel activity, such as NCSC's August 2025 Safeguarding Academia bulletin and the added NCSC coordination role on a report in Sec. 6701, does not raise the stage. S. 4615 Sec. 601(e) points the other way on NCSC's standing and is also unenacted. If official figures later confirm an FBI counterintelligence reduction, or a statute or order narrows NCSC's role, diverged should be reconsidered. Division F section text on the committee page was read through Sec. 6703(e)(1)(A), where the page text ends; later sections were read by title only. In the part read, NCSC appears only in Sec. 6701 (report preparation by the NCSC Director in coordination with the FBI, CIA and NSA Directors), and the FBI counterintelligence items are Secs. 6521 and 6524. S. 4615 was read through Sec. 611. Searches for the two advisory boards found no reinstatement (a July 2026 notice renews an unrelated DoD education board), and no executive order or Counterintelligence Enhancement Act update was found. ODNI downsizing generally is covered in c07-01, which is a cross-reference, not a duplicate. BILLSTATUS records confirm S. 2202 was only referred to committee (no later action), S. 2342 was reported but never passed the Senate, and S. 4615 was reported and then had its written report filed on 2026-08-05 with no floor action.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "Stage is proposed because the only step that would amplify NCSC's role (S. 4615 Sec. 606) is in an unenacted committee-reported bill; the match is partial because that office covers one department's counterintelligence support, not the Mandate's broader authorities, university coverage or advisory boards. Rule applied: diverged needs an operative action running opposite to the text. The NCSC-to-FBI transfer proposals were not enacted; ODNI kept NCSC and a Senate-confirmed Director took office in September 2025; the reported NCSC leadership and staff cuts (Defense One, 2025-09-11) and FBI counterintelligence staffing losses (NPR, 2026-10-06) rest on anonymous sources, the FBI disputes the latter, and NPR reports no directive to cut; enacted FY2026 FBI funding was about flat, so the cut in the request did not become operative. Judgment: the Attorney General's 2025-02-05 disbanding of the FBI-led Foreign Influence Task Force (see c07-12) is a narrow change to foreign-influence work and was not treated as a cut to FBI counterintelligence resources overall. Parallel activity, such as NCSC's August 2025 Safeguarding Academia bulletin and the added NCSC coordination role on a report in Sec. 6701, does not raise the stage. S. 4615 Sec. 601(e) points the other way on NCSC's standing and is also unenacted. If official figures later confirm an FBI counterintelligence reduction, or a statute or order narrows NCSC's role, diverged should be reconsidered. Division F section text on the committee page was read through Sec. 6703(e)(1)(A), where the page text ends; later sections were read by title only. In the part read, NCSC appears only in Sec. 6701 (report preparation by the NCSC Director in coordination with the FBI, CIA and NSA Directors), and the FBI counterintelligence items are Secs. 6521 and 6524. S. 4615 was read through Sec. 611. Searches for the two advisory boards found no reinstatement (a July 2026 notice renews an unrelated DoD education board), and no executive order or Counterintelligence Enhancement Act update was found. ODNI downsizing generally is covered in c07-01, which is a cross-reference, not a duplicate. BILLSTATUS records confirm S. 2202 was only referred to committee (no later action), S. 2342 was reported but never passed the Senate, and S. 4615 was reported and then had its written report filed on 2026-08-05 with no floor action. Update 2026-12-15: the reported text of H.R. 9624 on govinfo.gov was read (via a summarizing fetch); Sec. 404 has no Commerce element and no university-specific requirement. No executive order on NCSC authorities was looked for beyond the earlier review, and the FY2027 defense authorization compromise text (about 2026-12-08) was not checked for intelligence authorization content.",
+  "updated_at": "2026-12-15"
 }
