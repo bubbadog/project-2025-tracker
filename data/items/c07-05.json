@@ -2,9 +2,9 @@
   "agency": "ODNI / CIA / NARA",
   "blockers": [],
   "chapter": "07",
-  "confidence": 80,
-  "confidence_label": "high",
-  "confidence_reason": "The chapter text (pp. 223-224) was checked and the stage-deciding Executive Order 14243 was fetched and read in full on federalregister.gov, together with the Senate committee report on S. 4615; the absence of a revised classification order rests on Federal Register searches, and ODNI declassification pages on dni.gov could not be checked.",
+  "confidence": 75,
+  "confidence_label": "medium",
+  "confidence_reason": "Chapter pages 223 to 224 were re-read in the private chapter copy. The ISOO FY2025 annual report was read on archives.gov in this review and confirms 1,504 delegations, down 9.5 percent from 1,661, AI use at six agencies and no mention of Executive Order 14243; the ISOO blog post on Notice 2026-05 was read by the researcher only. With no structural order, the stage rests on an absence finding from Federal Register searches, so confidence stays medium.",
   "durability": {
     "level": "low",
     "why": "An executive order directing a review, and releases of specific records, do not change the classification system, and a later administration could narrow or end such programs."
@@ -29,10 +29,14 @@
     {
       "date": "2026-10-18",
       "note": "An independent AI review re-read Executive Order 14243 (federalregister.gov) and the Senate committee report on the FY2027 intelligence authorization (intelligence.senate.gov), added the report as context and kept the stage at proposed 15."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Added ISOO Notice 2026-05 on ISCAP appeal procedures (signed 2026-08-17) and the ISOO FY2025 annual report (2026-09-30), both read on archives.gov; the report shows original classification authority delegations down 9.5 percent to 1,504. These are indirect steps and no order amending Executive Order 13526 was found, so stage proposed and progress 15 are unchanged. Independent review: the ISOO FY2025 report figures were confirmed on archives.gov and retrieval wording in the uncertainties was corrected."
     }
   ],
   "id": "c07-05",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-18",
   "layer": 1,
   "match": "partial",
   "mechanism": "executive_order",
@@ -49,7 +53,7 @@
   ],
   "remaining": [
     "Revise Executive Order 13526 or its implementing rules to tighten classification definitions (none found).",
-    "Reduce the number of original classification authorities and add accuracy metrics (no data found).",
+    "Reduce the number of original classification authorities and add accuracy metrics (ISOO reported a 9.5 percent decline in delegations to 1,504 in FY2025, with no directive or target found; no accuracy metrics found).",
     "Publish or act on the over-classification review required by Executive Order 14243 section 3(f) (no outcome found).",
     "Stand up an ODNI-run, default-to-automated declassification process with a dedicated budget line (not found).",
     "Appropriations for declassification modernization would involve Congress (none found)."
@@ -58,24 +62,23 @@
   "research_agent": "A06",
   "review": {
     "flags": [
-      "dni.gov unreachable, so ODNI declassification initiatives could not be checked",
-      "EO 14243's main purpose is information sharing, so the link to the Mandate's goal is partial"
+      "Retrieval wording fixed in uncertainties (no tool wording; dni.gov phrased as could not be opened)."
     ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 223 calls for tighter definitions of protected information, significant reductions in original classification authorities and stricter accountability; page 224 adds accuracy metrics, simplification, a faster default-to-automated ODNI-run declassification process and a dedicated budget line with AI and IT tools; the proposal matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "verified",
+    "mandate_note": "Pages 223 to 224 call for tighter definitions, fewer original classification authorities with accountability, accuracy metrics, a faster default-to-automated ODNI-run declassification process and dedicated funding; the proposal paraphrase matches.",
+    "model": "Claude Opus",
+    "reviewed_at": "2026-12-18",
+    "reviewer": "R1",
     "source_checks": [
       {
-        "note": "EO 14243, 90 FR 13681, doc 2025-05214, signed 2025-03-20; Sec. 3(f) over-classification review with report to OMB in 45 days; no mention of declassification, OCAs or EO 13526.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2025/03/25/2025-05214/stopping-waste-fraud-and-abuse-by-eliminating-information-silos"
+        "note": "Read on archives.gov: letter dated 2026-09-30; 1,504 OCA delegations (683 TS, 817 S, 4 C) vs 1,661; six agencies report AI tools; no EO 14243 mention. Indirect, consistent with proposed.",
+        "result": "partial",
+        "url": "https://www.archives.gov/files/isoo/reports/isoo-fy-2025-annual-report-final-508.pdf"
       },
       {
-        "note": "S. 4615 reported 2026-08-05; Sec. 307 declassification notices; Church Committee records review; no OCA, over-classification or declassification funding provision.",
+        "note": "Not re-opened by the reviewer; researcher's description of an ISCAP procedure notice within EO 13526 is consistent with proposed.",
         "result": "partial",
-        "url": "https://www.intelligence.senate.gov/wp-content/uploads/2026/08/CRPT-119srpt133.pdf"
+        "url": "https://isoo-overview.blogs.archives.gov/?p=1190"
       }
     ]
   },
@@ -159,10 +162,24 @@
       "publisher": "Senate Select Committee on Intelligence",
       "title": "Senate Report 119-133, Intelligence Authorization Act for Fiscal Year 2027 (S. 4615)",
       "url": "https://www.intelligence.senate.gov/wp-content/uploads/2026/08/CRPT-119srpt133.pdf"
+    },
+    {
+      "date": "2026-08-18",
+      "kind": "primary",
+      "publisher": "National Archives (ISOO)",
+      "title": "Reforming the Court of Last Resort for Declassification Decisions (ISOO blog on ISCAP Notice 2026-05)",
+      "url": "https://isoo-overview.blogs.archives.gov/?p=1190"
+    },
+    {
+      "date": "2026-09-30",
+      "kind": "primary",
+      "publisher": "National Archives (ISOO)",
+      "title": "Information Security Oversight Office FY2025 Annual Report to the President",
+      "url": "https://www.archives.gov/files/isoo/reports/isoo-fy-2025-annual-report-final-508.pdf"
     }
   ],
   "stage": "proposed",
-  "status_summary": "No order amending Executive Order 13526, no cut to original classification authorities and no ODNI-run automated declassification system was found. The closest structural step is Executive Order 14243 (signed 2025-03-20), whose section 3(f) told agency heads to review whether their classification policies lead to over-classification and to report to OMB within 45 days with recommendations; no report or follow-on action was found. Separately, ODNI's Director's Initiatives Group used AI tools to speed record-specific releases (DNI Gabbard's remarks of 2025-06-10), and releases continued under Executive Order 14176 and agency decisions through the CIA's President's Daily Brief release of 2026-09-11. Those releases share the Mandate's goal of more disclosure but not its structural design.",
+  "status_summary": "No order amending Executive Order 13526, no cut to original classification authorities and no ODNI-run automated declassification system was found. The closest structural step is Executive Order 14243 (signed 2025-03-20), whose section 3(f) told agency heads to review whether their classification policies lead to over-classification and to report to OMB within 45 days with recommendations; no report or follow-on action was found. Separately, ODNI's Director's Initiatives Group used AI tools to speed record-specific releases (DNI Gabbard's remarks of 2025-06-10), and releases continued under Executive Order 14176 and agency decisions through the CIA's President's Daily Brief release of 2026-09-11. Those releases share the Mandate's goal of more disclosure but not its structural design. The Information Security Oversight Office's FY2025 report (letter dated 2026-09-30) counts 1,504 original classification authority delegations, 9.5 percent fewer than the 1,661 of FY2024, and notes AI use by six agencies; the report does not attribute the decline to a directive. ISOO Notice 2026-05 (signed 2026-08-17) reformed ISCAP appeal handling within Executive Order 13526. These are partial and indirect steps; no order amending Executive Order 13526 was found.",
   "timeline": [
     {
       "date": "2025-01-23",
@@ -207,15 +224,29 @@
       "url": "https://www.cia.gov/stories/press-releases-and-statements/"
     },
     {
+      "date": "2026-08-17",
+      "event": "The ISOO Director signed Notice 2026-05, Appeal Procedures for the Interagency Security Classification Appeals Panel (ISCAP), which directs staff to group precedent-setting appeals, identify appeals where an agency missed its deadline (more than half of a docket of over 1,200) for remand, and track how ISCAP rulings feed agency classification guidance; the post says the changes are consistent with Executive Order 13526 and does not mention AI or automated declassification.",
+      "kind": "primary",
+      "source": "National Archives (ISOO blog)",
+      "url": "https://isoo-overview.blogs.archives.gov/?p=1190"
+    },
+    {
       "date": "2026-09-11",
       "event": "CIA releases President's Daily Briefs to mark the 25th anniversary of the September 11 attacks.",
       "kind": "primary",
       "source": "CIA press releases listing",
       "url": "https://www.cia.gov/stories/press-releases-and-statements/"
+    },
+    {
+      "date": "2026-09-30",
+      "event": "The Information Security Oversight Office sent its FY2025 annual report to the President, reporting 1,504 original classification authority delegations in FY2025, down 9.5 percent from 1,661 in FY2024 (683 Top Secret, 817 Secret, 4 Confidential), and stating that six agencies reported using AI tools for classification or declassification; the report does not mention Executive Order 14243 or a new classification order.",
+      "kind": "primary",
+      "source": "National Archives (ISOO)",
+      "url": "https://www.archives.gov/files/isoo/reports/isoo-fy-2025-annual-report-final-508.pdf"
     }
   ],
   "title": "Modernize classification and declassification and cut original classification authorities",
   "tracked": true,
-  "uncertainties": "The finding of no structural reform rests on Federal Register searches (presidential documents mentioning classified national security information since 2025-01-20, and all documents mentioning Executive Order 13526, which returned only agency notices) and web searches that returned mostly Obama-era material; an order or ISOO rule not indexed under those terms could exist. Executive Order 14243 was re-read on 2026-10-18: section 3(f) asks for an over-classification review and a report to OMB within 45 days and does not mention declassification, original classification authorities or Executive Order 13526; the outcome of that review (due about 2025-05-04) was not found. ODNI pages on declassification could not be checked because dni.gov was unreachable, so an ODNI-run declassification initiative published only there cannot be ruled out. The Director's Initiatives Group is described only through a nominee's written answers and a trade report of Gabbard's remarks; the date of the Senate document is inferred from its file name. The Senate Intelligence Committee's FY2027 authorization bill (S. 4615, reported 2026-08-05) would require notice to Congress of certain declassifications under Executive Order 13526 but does not address original classification authorities, over-classification or declassification funding, and it has not been enacted. The earlier record's 2026-06 ODNI COVID-origins release was dropped because it rested on a Wikipedia summary and is record-specific.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "The finding of no structural reform rests on Federal Register searches (presidential documents mentioning classified national security information since 2025-01-20, and all documents mentioning Executive Order 13526, which returned only agency notices) and web searches that returned mostly Obama-era material; an order or ISOO rule not indexed under those terms could exist. Executive Order 14243 was re-read on 2026-10-18: section 3(f) asks for an over-classification review and a report to OMB within 45 days and does not mention declassification, original classification authorities or Executive Order 13526; the outcome of that review (due about 2025-05-04) was not found. ODNI pages on declassification could not be opened on dni.gov in this or earlier reviews, so an ODNI-run declassification initiative published only there cannot be ruled out. The Director's Initiatives Group is described only through a nominee's written answers and a trade report of Gabbard's remarks; the date of the Senate document is inferred from its file name. The Senate Intelligence Committee's FY2027 authorization bill (S. 4615, reported 2026-08-05) would require notice to Congress of certain declassifications under Executive Order 13526 but does not address original classification authorities, over-classification or declassification funding, and it has not been enacted. The earlier record's 2026-06 ODNI COVID-origins release was dropped because it rested on a Wikipedia summary and is record-specific. Review 2026-12-18: the ISOO blog post on Notice 2026-05 and the ISOO FY2025 annual report were read on archives.gov (the report in summary form rather than page by page); the Federal Register API query for classified national security information since 2026-10-18 returned nothing relevant and a web search found no new classification executive order. The over-classification report due under Executive Order 14243 section 3(f) is not mentioned in the ISOO report. The Public Interest Declassification Board's calendar year 2025 report to Congress (2026-05-28) appeared in search results and was not read.",
+  "updated_at": "2026-12-18"
 }
