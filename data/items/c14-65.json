@@ -2,9 +2,9 @@
   "agency": "HHS",
   "blockers": [],
   "chapter": "14",
-  "confidence": 45,
+  "confidence": 50,
   "confidence_label": "low",
-  "confidence_reason": "The 2026-09-29 OGC statement re-read on federalregister.gov in review and two Federal Register API checks run; they show the current structure, not rescission of the specific memos, which are not public, so confidence stays low.",
+  "confidence_reason": "Chapter pages 492 to 493 were re-read in the private chapter copy. The OCR notice of 2026-01-21 was read on hhs.gov in this review; the stage rests on an absence finding for internal OGC memos that are not public, so confidence is low.",
   "durability": {
     "level": "low",
     "why": "Internal legal analyses and organization statements can be reissued or replaced by a later administration."
@@ -30,10 +30,14 @@
     {
       "date": "2026-10-18",
       "note": "Primary-source lift review re-read the 2026-09-29 OGC statement of organization on federalregister.gov and ran a Federal Register API check on a PREP Act rescission (no documents). No stage change (proposed 10); confidence unchanged at 45."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Added two related HHS Office for Civil Rights actions read on hhs.gov: notices dated 2026-01-21 rescinding 2021 conscience documents and a 2026-08-13 letter on newborns with disabilities. Neither rescinds an OGC memo, and a Federal Register search since 2026-09-30 found no new OGC statement or delegation notice; stage unchanged. Independent review: the description of the 2026-01-21 OCR notice was corrected after re-reading it on hhs.gov (one notice, four sets of 2021 documents, including an ACF letter and COVID-19 vaccine guidance)."
     }
   ],
   "id": "c14-65",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-18",
   "layer": 3,
   "match": "partial",
   "mechanism": "agency_action",
@@ -59,29 +63,18 @@
   "restates_ids": [],
   "review": {
     "flags": [
-      "No stage change: proposed 10, partial.",
-      "Alternative: in_progress 25 if the blanket rescission of prior OGC organization statements is read as rescinding any statement that moved conscience enforcement to OGC; not_started 0 if the reorganizations are not treated as steps."
+      "Corrected the 2026-01-21 timeline description: it is one notice covering four sets of documents, one set including an ACF letter and one being COVID-19 vaccine guidance rather than a conscience document."
     ],
-    "mandate_check": "not_checked",
-    "mandate_note": "Per the record's pages and proposal fields, pages 492 to 493 ask OGC to rescind its PREP Act liability memo, the eviction moratorium analysis and the Bowen analysis on newborns with disabilities, and all memos and delegations that moved conscience and RFRA enforcement from OCR to OGC; the chapter text was not available this run.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (primary-source lift)",
+    "mandate_check": "verified",
+    "mandate_note": "Pages 492 to 493 ask OGC to rescind its PREP Act liability memo, the eviction moratorium analysis, the Bowen injunction analysis on newborns, and memos or delegations moving conscience and RFRA enforcement from OCR to OGC; the proposal paraphrase matches.",
+    "model": "Claude Opus",
+    "reviewed_at": "2026-12-18",
+    "reviewer": "R1",
     "source_checks": [
       {
-        "note": "Read 2026-10-18: 91 FR 61422, filed 2026-09-28, no effective date; rescinds all prior statements; OGC division advises on conscience and religious freedom laws and serves OCR; no RFRA, eviction, Bowen or memo rescission. Restructuring only, supports proposed.",
+        "note": "Read on hhs.gov: OCR notice dated 2026-01-21 disavowing four sets of 2021 documents (one includes an ACF letter, one is COVID-19 vaccine guidance); no mention of OGC. Related, does not move the proposed stage.",
         "result": "partial",
-        "url": "https://www.federalregister.gov/documents/2026/09/29/2026-19903/statement-of-organization-functions-and-delegations-of-authority"
-      },
-      {
-        "note": "Run 2026-10-18: zero documents; no published rescission of an OGC PREP Act memo.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22PREP+Act%22+%22General+Counsel%22+rescind&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
-      },
-      {
-        "note": "Researcher's check this run: nine documents, no separate delegation notice returning conscience or RFRA enforcement to OCR.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=delegation+conscience+Office+for+Civil+Rights&conditions[agencies][]=health-and-human-services-department&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
+        "url": "https://www.hhs.gov/conscience/your-protections-against-discrimination-based-on-conscience-and-religion/hhs-disavowal-repudiation-documents/index.html"
       }
     ]
   },
@@ -134,10 +127,24 @@
       "publisher": "Federal Register / HHS",
       "title": "Statement of Organization, Functions, and Delegations of Authority (OGC)",
       "url": "https://www.federalregister.gov/documents/2026/09/29/2026-19903/statement-of-organization-functions-and-delegations-of-authority"
+    },
+    {
+      "date": "2026-01-21",
+      "kind": "primary",
+      "publisher": "HHS Office for Civil Rights",
+      "title": "HHS Disavowal, Repudiation and Rescission Documents (conscience and religious freedom)",
+      "url": "https://www.hhs.gov/conscience/your-protections-against-discrimination-based-on-conscience-and-religion/hhs-disavowal-repudiation-documents/index.html"
+    },
+    {
+      "date": "2026-08-13",
+      "kind": "primary",
+      "publisher": "HHS Office for Civil Rights",
+      "title": "Medical Treatment of Infants with Disabilities (OCR provider obligations page)",
+      "url": "https://www.hhs.gov/civil-rights/for-providers/provider-obligations/infants-disabilities/index.html"
     }
   ],
   "stage": "proposed",
-  "status_summary": "HHS published restated Office of General Counsel organization statements on 2025-03-14 and 2026-09-29, each rescinding all prior statements of organization; both describe an OGC division that advises on civil rights and conscience laws and serves as counsel to OCR, without stating that OGC enforces conscience laws. HHS reorganized OCR effective 2026-06-28 with a Conscience and Religious Freedom Division. No rescission of the PREP Act memo, the eviction moratorium analysis or the Bowen analysis was found, and no source read describes a specific delegation of conscience or RFRA enforcement being returned from OGC to OCR.",
+  "status_summary": "HHS published restated Office of General Counsel organization statements on 2025-03-14 and 2026-09-29, each rescinding all prior statements of organization; both describe an OGC division that advises on civil rights and conscience laws and serves as counsel to OCR, without stating that OGC enforces conscience laws. HHS reorganized OCR effective 2026-06-28 with a Conscience and Religious Freedom Division. No rescission of the PREP Act memo, the eviction moratorium analysis or the Bowen analysis was found, and no source read describes a specific delegation of conscience or RFRA enforcement being returned from OGC to OCR. Related OCR actions found: an OCR notice dated 2026-01-21 disavowing or rescinding 2021 conscience, RFRA and related documents, and a 2026-08-13 OCR letter on newborns with disabilities; neither rescinds an OGC memo.",
   "timeline": [
     {
       "date": "2025-03-14",
@@ -147,11 +154,25 @@
       "url": "https://www.federalregister.gov/documents/2025/03/14/2025-04130/statement-of-organization-functions-and-delegations-of-authority"
     },
     {
+      "date": "2026-01-21",
+      "event": "HHS Office for Civil Rights published a notice dated 2026-01-21, signed by the OCR Director, disavowing or rescinding four sets of 2021 documents: a July 2021 OCR letter withdrawing a Church Amendments notice of violation, three November 2021 letters (two from OCR, one from the Administration for Children and Families) withdrawing RFRA-based foster care exemptions, December 2021 OCR COVID-19 vaccine guidance, and an August 2021 OCR letter withdrawing a Weldon Amendment notice of violation. These are OCR actions, not rescissions of OGC memos.",
+      "kind": "primary",
+      "source": "HHS Office for Civil Rights (hhs.gov)",
+      "url": "https://www.hhs.gov/conscience/your-protections-against-discrimination-based-on-conscience-and-religion/hhs-disavowal-repudiation-documents/index.html"
+    },
+    {
       "date": "2026-06-28",
       "event": "HHS Office for Civil Rights reorganization took effect, creating a Conscience and Religious Freedom Division (published 2026-06-30).",
       "kind": "primary",
       "source": "Federal Register notice 2026-13142",
       "url": "https://www.federalregister.gov/documents/2026/06/30/2026-13142/statement-of-organization-functions-and-delegations-of-authority"
+    },
+    {
+      "date": "2026-08-13",
+      "event": "HHS OCR sent a letter offering technical assistance on disability nondiscrimination protections to Texas hospitals treating a newborn with disabilities; the HHS page does not mention Bowen or any OGC memo.",
+      "kind": "primary",
+      "source": "HHS Office for Civil Rights (hhs.gov)",
+      "url": "https://www.hhs.gov/civil-rights/for-providers/provider-obligations/infants-disabilities/index.html"
     },
     {
       "date": "2026-09-29",
@@ -163,6 +184,6 @@
   ],
   "title": "Rescind HHS OGC memos on PREP Act, eviction moratorium, newborns and OCR conscience role",
   "tracked": true,
-  "uncertainties": "The 2026-09-29 OGC statement (91 FR 61422, filed 2026-09-28) was re-read in review: it rescinds all prior statements of organization, assigns the Civil Rights and Health Information Privacy Division an advisory role on civil rights, conscience and religious freedom laws and legal services to OCR, does not name RFRA, mentions the Public Readiness and Emergency Preparedness Act only as an area of advice to ASPR, does not mention eviction, Bowen or newborns, and states no effective date. The 2025-03-14 OGC statement and the OCR statement were read in earlier review; neither describes what changed, so whether an earlier statement moved conscience enforcement to OGC and is now superseded cannot be confirmed from these texts. Federal Register API searches since 2025-01-20 on delegation and conscience for HHS returned nine documents with no separate delegation notice, and a review variant on the PREP Act, General Counsel and rescission returned none. Internal OGC memos on the PREP Act, the eviction moratorium and Bowen are not public, so their rescission cannot be checked from public sources and the record rests on absence of evidence; the Unified Agenda, Congress and news checks of a full systematic review were not run. Timeline dates for the OGC notices are Federal Register publication dates.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "The 2026-09-29 OGC statement (91 FR 61422, filed 2026-09-28) was re-read in review: it rescinds all prior statements of organization, assigns the Civil Rights and Health Information Privacy Division an advisory role on civil rights, conscience and religious freedom laws and legal services to OCR, does not name RFRA, mentions the Public Readiness and Emergency Preparedness Act only as an area of advice to ASPR, does not mention eviction, Bowen or newborns, and states no effective date. The 2025-03-14 OGC statement and the OCR statement were read in earlier review; neither describes what changed, so whether an earlier statement moved conscience enforcement to OGC and is now superseded cannot be confirmed from these texts. Federal Register API searches since 2025-01-20 on delegation and conscience for HHS returned nine documents with no separate delegation notice, and a review variant on the PREP Act, General Counsel and rescission returned none. Internal OGC memos on the PREP Act, the eviction moratorium and Bowen are not public, so their rescission cannot be checked from public sources and the record rests on absence of evidence; the Unified Agenda, Congress and news checks of a full systematic review were not run. Timeline dates for the OGC notices are Federal Register publication dates. Added 2026-12-18: the OCR notice dated 2026-01-21 and the 2026-08-13 OCR newborn letter were read on hhs.gov. They show OCR acting on conscience and newborn-care topics the recommendation touches, but they are OCR documents; no OGC memo rescission, and no delegation moving conscience or RFRA enforcement back to OCR, was found. Federal Register searches of HHS documents published from 2026-09-30 to 2026-12-18 for organization statements returned only unrelated rules and notices. The stage stays proposed.",
+  "updated_at": "2026-12-18"
 }

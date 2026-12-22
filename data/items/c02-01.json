@@ -9,9 +9,9 @@
   "chapter": "02",
   "confidence": 80,
   "confidence_label": "high",
-  "confidence_reason": "The two OMB delegation notices that decide the stage were read (the April 2025 notice re-read in this review); the new 2026-01-28 court event rests on a docket listing and counsel's page, which is peripheral to the stage.",
+  "confidence_reason": "Mandate page 45 checked. The stage-deciding OMB delegation notice (90 FR 9737, effective 2025-02-11) was re-read on govinfo.gov in this review, and GAO decision B-338788 was read on gao.gov; the CREW v. OMB court items rest on a litigation-database docket listing and counsel's page, which are peripheral to the stage.",
   "court_status": {
-    "basis": "Latest court event: on 2026-01-28 the district court in CREW v. OMB granted a motion to enforce its July 2025 judgment on the public apportionment database; this concerns apportionment transparency rather than the delegation to Program Associate Directors, and the government's D.C. Circuit appeal (No. 25-5266) is pending. The Supreme Court's 2025-09-26 order in the foreign aid case was an interim stay, not a merits ruling, so no court has finally resolved the spending-control practice.",
+    "basis": "Latest court event: on 2026-01-28 the district court in CREW v. OMB granted a motion to enforce its July 2025 judgment on the public apportionment database; this concerns apportionment transparency rather than the delegation to Program Associate Directors, and the government's D.C. Circuit appeal (No. 25-5266) is pending, with no decision found through 2026-12-18. The Supreme Court's 2025-09-26 order in the foreign aid case was an interim stay, not a merits ruling, so no court has finally resolved the spending-control practice.",
     "date": "2026-01-28",
     "state": "pending",
     "url": "https://clearinghouse.net/case/46355/"
@@ -56,10 +56,14 @@
     {
       "date": "2026-11-01",
       "note": "Refutation check of 2026-11-01: no superseding OMB delegation notice, appellate ruling or injunction on apportionment authority found; status holds."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Refutation check of 2026-12-18: no superseding delegation notice, injunction or appellate ruling on apportionment authority was found, and GAO decision B-338788 was added to sources. Stage unchanged. Independent review: the seven-state complaint was removed from the timeline and court status because its only copy read is on a plaintiff's own site and a filing is not a court action; it is now noted as an unverified lead, and the court status again follows the 2026-01-28 enforcement order. A SCOTUSblog case page with no date was dated by the 2025-09-26 order it covers and relabeled as news."
     }
   ],
   "id": "c02-01",
-  "last_checked": "2026-11-01",
+  "last_checked": "2026-12-18",
   "layer": 1,
   "match": "direct",
   "mechanism": "agency_action",
@@ -70,18 +74,24 @@
   "progress": 80,
   "proposal": "The Mandate says OMB's political Program Associate Directors, not career staff, should personally sign apportionments, that the OMB Director should use apportionment aggressively for the President's agenda, and that the Director must be able to defend the power against congressional attacks.",
   "redteam": {
-    "date": "2026-11-01",
+    "date": "2026-12-18",
     "evidence": [
       {
+        "date": "2026-09-29",
+        "note": "GAO review of the 2026-09-25 special message concluding the proposals do not permit withholding past expiration; GAO has no enforcement power in itself.",
+        "source": "U.S. Government Accountability Office, B-338788",
+        "url": "https://www.gao.gov/products/b-338788"
+      },
+      {
         "date": "2025-02-18",
-        "note": "Delegation notice appeared again in search results; not re-read; no later superseding notice surfaced.",
-        "source": "Federal Register (govinfo.gov), Notice; Delegation of Apportionment Authority, 2025-02720",
+        "note": "Delegation notice already cited in the record; no superseding delegation notice was found.",
+        "source": "Federal Register (govinfo.gov), Notice 2025-02720",
         "url": "https://www.govinfo.gov/content/pkg/FR-2025-02-18/html/2025-02720.htm"
       }
     ],
-    "note": "No superseding delegation notice, appellate merits ruling or injunction on apportionment authority was found since 2026-09-25; the D.C. Circuit appeal in CREW v. OMB (No. 25-5266) was not confirmed on a court host in this review.",
+    "note": "No court order or OMB notice reversing the delegation of apportionment authority was found through 2026-12-18; the delegation notice (90 FR 9737) was re-read on govinfo.gov. A seven-state complaint against the 2026 rescission proposal (N.D. Cal. No. 3:26-cv-11185, filed 2026-09-30) is known only from a copy on the California Attorney General's site, a plaintiff's own host, so it is recorded in the uncertainties as a lead and not as a court event; the D.C. Circuit appeal in CREW v. OMB remains undecided in the sources read. Stage and progress unchanged.",
     "verdict": "holds",
-    "what_was_tested": "Searched for a new OMB notice superseding the Program Associate Director apportionment delegation, a D.C. Circuit merits ruling in CREW v. OMB (No. 25-5266), and any injunction or vacatur touching apportionment authority since 2026-09-25."
+    "what_was_tested": "Whether the OMB delegation of apportionment authority to Program Associate Directors (effective 2025-02-11) or the use of apportionment to steer spending has been superseded, enjoined or reversed, by searching for D.C. Circuit action in CREW v. OMB (No. 25-5266), new OMB delegation notices, and court challenges to the September 2026 rescission proposal."
   },
   "related_ids": [
     "c02-09",
@@ -96,30 +106,31 @@
   "research_agent": "A01",
   "review": {
     "flags": [
-      "2026-01-28 enforcement order rests on a litigation-database docket listing and counsel's case page; the order itself was not read",
-      "court_status re-dated from 2025-08-28 (a rescission date, not a court action) to the 2026-01-28 order",
-      "alternative considered: progress 85 if personal PAD signing of apportionments were confirmed; not confirmed"
+      "Removed the 2026-09-30 state complaint from the timeline, sources, redteam evidence and court_status: the copy is on a plaintiff's own host (lead-only) and a filing is not a court action; it is now an unverified lead in the uncertainties.",
+      "court_status restored to the 2026-01-28 CREW v. OMB enforcement order (state pending); brief filings from litigant and amicus hosts removed from the basis.",
+      "Public Law 119-163 for H.R. 1520 confirmed on govinfo and substituted for the GovConWire attribution.",
+      "SCOTUSblog source had a null date and kind 'court'; dated 2025-09-26 (the order its case page covers) and relabeled news, with the linked 2025-08-28 event relabeled news."
     ],
-    "mandate_check": "not_checked",
-    "mandate_note": "Proposal text and page 45 were checked in the 2026-10-07 review; not re-read in this review.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-20",
-    "reviewer": "independent AI reviewer",
+    "mandate_check": "verified",
+    "mandate_note": "Page 45 checked: the call for Program Associate Directors to personally sign apportionments, for the Director to use apportionment aggressively for the President's agenda, and to defend the power against Congress is accurately paraphrased.",
+    "model": "Claude Opus",
+    "reviewed_at": "2026-12-18",
+    "reviewer": "R2",
     "source_checks": [
       {
-        "note": "Docket listing shows ECF 46 dated 2026-01-28, an order granting the motion to enforce (ECF 39), followed by a 2026-05-22 motion to set compliance deadlines and later orders; supports the enforcement event, which bears on transparency, not the stage itself (checked 2026-10-20).",
-        "result": "partial",
-        "url": "https://clearinghouse.net/case/46355/"
-      },
-      {
-        "note": "Counsel's page says the 2026-01-28 order requires posting of spend plans incorporated by reference in apportionments, that a later motion to set compliance deadlines was granted, and that the appeal remains pending (checked 2026-10-20).",
-        "result": "partial",
-        "url": "https://www.citizen.org/litigation/crew-v-omb/"
-      },
-      {
-        "note": "90 FR 17084, effective 2025-04-18: career officials hold apportionment authority only when the responsible PAD is unavailable during a continuity event; consistent with the implemented stage (checked 2026-10-20).",
+        "note": "90 FR 9737, Doc. 2025-02720: Director Vought delegates 31 U.S.C. 1513(b) apportionment authority to Program Associate Directors, effective 2025-02-11, superseding prior delegations. Supports implemented.",
         "result": "supports",
-        "url": "https://www.federalregister.gov/documents/2025/04/23/2025-06953/notice-delegation-of-apportionment-authority-pursuant-to-31-usc-1513b"
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-02-18/html/2025-02720.htm"
+      },
+      {
+        "note": "B-338788, 2026-09-29: rescission proposals in the 2026-09-25 special message do not permit withholding past expiration. Context; consistent with the record.",
+        "result": "supports",
+        "url": "https://www.gao.gov/products/b-338788"
+      },
+      {
+        "note": "Complaint copy on the California Attorney General's site (a plaintiff's own host, lead-only); not used as a source. A filing is not a court ruling and does not bear on the delegation.",
+        "result": "partial",
+        "url": "https://oag.ca.gov/system/files/attachments/press-docs/1-complaint.pdf"
       }
     ]
   },
@@ -185,10 +196,10 @@
       "url": "https://www.everycrsreport.com/files/2025-08-21_IN12538_db1ad06ba265f49376dcbf7b7d540631ede86c92.html"
     },
     {
-      "date": null,
-      "kind": "court",
+      "date": "2025-09-26",
+      "kind": "news",
       "publisher": "SCOTUSblog",
-      "title": "Department of State v. AIDS Vaccine Advocacy Coalition (No. 25A269)",
+      "title": "Department of State v. AIDS Vaccine Advocacy Coalition (No. 25A269) (case file page; dated by the 2025-09-26 order it covers)",
       "url": "https://www.scotusblog.com/cases/case-files/department-of-state-v-aids-vaccine-advocacy-coalition-2"
     },
     {
@@ -239,6 +250,13 @@
       "publisher": "Nextgov/FCW",
       "title": "Vought takes aim at GAO in new guidance",
       "url": "https://www.nextgov.com/policy/2026/03/vought-takes-aim-gao-new-guidance/412099"
+    },
+    {
+      "date": "2026-09-29",
+      "kind": "primary",
+      "publisher": "U.S. Government Accountability Office",
+      "title": "Impoundment Control Act of 1974: Review of the President's Special Message of September 25, 2026 (B-338788)",
+      "url": "https://www.gao.gov/products/b-338788"
     }
   ],
   "stage": "implemented",
@@ -275,7 +293,7 @@
     {
       "date": "2025-08-28",
       "event": "The administration sends Congress a rescission request of about 4.9 billion dollars in foreign aid with fewer than 45 days left in the fiscal year, the approach critics call a pocket rescission; the funds expire 2025-09-30.",
-      "kind": "court",
+      "kind": "news",
       "source": "SCOTUSblog",
       "url": "https://www.scotusblog.com/cases/case-files/department-of-state-v-aids-vaccine-advocacy-coalition-2"
     },
@@ -310,6 +328,6 @@
   ],
   "title": "OMB political appointees sign apportionments and use them to steer agency spending",
   "tracked": true,
-  "uncertainties": "No reporting was found that directly describes who signs individual FY2025 or FY2026 apportionments, so the PAD-signing point rests on the two Federal Register delegation notices. Figures differ by source for the 2026 request: American Action Forum and the Independent Institute give about 810 million dollars, while the Senate Budget Committee Democrats and a Hill headline say nearly 1 billion dollars. The Rescissions Act of 2025 (enacted 2025-07-24, per a search result) is context, not an apportionment action. The Peace Corps and NIH examples of spending-plan footnotes came from advocacy or secondhand sources and are not relied on. The GAO count of violations changed over time and was not updated to October 2026. Freshness check 2026-10-20: the 2026-01-28 enforcement order in CREW v. OMB is taken from a litigation-database docket listing and counsel's case page because CourtListener could not be fetched; the order itself was not read. No D.C. Circuit merits ruling, no new court ruling on pocket rescissions and no GAO lawsuit were found after 2026-09-25 (a 2026-10-05 Daily Signal piece says none has been filed); the 2026-09-25 request status beyond that was not checked.",
-  "updated_at": "2026-11-01"
+  "uncertainties": "No reporting was found that directly describes who signs individual FY2025 or FY2026 apportionments, so the PAD-signing point rests on the two Federal Register delegation notices. Figures differ by source for the 2026 request: American Action Forum and the Independent Institute give about 810 million dollars, while the Senate Budget Committee Democrats and a Hill headline say nearly 1 billion dollars. The Rescissions Act of 2025 (enacted 2025-07-24, per a search result) is context, not an apportionment action. The Peace Corps and NIH examples of spending-plan footnotes came from advocacy or secondhand sources and are not relied on. The GAO count of violations changed over time and was not updated to October 2026. Freshness check 2026-10-20: the 2026-01-28 enforcement order in CREW v. OMB is taken from a litigation-database docket listing and counsel's case page because CourtListener could not be fetched; the order itself was not read. No D.C. Circuit merits ruling, no new court ruling on pocket rescissions and no GAO lawsuit were found after 2026-09-25 (a 2026-10-05 Daily Signal piece says none has been filed); the 2026-09-25 request status beyond that was not checked. Update 2026-12-18: a complaint by California, Maine, Maryland, Michigan, Nevada, New Mexico and Oregon, State of California v. Trump (N.D. Cal. No. 3:26-cv-11185, dated 2026-09-30), challenging OMB impoundments including the September 2026 rescission proposal, was read in its first 100,000 characters on oag.ca.gov, the site of a plaintiff; that is a litigant's own host, so the filing is an unverified lead and not a timeline event, and no ruling, schedule or later docket entry in that case was read. The D.C. Circuit order of 2025-08-09 denying a stay in No. 25-5266 was seen in a search result and the later briefs (2026-04-27 appellee brief on a Public Citizen page, 2026-05-04 amicus briefs) are from litigant or amicus hosts and are leads only; no appellate decision was found. A continuing resolution signed 2026-12-12 (H.R. 1520, which became Public Law 119-163 on 2026-12-12 per the govinfo bill status record) was checked through a Senate Appropriations draft of 2026-12-08 whose section 130(c) would require OMB to give the appropriations committees three days' notice before certain apportionment, obligation or expenditure actions; whether this appears in the enrolled text was not confirmed, and it does not change the delegation to Program Associate Directors.",
+  "updated_at": "2026-12-18"
 }
