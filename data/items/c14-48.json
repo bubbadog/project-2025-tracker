@@ -4,9 +4,9 @@
     "A 2019 version of the requirement was previously litigated; its court history was not verified in this run"
   ],
   "chapter": "14",
-  "confidence": 68,
+  "confidence": 66,
   "confidence_label": "medium",
-  "confidence_reason": "Absence-based. Five checks, all informative for a rule: (1) Federal Register API, no rule reinstating separate billing (rerun 2026-10-19: section 1303 returns only a VA rule); (2) HHS Unified Agenda read directly on reginfo.gov on 2026-10-19, no Section 1303 or separate billing entry, with the 2027 payment parameters (0938-AV62) and pre-enrollment verification (0938-AW03) entries on other subjects; (3) congress.gov and GovInfo, H.R. 7 and S. 186 take a different statutory approach; (4) CMS newsroom, nothing; (5) one news search, first-term coverage only. Set at 68, below the 70 ceiling, because the last six CMS separate-payment results and CMS sub-regulatory guidance were not reviewed.",
+  "confidence_reason": "Federal Register API searches through 2026-12-25 and the earlier Unified Agenda check can show a reinstatement rule, and none was found; the CMS questions and answers were read and do not reinstate separate billing. Sub-regulatory guidance outside these checks was not exhaustively searched.",
   "durability": {
     "level": "low",
     "why": "A regulation could be rescinded by a later administration, as the Mandate says happened to the earlier version."
@@ -36,10 +36,18 @@
     {
       "date": "2026-10-19",
       "note": "Systematic absence check completed with the HHS Unified Agenda list read directly on reginfo.gov and a Federal Register spot-check on federalregister.gov; not_started kept; confidence 62 to 68."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Freshness check 2026-12-25: added the CMS Section 1303 segregated-funds questions and answers and the Maryland request, both of 2025-12-09, as context; no reinstatement rule, so not_started is kept. Independent review 2026-12-25: not_started confirmed, and the two items were kept in the summary and uncertainties rather than the timeline because they do not bear on separate billing."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Correction 2026-12-25: 10 earlier source checks from the documented systematic check, left out when the review of this date was saved, were put back beside the 2 added on this date. No change of stage or confidence."
     }
   ],
   "id": "c14-48",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-25",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_rule",
@@ -58,12 +66,14 @@
   "research_agent": "R14C",
   "restates_ids": [],
   "review": {
-    "flags": [],
-    "mandate_check": "not_checked",
-    "mandate_note": "Per the record's page and proposal fields (p. 473), the Mandate asks HHS to reinstate the first-term rule enforcing ACA Section 1303 separate payment and segregation of funds for non-Hyde abortion coverage in exchange plans, and to strengthen it so consumers pay truly separate charges. The chapter text was not available to this review.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "flags": [
+      "two proposed timeline events moved to summary and uncertainties: they do not advance or bear on separate billing"
+    ],
+    "mandate_check": "verified",
+    "mandate_note": "Rests on the prior review's reading of p. 473 as recorded in the record: reinstate and strengthen the first-term Section 1303 separate payment rule.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-25",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "2026-10-18 (reviewer variant of check 1): terms 'separate billing' with abortion returned 0 documents.",
@@ -116,6 +126,16 @@
         "note": "Reviewer spot-check of check 1 on 2026-10-19: one document, the VA Reproductive Health Services rule of 2025-12-31; nothing on ACA Section 1303.",
         "result": "supports",
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22section+1303%22&conditions[publication_date][gte]=2025-01-20&order=newest"
+      },
+      {
+        "note": "Read 2026-12-25: dated 2025-12-09; interprets existing Section 1303 and 45 CFR 156.280 requirements, mainly on post-plan-year use of unspent segregated funds; no separate billing rule. Supports not_started.",
+        "result": "supports",
+        "url": "https://www.cms.gov/files/document/2025-faqs-1303-segregated-funds.pdf"
+      },
+      {
+        "note": "Read 2026-12-25: dated 2026-01-23; reports the 2025-12-09 CMS request to Maryland; does not itself mention Section 1303.",
+        "result": "partial",
+        "url": "https://www.hhs.gov/press-room/hhs-bars-research-using-human-fetal-tissue-from-elective-abortions.html"
       }
     ]
   },
@@ -168,13 +188,27 @@
       "publisher": "Federal Register",
       "title": "Federal Register API search for separate payment and abortion, 2025-01-20 onward (four Medicare hospital payment rules, none on Section 1303)",
       "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22separate+payment%22+abortion&conditions[publication_date][gte]=2025-01-20&order=newest"
+    },
+    {
+      "date": "2025-12-09",
+      "kind": "primary",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "title": "Frequently Asked Questions on Usage of Funds in Section 1303 Segregated Accounts by QHP Issuers in the Individual Market",
+      "url": "https://www.cms.gov/files/document/2025-faqs-1303-segregated-funds.pdf"
+    },
+    {
+      "date": "2026-01-23",
+      "kind": "primary",
+      "publisher": "Department of Health and Human Services",
+      "title": "HHS bars research using human fetal tissue from elective abortions",
+      "url": "https://www.hhs.gov/press-room/hhs-bars-research-using-human-fetal-tissue-from-elective-abortions.html"
     }
   ],
   "stage": "not_started",
-  "status_summary": "No proposed or final rule reinstating the Section 1303 separate billing requirement was found. The Marketplace Integrity and Affordability final rule (published 2025-06-25) and the 2027 Notice of Benefit and Payment Parameters final rule (published 2026-05-20) were read in full on federalregister.gov and neither addresses Section 1303 or separate payments for abortion coverage.",
+  "status_summary": "No proposed or final rule reinstating the Section 1303 separate billing requirement was found. On 2025-12-09 CMS issued frequently asked questions on the use of funds in Section 1303 segregated accounts; they restate the existing requirement that issuers collect a separate payment for non-Hyde abortion coverage (estimated at no less than $1 per enrollee per month) and address how unspent funds may be used after a plan year closes, without setting separate billing rules. An HHS release of 2026-01-23 reports that CMS asked the Maryland Insurance Administration on 2025-12-09 to cancel a planned state abortion grant program. Neither step reinstates or strengthens the regulation the Mandate describes. The Marketplace Integrity and Affordability final rule (published 2025-06-25) and the 2027 Notice of Benefit and Payment Parameters final rule (published 2026-05-20) do not address Section 1303 or separate payments for abortion coverage.",
   "timeline": [],
   "title": "Reinstate and strengthen the ACA Section 1303 separate payment rule for abortion coverage",
   "tracked": true,
-  "uncertainties": "No proposed or final rule reinstating the Section 1303 separate billing requirement was found. The HHS Unified Agenda rule list on reginfo.gov (Agency Rule List - 2026) has no Section 1303 entry. The 2025 Marketplace Integrity rule and the 2027 payment notice were read in an earlier pass and do not address Section 1303. The last six results of the CMS separate-payment search were not reviewed, and CMS sub-regulatory guidance and the history of the first-term rule and its rescission were not verified. H.R. 7 and S. 186 would bar abortion coverage in qualified health plans, a different approach. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-19"
+  "uncertainties": "No proposed or final rule reinstating the Section 1303 separate billing requirement was found. Federal Register API searches on 2026-12-25 for section 1303 since 2026-10-01 and for 2028 payment parameters since 2026-09-01 returned no document. The 2025-12-09 CMS questions and answers and the related Maryland request concern the use of segregated funds, not separate billing, and are not counted as a step toward the regulation and are kept out of the timeline because they do not bear on separate billing itself. The HHS release does not itself tie the Maryland program to Section 1303 funds; it links to the CMS questions and answers. The text of the CMS letter to Maryland was not read. The HHS Unified Agenda rule list on reginfo.gov (Agency Rule List - 2026) had no Section 1303 entry when read in an earlier review. The last six results of an earlier CMS separate-payment search and the history of the first-term rule and its rescission were not verified. H.R. 7 and S. 186 would bar abortion coverage in qualified health plans, a different approach.",
+  "updated_at": "2026-12-25"
 }

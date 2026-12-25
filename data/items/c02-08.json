@@ -4,7 +4,7 @@
   "chapter": "02",
   "confidence": 82,
   "confidence_label": "high",
-  "confidence_reason": "Chapter text checked, and the Federal Register records of the SAFE Vehicles Rule III and its 2026-11-30 correction were read in this review, confirming the new event; the stage rests on Executive Orders 14154 and 14213 and OMB memo M-25-27 read in earlier reviews.",
+  "confidence_reason": "Executive Order 14154 was read on the Federal Register and disbands the social cost of greenhouse gases working group, withdraws its estimates and revokes Executive Order 14008 with the offices it created. The senior advisor position the Mandate describes was not verified, which keeps the stage short of completed.",
   "durability": {
     "level": "low",
     "why": "The changes rest on executive orders and agency analytic choices that a later administration can reverse, as Executive Order 14154 itself reversed Executive Orders 13990 and 14008."
@@ -41,10 +41,14 @@
     {
       "date": "2026-12-01",
       "note": "Independent review: verified the SAFE Vehicles Rule III effective date of 2026-11-30 and its correction on the Federal Register; stage implemented 75 unchanged."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Refutation check 2026-12-25: implemented 75 holds. Independent review 2026-12-25: Executive Order 14154 was reread and implemented 75 confirmed."
     }
   ],
   "id": "c02-08",
-  "last_checked": "2026-12-08",
+  "last_checked": "2026-12-25",
   "layer": 2,
   "match": "partial",
   "mechanism": "executive_order",
@@ -55,11 +59,24 @@
   "progress": 75,
   "proposal": "The Mandate recommends an executive order creating a White House Senior Advisor for energy and environment, reporting to the Chief of Staff, to coordinate policy across the NSC, NEC, DPC, CEQ and OSTP, and abolishing the Office of Domestic Climate Policy. It also says to eliminate the Interagency Working Group on the Social Cost of Carbon and end the use of SCC analysis by executive order.",
   "redteam": {
-    "date": "2026-11-06",
-    "evidence": [],
-    "note": "The revocation of the climate office orders and the disbanding of the working group are unchanged, and no court order affecting them was found. Petitions for review of the NHTSA SAFE Vehicles Rule III (a downstream example whose model inputs set the social cost of carbon to zero) are reported on hosts of parties to those cases, which are unverified leads; the rule is not yet effective and no ruling was found.",
+    "date": "2026-12-25",
+    "evidence": [
+      {
+        "date": "2026-10-02",
+        "note": "Records petitions for review of SAFE Vehicles Rule III; no ruling.",
+        "source": "Harvard Environmental and Energy Law Program",
+        "url": "https://eelp.law.harvard.edu/tracker/corporate-average-fuel-economy-standards-greenhouse-gas-standards/"
+      },
+      {
+        "date": "2026-12-09",
+        "note": "EPA rule that notes the 2025 withdrawal of social cost of carbon guidance.",
+        "source": "Federal Register",
+        "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24939/phasedown-of-hydrofluorocarbons-excluding-road-and-intermodal-container-transport-refrigeration"
+      }
+    ],
+    "note": "The working group disbandment, the order revocations and OMB guidance remain in place; no ruling or reversal was found.",
     "verdict": "holds",
-    "what_was_tested": "Searched for challenges, vacatur or reversal of the actions in Executive Order 14154 and for litigation over NHTSA's SAFE Vehicles Rule III, whose effective date of 2026-11-30 has not been reached."
+    "what_was_tested": "Searched through 2026-12-25 for a court ruling, stay, rescission or restoration affecting the Executive Order 14154 actions or SAFE Vehicles Rule III, and queried the Federal Register since 2026-12-01."
   },
   "related_ids": [
     "c01-02",
@@ -75,24 +92,22 @@
   "requires_congress": "no",
   "research_agent": "D1",
   "review": {
-    "flags": [
-      "Stage implemented 75 unchanged; the new event adds the NHTSA rule's effective date only."
-    ],
+    "flags": [],
     "mandate_check": "verified",
-    "mandate_note": "Page 61 (Executive Office chapter) recommends an energy and environment Senior Advisor reporting to the Chief of Staff, abolition of the Office of Domestic Climate Policy and an end to the social cost of carbon working group and analysis; the paraphrase matches.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-12-01",
-    "reviewer": "R1201",
+    "mandate_note": "Rests on the prior review's reading of p. 61: a White House senior advisor for energy and environment, abolition of the Office of Domestic Climate Policy, and ending the social cost of carbon working group and its use.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-25",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Final rule effective 2026-11-30, consistent with the added event.",
+        "note": "Read 2026-12-25: Sec. 6(b) disbands the Interagency Working Group on the Social Cost of Greenhouse Gases and withdraws its estimates; Sec. 4(a)(iii) revokes Executive Order 14008 and Sec. 4(a) abolishes offices established by revoked orders; the page does not name the Office of Domestic Climate Policy.",
         "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents/2026-19964.json"
+        "url": "https://www.federalregister.gov/documents/2025/01/29/2025-01956/unleashing-american-energy"
       },
       {
-        "note": "Correction 91 FR 76985 confirmed through its Federal Register API record (published and effective 2026-11-30).",
-        "result": "supports",
-        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-30/pdf/2026-24227.pdf"
+        "note": "Not reopened in this review; university tracker added by the researcher for the SAFE Vehicles Rule III petitions, which do not affect the stage.",
+        "result": "partial",
+        "url": "https://eelp.law.harvard.edu/tracker/corporate-average-fuel-economy-standards-greenhouse-gas-standards/"
       }
     ]
   },
@@ -175,6 +190,13 @@
       "publisher": "Federal Register",
       "title": "The Safer Affordable Fuel-Efficient (SAFE) Vehicles Rule III for Model Years 2022 to 2031 Passenger Cars and Light Trucks; Correction (91 FR 76985, FR Doc. 2026-24227)",
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-30/pdf/2026-24227.pdf"
+    },
+    {
+      "date": "2026-10-02",
+      "kind": "tracker",
+      "publisher": "Harvard Environmental and Energy Law Program",
+      "title": "Clean Car Rules: Corporate Average Fuel Economy Standards/Greenhouse Gas Standards (regulatory tracker)",
+      "url": "https://eelp.law.harvard.edu/tracker/corporate-average-fuel-economy-standards-greenhouse-gas-standards/"
     }
   ],
   "stage": "implemented",
@@ -232,6 +254,6 @@
   ],
   "title": "Abolish the climate policy office, end the social cost of carbon, add energy coordinator",
   "tracked": true,
-  "uncertainties": "The office's abolition is read from the text of Executive Orders 14154 (Sec. 4(a)) and 14008 (Sec. 202); no White House announcement, staff roster or news report naming the Office of Domestic Climate Policy as closed was reviewed. The NHTSA final rule was read only through its first 100,000 characters, so the social cost of carbon statement comes from the model-input summary and the section on Executive Order 14154 was cut off. No EPA guidance issued under Sec. 6(c) was found in Federal Register queries for social cost of carbon (19 results, 2025-2026), and the National Energy Dominance Council order was read through the Federal Register page only. Whether any White House staff member holds an energy-and-environment coordinator title was not checked. No web search was used for this record; research was Federal Register queries (social cost of carbon, Energy Dominance Council) and document reads. Petitions for review of NHTSA's SAFE Vehicles Rule III, dated 2026-10-02 in the D.C. Circuit (No. 26-1261) and the First Circuit, were read only as copies posted by parties (citizen.org and ag.ny.gov), which are lead-only hosts, so the filings are unverified leads; no stay or ruling was found. The rule reached its effective date of 2026-11-30 and a correction of technical errors was published that day (91 FR 76985); the correction was read only through its Federal Register API record, and a search found no stay. The filings do not state their position on the social cost of carbon.",
-  "updated_at": "2026-12-01"
+  "uncertainties": "The office's abolition is read from the text of Executive Orders 14154 (Sec. 4(a)) and 14008 (Sec. 202); no White House announcement, staff roster or news report naming the Office of Domestic Climate Policy as closed was reviewed. The NHTSA final rule was read only through its first 100,000 characters, so the social cost of carbon statement comes from the model-input summary and the section on Executive Order 14154 was cut off. No EPA guidance issued under Sec. 6(c) was found in Federal Register queries for social cost of carbon (19 results, 2025-2026), and the National Energy Dominance Council order was read through the Federal Register page only. Whether any White House staff member holds an energy-and-environment coordinator title was not checked. No web search was used for this record; research was Federal Register queries (social cost of carbon, Energy Dominance Council) and document reads. Petitions for review of NHTSA's SAFE Vehicles Rule III, dated 2026-10-02 in the D.C. Circuit (No. 26-1261) and the First Circuit, were read only as copies posted by parties (citizen.org and ag.ny.gov), which are lead-only hosts, so the filings are unverified leads; no stay or ruling was found. The rule reached its effective date of 2026-11-30 and a correction of technical errors was published that day (91 FR 76985); the correction was read only through its Federal Register API record, and a search found no stay. The filings do not state their position on the social cost of carbon. Checked 2026-12-25: a university tracker also records the 2026-10-02 petition for review of SAFE Vehicles Rule III by states and localities; no stay or ruling was found. A Federal Register query for social cost of carbon documents since 2026-12-01 returned one unrelated EPA rule that notes the earlier withdrawal of the guidance.",
+  "updated_at": "2026-12-25"
 }

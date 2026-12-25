@@ -2,9 +2,9 @@
   "agency": "DOT / FAA",
   "blockers": [],
   "chapter": "19",
-  "confidence": 65,
+  "confidence": 62,
   "confidence_label": "medium",
-  "confidence_reason": "Chapter text pages 631 and 632 checked; not_started rests on five documented checks: (1) Federal Register API queries (air carrier certification applications; new entrant air carrier fitness) found no deadline or initiative (supports); (2) Unified Agenda: the DOT rule list on reginfo.gov was read in full on 2026-10-19 with no matching entry (supports, weakly informative for an administrative commitment); (3) congress.gov and GovInfo search with the H.R. 7553 bill status read found no application deadline, text unread (supports); (4) the FAA newsroom showed nothing, DOT site not fetched (supports); (5) one news search found law-firm notes on field office backlogs (supports). The FAA FY2027 budget justification was read earlier. Set at 65 because the agenda is weakly informative and the DOT docket was not searched.",
+  "confidence_reason": "The 2025-06-03 FAA procedural update and the 2025-05-14 FAA testimony were read and set no final decision period for new carrier applications. A commitment of this kind could be made by policy outside the Federal Register, and DOT economic fitness proceedings were not searched.",
   "durability": {
     "level": "low",
     "why": "A non-binding agency commitment could be changed by later leadership."
@@ -38,10 +38,18 @@
     {
       "date": "2026-10-28",
       "note": "On 2026-10-28 wording that described how documents were obtained was replaced with wording that names the host and the kind of copy read; no fact, source, stage or confidence changed. No change of stage or progress."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Freshness check 2026-12-25: added FAA testimony of 2025-05-14 and the procedural update of 2025-06-03 on certification application processing as context; neither sets a 12-month decision commitment. Stage and progress unchanged. Independent review 2026-12-25: both documents were confirmed to set no final decision period; not_started holds."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Correction 2026-12-25: 6 earlier source checks from the documented systematic check, left out when the review of this date was saved, were put back beside the 2 added on this date. No change of stage or confidence."
     }
   ],
   "id": "c19-17",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-25",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_action",
@@ -56,8 +64,8 @@
     "c19-04"
   ],
   "remaining": [
-    "A published commitment or target for new carrier decisions",
-    "Statistics on certificate processing time"
+    "A published commitment or target for final decisions on new carrier applications within 12 months",
+    "Published statistics on time from application to a final certificate decision"
   ],
   "requires_congress": "no",
   "research_agent": "R1920",
@@ -70,11 +78,11 @@
       "url": "https://www.transportation.gov/sites/dot.gov/files/FAA_FY_2027_Budget_Estimates_CJ.pdf"
     },
     "flags": [],
-    "mandate_check": "confirmed",
-    "mandate_note": "Pages 631 and 632 recommend a New Entry Initiative committing the government to approve or reject new air carrier applications within 12 months. The proposal matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "mandate_check": "not_checked",
+    "mandate_note": "No chapter text available in this review; paraphrase of pp. 631 to 632 consistent with prior notes.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-25",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "2026-10-18: reviewer rerun with terms new entrant, air carrier, fitness since 2025-01-20: 1 document (BVLOS drone proposed rule, 2025-08-07) applying existing economic authority rules; no deadline. Researcher DOT-filtered query on air carrier certification applications: 29 documents, none on a 12-month commitment; New Entry with FAA filter: 0.",
@@ -106,6 +114,16 @@
         "note": "DOT list headed 'Agency Rule List - 2026' (agency named Department of Transportation), read by the reviewer on 2026-10-19 to the footer across two fetch pages (offset 0 and 100000); the page shows no total, and the sub-agency counts seen were OST 31, FAA 36, FRA 28 on the second page plus others on the first, FTA 14, MARAD 11, SLSDC 2 and PHMSA 45. No FAA or OST title concerns air carrier certification timelines, new entrant applications or a New Entry Initiative; 2120-AL42 (Transport Airplane and Propulsion Certification Modernization) concerns aircraft certification and 2105-AF43 (Updates to Aviation Economic Procedural Regulations) procedural cleanup. Weakly informative: a processing commitment would likely be an administrative initiative.",
         "result": "supports",
         "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=2100"
+      },
+      {
+        "note": "Read 2026-12-25: 90 FR 23424, effective 2025-06-03, announces Notice 8900.735 (no incomplete applications; FAA may terminate stalled certifications); no decision deadline. Supports not_started.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/documents/2025/06/03/2025-10001/changes-to-application-for-certification-process"
+      },
+      {
+        "note": "Read 2026-12-25: 2025-05-14 testimony reports average acceptance or rejection of 31 business days against a statutory part 135 target of under 60 days; an intake measure, not a 12-month final decision commitment.",
+        "result": "supports",
+        "url": "https://www.faa.gov/testimony/testimony-faa-us-senate-committee-commerce-science-and-transportation-faa-reauthorization"
       }
     ]
   },
@@ -144,13 +162,27 @@
       "publisher": "DOT / FAA",
       "title": "FAA FY 2027 Budget Estimates Congressional Justification",
       "url": "https://www.transportation.gov/sites/dot.gov/files/FAA_FY_2027_Budget_Estimates_CJ.pdf"
+    },
+    {
+      "date": "2025-06-03",
+      "kind": "primary",
+      "publisher": "Federal Register / FAA",
+      "title": "Changes to Application for Certification Process (90 FR 23424, document 2025-10001)",
+      "url": "https://www.federalregister.gov/documents/2025/06/03/2025-10001/changes-to-application-for-certification-process"
+    },
+    {
+      "date": "2025-05-14",
+      "kind": "primary",
+      "publisher": "Federal Aviation Administration",
+      "title": "FAA testimony to the Senate Committee on Commerce, Science, and Transportation on FAA reauthorization",
+      "url": "https://www.faa.gov/testimony/testimony-faa-us-senate-committee-commerce-science-and-transportation-faa-reauthorization"
     }
   ],
   "stage": "not_started",
-  "status_summary": "No DOT or FAA initiative, order or published statistic setting a 12-month decision commitment for new air carrier applications was found. The FAA's FY2027 budget justification (April 2026) refers to a backlog of certification service requests and asks for added certification positions, but gives no processing target.",
+  "status_summary": "No DOT or FAA initiative or order committing to approve or reject new air carrier applications within 12 months was found. FAA testimony of 2025-05-14 reported an average of 31 business days to accept or reject certificate applications, against a statutory target of under 60 days for part 135 air carrier applications, which is an intake decision and not a final certificate decision. An FAA procedural update published 2025-06-03 (90 FR 23424) stops acceptance of incomplete applications and allows the FAA to end certifications in which applicants do not proceed, without setting a decision deadline. The FAA's FY2027 budget justification (April 2026) refers to a backlog of certification service requests and asks for added certification positions, but gives no processing target.",
   "timeline": [],
   "title": "New Entry Initiative: decide new air carrier applications within 12 months",
   "tracked": true,
-  "uncertainties": "No DOT or FAA initiative, order or published statistic setting a 12-month decision commitment for new air carrier applications was found. The FAA FY2027 budget justification mentions a certification request backlog without a processing target. The H.R. 7553 text was not read, the DOT site was not separately fetched and DOT economic fitness orders in the DOT docket were not searched. The DOT Unified Agenda rule list on reginfo.gov (headed 'Agency Rule List - 2026') lists no rulemaking on application deadlines; a commitment of this kind need not be a rule, so the agenda is a weak test. Aircraft certification speed-ups (c19-04) are a different process. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-28"
+  "uncertainties": "No commitment to decide new air carrier applications within 12 months was found as of 2026-12-25. The 2025-06-03 procedural update and the intake figure in the 2025-05-14 testimony concern certification processing but set no final decision period, so they are not counted as steps toward the recommendation; a different reading would treat the procedural update as a partial step. The H.R. 7553 text was not read and DOT economic fitness orders in the DOT docket were not searched. The DOT Unified Agenda rule list on reginfo.gov, read in the 2026-10-19 check, lists no rulemaking on application deadlines; a commitment of this kind need not be a rule. Aircraft certification speed-ups (c19-04) are a different process. The DOT site was not separately searched for a new entrant initiative.",
+  "updated_at": "2026-12-25"
 }
