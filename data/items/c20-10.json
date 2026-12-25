@@ -6,7 +6,7 @@
   "chapter": "20",
   "confidence": 66,
   "confidence_label": "medium",
-  "confidence_reason": "Five checks documented on 2026-10-19: Federal Register API (supports), VA Unified Agenda (supports), congress.gov and govinfo.gov search (partial: H.R. 9237 bill status read, summary silent on the term), VA pages (supports) and a news search (partial: only 118th Congress H.R. 1256 material). The agenda is weakly informative for a statutory term change, so confidence is 66.",
+  "confidence_reason": "The table of contents of the Senate amendment to H.R. 9237 was read and lists no section on the Under Secretary for Health term; absence checks on reginfo.gov and congress.gov cover the statutory and rulemaking routes. The middle of the long amendment text was not read, so confidence stays medium.",
   "durability": {
     "level": "high",
     "why": "A statutory term would persist across administrations if enacted."
@@ -36,10 +36,18 @@
     {
       "date": "2026-12-07",
       "note": "Link correction of 2026-12-07: 1 Federal Register API query link(s) in the review source checks were percent-encoded so they open as written; evidence, stage and confidence unchanged."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Freshness check 2026-12-25: H.R. 9237 passed Congress on 2026-12-16; no provision on the Under Secretary for Health term appeared in the text read. Uncertainties updated; stage unchanged. Independent review 2026-12-25: the amendment's table of contents confirmed no Under Secretary for Health term provision; not_started holds."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Correction 2026-12-25: 6 earlier source checks from the documented systematic check, left out when the review of this date was saved, were put back beside the 2 added on this date. No change of stage or confidence."
     }
   ],
   "id": "c20-10",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-25",
   "layer": 3,
   "match": "direct",
   "mechanism": "legislation",
@@ -57,14 +65,12 @@
   "research_agent": "N20",
   "restates_ids": [],
   "review": {
-    "flags": [
-      "Researcher labeled the VA agency check unreachable although its note describes a reachable page; the reviewer fetched it and relabeled it supports."
-    ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 647 recommends extending the Under Secretary for Health term to five years with authority to reappoint for a second five-year term. Paraphrase accurate.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "flags": [],
+    "mandate_check": "not_checked",
+    "mandate_note": "No chapter text available in this review; the paraphrase of p. 647 (five-year renewable term by statute) is consistent with prior notes.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-25",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "CRS summary of H.R. 1256, introduced 2023-02-28, five-year limit on the term; background only.",
@@ -100,6 +106,16 @@
         "note": "News web search on a VA Under Secretary for Health fixed term, 2026, returned 118th Congress H.R.1256 (VHA Leadership Transformation Act) material only; no 119th Congress counterpart reported.",
         "result": "partial",
         "url": "https://www.cbo.gov/publication/59125"
+      },
+      {
+        "note": "Read 2026-12-25: table of contents lists no section on the Under Secretary for Health term or reappointment; the nearest title, Sec. 401, establishes an Under Secretary for Management. Supports not_started.",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9237eas/html/BILLS-119hr9237eas.htm"
+      },
+      {
+        "note": "Read 2026-12-25: House concurred in the Senate amendment on 2026-12-16, 372 to 51; context for the bill's status only.",
+        "result": "partial",
+        "url": "https://clerk.house.gov/evs/2026/roll378"
       }
     ]
   },
@@ -138,6 +154,20 @@
       "publisher": "GovInfo (U.S. Government Publishing Office)",
       "title": "Veterans Health Administration Leadership Transformation Act (H.R. 1256, 118th Congress), CRS summary",
       "url": "https://www.govinfo.gov/bulkdata/BILLSUM/118/hr/BILLSUM-118hr1256.xml"
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "primary",
+      "publisher": "GovInfo",
+      "title": "H.R. 9237, Senate engrossed amendment (Major Richard Star Take Care of America's Veterans Act)",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9237eas/html/BILLS-119hr9237eas.htm"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "primary",
+      "publisher": "Clerk of the U.S. House of Representatives",
+      "title": "Roll Call 378, H.R. 9237, motion to suspend the rules and concur in the Senate amendment",
+      "url": "https://clerk.house.gov/evs/2026/roll378"
     }
   ],
   "stage": "not_started",
@@ -145,6 +175,6 @@
   "timeline": [],
   "title": "Extend the Under Secretary for Health term to five years with one reappointment",
   "tracked": true,
-  "uncertainties": "The VA rule list on reginfo.gov (labeled Agency Rule List - 2026, 62 rules) lists no rulemaking on the Under Secretary for Health, whose term is set by statute. No 119th Congress bill setting a five-year term was found; the CRS summary of the broad H.R. 9237 (Take Care of America's Veterans Act, proceedings postponed 2026-07-16) is silent on the term, though its full text was not read. The 118th Congress H.R. 1256 is background only and its reported House passage was not verified. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-12-07"
+  "uncertainties": "No 119th Congress bill setting a five-year term for the Under Secretary for Health was found as of 2026-12-25. H.R. 9237, passed by the Senate with an amendment on 2026-12-11 and agreed to by the House on 2026-12-16, lists no section on that term in its table of contents, and none appeared in the portions of the Senate amendment text read (the opening section and roughly the last 300,000 of 698,000 characters); the middle portion was not read. A search on 2026-12-25 showed no report that the bill had been signed. The VA rule list on reginfo.gov, read in the 2026-10-19 check, lists no rulemaking on the post, whose term is set by statute. The 118th Congress H.R. 1256 is background only and its reported House passage was not verified.",
+  "updated_at": "2026-12-25"
 }

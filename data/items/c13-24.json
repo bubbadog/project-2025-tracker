@@ -38,6 +38,10 @@
     {
       "date": "2026-12-22",
       "note": "Freshness check added the Energy Department's part 835 radiation protection proposal 91 FR 83997 as another agency's parallel action (federalregister.gov); independent review kept not started at progress 0; confidence 45."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Correction 2026-12-25: 8 earlier source checks from the documented systematic check of October 2026, left out when a later review was saved, were put back. Stage and confidence are unchanged; the confidence was set while those checks were missing from the record, so the next independent review rates it again."
     }
   ],
   "id": "c13-24",
@@ -69,6 +73,49 @@
     "reviewed_at": "2026-12-22",
     "reviewer": "independent AI reviewer",
     "source_checks": [
+      {
+        "note": "2026-10-18: check 1 rerun by the reviewer with a separate term variant. Terms \"radiation protection\" and no-threshold, EPA, since 2025-01-20: 0 documents. Researcher's variant result: supports; term 'linear no-threshold', all types since 2025-01-20: 2 documents, Executive Order 14300 (published 2025-05-29, directs the Nuclear Regulatory Commission) and the NRC proposed rule of 2026-07-15 (Reforming and Modernizing the NRC's Radiation Protection Framework); neither is an EPA action. Query 'radiation standards' limited to EPA: 376 documents, first page of 20 read, all air-quality plan and rule documents (dated 2026-09-14 to 2026-10-19). Query 'radiation' with 'dose' limited to EPA proposed rules: 3 documents (heavy-duty engines, TSCA PFAS reporting, chemical manufacturing NESHAP), none on radiation standards. A DOE-limited query on radiation protection and ALARA returned 0 documents.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22radiation+protection%22+%22no-threshold%22&conditions[agencies][]=environmental-protection-agency&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
+      },
+      {
+        "note": "2026-10-18: the reginfo.gov Unified Agenda landing page listed no agenda items (agency selector only). Fallback: Federal Register API query of EPA proposed rules on radiation and dose since 2025-01-20 (conditions[type][]=PRORULE) returned 3 documents, none on radiation standards. The check is partial.",
+        "result": "partial",
+        "url": "https://www.reginfo.gov/public/do/eAgendaMain"
+      },
+      {
+        "note": "2026-10-18: domain-limited search (congress.gov, govinfo.gov) 'linear no-threshold radiation standards EPA NRC alignment bill 119th Congress'. Bills surfaced: H.R. 2541 Nuclear Medicine Clarification Act of 2025 (BILLSTATUS: referred to House Energy and Commerce 2025-04-01; directs NRC reporting of extravasations, no LNT or EPA alignment content), H.R. 1636 Securing our Radioactive Materials Act and S. 243 Radiation Exposure Compensation Reauthorization Act (not opened; titles indicate security and compensation subjects). The NRC proposed rule 2026-07-15 also appeared. No bill on EPA radiation standards or LNT found.",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2541.xml"
+      },
+      {
+        "note": "2026-10-18: EPA radiation protection page (last updated 2026-09-09 per metadata) has no news on updating radiation standards, LNT or alignment with NRC or DOE. The EPA page 'Perspective on the use of LNT for Radiation Protection and Risk Assessment' (updated 2026-05-12 per metadata, originally 2015) announces no reassessment.",
+        "result": "supports",
+        "url": "https://www.epa.gov/radiation"
+      },
+      {
+        "note": "2026-10-18: query 'EPA linear no-threshold radiation standards reassess Zeldin 2026'. Results were the EPA LNT perspective page, older GAO and opinion material, and a digest of a news article of 2026-02-23 reporting that the Department of Energy dropped the ALARA principle; the digest does not mention EPA, and no DOE Federal Register document was found to confirm the change. No report of an EPA reassessment.",
+        "result": "supports",
+        "url": "https://visionias.in/current-affairs/upsc-daily-news-summary/article/2026-02-23/the-hindu/science-and-technology/us-drops-a-core-radiation-safety-rule-as-global-reforms-near"
+      },
+      {
+        "date": "2026-10-19",
+        "note": "Reviewer read the EPA list (page headed 'Agency Rule List - 2026', 116 rules, rule links carry publication id 202510) in full. No title on radiation, radionuclides, radon, uranium or the linear no-threshold model.",
+        "result": "supports",
+        "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=2000"
+      },
+      {
+        "date": "2026-10-19",
+        "note": "Reviewer read the NRC list (33 rules): RIN 3150-AL47, Reforming and Modernizing the NRC's Radiation Protection Framework (Proposed Rule Stage), is the NRC proposal of 2026-07-15 already in the record; another agency's parallel action.",
+        "result": "partial",
+        "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=3150"
+      },
+      {
+        "date": "2026-10-19",
+        "note": "DOE list entry opened by the reviewer: Revisions to Occupational Radiation Protection Regulations to Support Reform of Nuclear Reactor Testing (Proposed Rule Stage, NPRM projected 07/2026, 10 CFR 835), citing Executive Order 14301; it does not mention the linear no-threshold model, ALARA or EPA. Federal Register documents linked to the RIN: 0 (https://www.federalregister.gov/api/v1/documents.json?conditions[regulation_id_number]=1901-AB75&per_page=20). Another agency's planned action, context only.",
+        "result": "partial",
+        "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=1901-AB75"
+      },
       {
         "note": "DOE proposal 91 FR 83997 would remove ALARA from 10 CFR part 835 and questions LNT, but it is a DOE action with no EPA role seen; parallel context only, so not_started holds.",
         "result": "does_not_support",
@@ -162,5 +209,5 @@
   "title": "Align EPA radiation standards with other agencies and reassess linear no-threshold",
   "tracked": true,
   "uncertainties": "No EPA rulemaking, notice or guidance reassessing its radiation standards or the linear no-threshold model was found. The reginfo.gov Unified Agenda rule list for EPA (edition headed Agency Rule List - 2026, 116 rules) has no radiation entry. Other agencies' lists carry related items: the NRC's radiation protection framework (RIN 3150-AL47, proposed 2026-07-15) and a planned DOE revision of occupational radiation protection rules in 10 CFR part 835 for reactor testing (RIN 1901-AB75, no Federal Register document found); neither is an EPA action. The EPA Federal Register result set beyond its first page, the reported DOE ALARA change and any interagency consultation under Executive Order 14300 were not verified. Checked systematically on 2026-10-19. Update 2026-12-22: the DOE part 835 proposal was published 2026-12-21, which supersedes the earlier note that no Federal Register document was found; it was read to about character 100,000 of about 186,000, and no EPA role was seen in that part.",
-  "updated_at": "2026-12-22"
+  "updated_at": "2026-12-25"
 }
