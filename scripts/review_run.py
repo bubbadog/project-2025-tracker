@@ -136,7 +136,7 @@ def nearest_window(w: str, stage: str | None, allowed: re.Pattern[str]) -> str:
     if m and int(m[3]) > max(12, int(m[2])):  # 2027-28 is a span; 2027-12 is a month
         return m[1] + m[3]
     years = re.findall(r"\b20\d\d\b", w)
-    if not years or re.search(r"\b(later|after|beyond|least|earliest|not before|onward)\b|http", w):
+    if not years or re.search(r"\b(later|after|beyond|least|earliest|earlier than|sooner than|not before|onwards?|since|from(?!.*\b(to|through|until)\b))\b|\+|http", w):
         return "unknown"
     return max(years)
 

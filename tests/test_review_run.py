@@ -121,7 +121,8 @@ class Gate(unittest.TestCase):
     def test_window_repairs(self):
         for bad, good in {"2027-2028": "2028", "2027\u20132029": "2029", "2027/2028": "2028", "2027-28": "2028", "H1 2028": "2028-H1",
                           "2028 q3": "2028-Q3", "2027-Q3 to 2028-Q1": "2028", "December 2027": "2027", "2027-12": "2027",
-                          "2027 or later": "unknown", "someday": "unknown", "Unknown": "unknown", "": "unknown",
+                          "2027 or later": "unknown", "no earlier than 2028": "unknown", "2027+": "unknown",
+                          "since 2025": "unknown", "from 2027 on": "unknown", "from 2027 to 2028": "2028", "someday": "unknown", "Unknown": "unknown", "": "unknown",
                           "unlikely": "unlikely this term", "2028 per https://www.example.gov/a": "unknown"}.items():
             with self.subTest(bad):
                 self.new["est_completion"]["window"] = bad
