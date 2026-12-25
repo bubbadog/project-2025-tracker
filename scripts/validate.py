@@ -240,6 +240,14 @@ def validate_item(it: dict, fname: str, rep: Report, today: str, ids: set[str]) 
         rep.err(f"{where}: personal identifier found; the project is published anonymously")
 
 
+def check_mirrors(items: dict[str, dict], rep: Report) -> None:
+    """Cross-references are symmetric."""
+    for i, it in items.items():
+        for r in it.get("related_ids") or []:
+            if r in items and i not in (items[r].get("related_ids") or []):
+                rep.err(f"{i}: related_ids link to {r} is not mirrored on {r}")
+
+
 def load_schema_validator():
     """data/schema/item.schema.json, checked when the jsonschema package is
     installed (CI installs it; locally it is optional)."""
@@ -284,11 +292,7 @@ def main() -> int:
                 for e in schema_validator.iter_errors(it):
                     path = "/".join(str(p) for p in e.absolute_path) or "(root)"
                     rep.err(f"{fname}: schema: {path}: {e.message[:160]}")
-    # symmetry of cross-references
-    for i, it in items.items():
-        for r in it.get("related_ids") or []:
-            if r in items and i not in (items[r].get("related_ids") or []):
-                rep.err(f"{i}: related_ids link to {r} is not mirrored on {r}")
+    check_mirrors(items, rep)
     # headline counts in meta/state must match the records
     with open(os.path.join(DATA, "meta", "state.json"), encoding="utf-8") as f:
         state = json.load(f)

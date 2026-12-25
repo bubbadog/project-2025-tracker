@@ -13,10 +13,20 @@ the review rules the maintainers use (see MAINTAINING.md):
     - a timeline event or court_status URL that is not in the record's sources
     - a dash (em or en) or a personal identifier in public text
     - a model or tool name in public text (review.model is provenance and is allowed)
+    - anything validate.py or the JSON Schema rejects in the record or its cross-references
+    - fewer history entries than the committed record
   FIXABLE (exit 2 without --fix; fixed in place with --fix, then exit 0):
     - a changed record with no history note dated the run day (a note is composed from
       the run log's own change note for that record)
+    - a no-action record whose earlier review.source_checks are missing: they document the
+      systematic check its confidence rests on, so they are put back beside the new ones
+    - an est_completion.window outside the format: a span of years becomes its later year, a
+      reordered half or quarter is put in order, text that is open-ended or names no year
+      becomes "unknown", and the basis keeps the wording as entered
   INFORMATIONAL (printed, never affects the exit status):
+    - records, other than no-action ones, whose earlier source checks a new review replaced
+    - a confidence raised by a review that did not list the earlier checks
+    - history, sources or timeline entries of the committed record that the new one drops or rewords
     - query URLs in red-team evidence or source checks with unencoded brackets
     - confidence label moves, so the digest can list them
 
@@ -30,12 +40,17 @@ data/ by this script; --fix edits the dump so that import_dump.py carries the fi
 from __future__ import annotations
 
 import argparse
+import collections
+import datetime as dt
 import glob
 import json
 import os
 import re
 import sys
-from urllib.parse import urlparse
+from urllib.parse import unquote_plus, urlparse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import validate  # noqa: E402  (the same rules CI applies, so the gate and CI cannot disagree)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -64,6 +79,8 @@ LEAD_HOSTS = (
     "americanprogress.org", "fedtools.com", "mondaq.com", "lexblog.com", "jdsupra.com",
     "nga.org", "nafsa.org", "acenet.edu", "naicu.edu", "aera.net", "afsa.org", "csba.org",
 )
+# Opens the history note of every repair made here, so that a repair is never taken for the run's own note.
+REPAIR_NOTE = "Repair at export: "
 COPY_RE = re.compile(r"copy hosted|copy posted|hosted copy|copy of|\(copy|filed copy", re.I)
 
 
@@ -92,6 +109,74 @@ def public_text(rec: dict) -> str:
 
 def host(u: str) -> str:
     return urlparse(u).netloc.lower().removeprefix("www.")
+
+
+def window_pattern() -> re.Pattern[str]:
+    with open(os.path.join(DATA, "schema", "item.schema.json"), encoding="utf-8") as fh:
+        return re.compile(json.load(fh)["properties"]["est_completion"]["properties"]["window"]["pattern"])
+
+
+def nearest_window(w: str, stage: str | None, allowed: re.Pattern[str]) -> str:
+    """The allowed window closest to what the run wrote. A span of years gives its later year;
+    text that is open-ended or names no year gives "unknown"."""
+    w = re.sub("[\u2010-\u2015\u2212]", "-", w).strip().rstrip(".").lower()
+    if allowed.match(w):
+        return w
+    if stage == "completed":
+        return "done"
+    if w.startswith("unlikely"):
+        return "unlikely this term"
+    m = re.fullmatch(r"(\d{4})[ -]?([qh][1-4])", w)
+    if m:
+        return f"{m[1]}-{m[2].upper()}"
+    m = re.fullmatch(r"([qh][1-4])[ -]?(\d{4})", w)
+    if m:
+        return f"{m[2]}-{m[1].upper()}"
+    m = re.fullmatch(r"(\d\d)(\d\d)[-/](\d\d)", w)
+    if m and int(m[3]) > max(12, int(m[2])):  # 2027-28 is a span; 2027-12 is a month
+        return m[1] + m[3]
+    years = re.findall(r"\b20\d\d\b", w)
+    if not years or re.search(r"\b(later|after|beyond|least|earliest|not before|onward)\b|http", w):
+        return "unknown"
+    return max(years)
+
+
+def source_checks(rec: dict) -> list:
+    return (rec.get("review") or {}).get("source_checks") or []
+
+
+def lost_checks(old: dict, new: dict) -> list:
+    """Committed checks the new record no longer holds. A page read again replaces the older
+    reading, so a URL with as many checks as before has lost none; a URL with fewer has lost the
+    ones that are not there word for word (several searches can share one URL). A query URL may be
+    re-encoded, so URLs are compared decoded."""
+    def key(c: dict) -> str:
+        return unquote_plus(str(c.get("url") or ""))
+    before, after = (collections.Counter(map(key, source_checks(r))) for r in (old, new))
+    kept = {(key(c), c.get("note")) for c in source_checks(new)}
+    return [c for c in source_checks(old) if after[key(c)] < before[key(c)] and (key(c), c.get("note")) not in kept]
+
+
+def repair(old: dict | None, new: dict, allowed: re.Pattern[str]) -> list[tuple[str, str]]:
+    """Apply the mechanical repairs to new; return (finding, history note) for each."""
+    done = []
+    if old and old.get("stage") == new.get("stage") == "not_started":
+        lost = lost_checks(old, new)
+        if lost:
+            new["review"] = {**(new.get("review") or {}), "source_checks": lost + source_checks(new)}
+            done.append((f"{len(lost)} earlier source checks missing from a no-action record",
+                         f"{len(lost)} earlier source checks from the documented systematic check, missing from "
+                         "the new review, were put back."))
+    est = new.get("est_completion")
+    if isinstance(est, dict) and isinstance(est.get("window"), str) and isinstance(est.get("basis"), str) \
+            and est["basis"].strip() and not allowed.match(est["window"]):
+        entered = re.sub("[\u2013\u2014]", " to ", est["window"]).strip()
+        entered = "text with a link" if "http" in entered else entered or "blank"
+        window = nearest_window(est["window"], new.get("stage"), allowed)
+        new["est_completion"] = {**est, "window": window, "basis": f"{est['basis']} (Window entered as: {entered}.)"}
+        done.append((f"est_completion.window '{entered}' is outside the format, nearest is '{window}'",
+                     f"the estimated completion window was put in the record's format, {window} (entered as: {entered})."))
+    return done
 
 
 def main() -> int:
@@ -124,8 +209,42 @@ def main() -> int:
     label_moves = []
     changed = 0
 
-    for k, n in sorted(new_items.items()):
+    allowed_window = window_pattern()
+    schema_validator = validate.load_schema_validator()
+    known_ids = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(DATA, "items", "*.json"))} | set(new_items)
+    today = dt.date.today().isoformat()
+    replaced: list[str] = []
+
+    def save(k: str, rec: dict) -> None:
+        with open(os.path.join(args.dump, "items", f"{k}.json"), "w", encoding="utf-8") as fh:
+            json.dump(rec, fh, ensure_ascii=False, indent=2, sort_keys=True)
+
+    def check(k: str, n: dict) -> None:
+        nonlocal changed, blocking, fixable, fixed
         o = old_items.get(k)
+        has_note = any(h.get("date") == args.date and not str(h.get("note")).startswith(REPAIR_NOTE)
+                       for h in n.get("history") or [] if isinstance(h, dict))
+        # Everything below judges the repaired record, so one pass shows what is left after --fix.
+        repairs = repair(o, n, allowed_window)
+        if repairs and args.fix:
+            n.setdefault("history", []).extend(
+                {"date": args.date, "note": f"{REPAIR_NOTE}{note} The repair changes neither stage nor confidence."}
+                for _, note in repairs)
+            n["updated_at"] = args.date
+            save(k, n)
+            fixed += [f"{k}: {what}" for what, _ in repairs]
+        else:
+            fixable += [f"{k}: {what}" for what, _ in repairs]
+        if o and lost_checks(o, n):
+            replaced.append(f"{k} ({n.get('stage')})")
+        elif o and repairs and (n.get("confidence") or 0) > (o.get("confidence") or 0) and n.get("stage") == "not_started":
+            info.append(f"{k}: confidence {o.get('confidence')} -> {n.get('confidence')} in a review that did not list the earlier checks")
+        rep = validate.Report()
+        validate.validate_item(n, f"{k}.json", rep, today, known_ids)
+        if schema_validator is not None:
+            for e in schema_validator.iter_errors(n):
+                rep.err(f"{k}.json: schema: {'/'.join(str(p) for p in e.absolute_path) or '(root)'}: {e.message[:160]}")
+        blocking += [f"{m} (validate.py)" for m in rep.errors + rep.warnings]
         pub = public_text(n)
         for d in DASHES:
             if d in pub:
@@ -167,13 +286,18 @@ def main() -> int:
             rv = (n.get("review") or {}).get("reviewed_at")
             if rv != args.date:
                 blocking.append(f"{k}: new record without a review dated {args.date}")
-            continue
+            return
         if json.dumps(o, sort_keys=True) == json.dumps(n, sort_keys=True):
-            continue
+            return
         changed += 1
         lost = [f for f in o if f not in n]
         if lost:
             blocking.append(f"{k}: fields lost {lost}")
+        if len(n.get("history") or []) < len(o.get("history") or []):
+            blocking.append(f"{k}: history entries lost ({len(o['history'])} -> {len(n.get('history') or [])})")
+        dropped = {f: len([e for e in o.get(f) or [] if e not in (n.get(f) or [])]) for f in ("history", "sources", "timeline")}
+        if any(dropped.values()):
+            info.append(f"{k}: no longer lists " + ", ".join(f"{c} {f}" for f, c in dropped.items() if c) + " entries of the committed record")
         diff = {f for f in set(o) | set(n) if o.get(f) != n.get(f)}
         rv = (n.get("review") or {}).get("reviewed_at")
         if o.get("stage") != n.get("stage") or o.get("progress") != n.get("progress"):
@@ -183,7 +307,7 @@ def main() -> int:
         if o.get("confidence_label") != n.get("confidence_label"):
             label_moves.append((k, o.get("confidence_label"), n.get("confidence_label"), o.get("confidence"), n.get("confidence")))
         substantive = diff - MINOR - {"significance"}
-        if substantive and not any(h.get("date") == args.date for h in n.get("history") or [] if isinstance(h, dict)):
+        if substantive and not has_note:
             if args.fix:
                 note = run_notes.get(k) or "Checked by the daily run with no new action found; public fields updated."
                 note = note.replace("Watch item: ", "Watch item check: ").rstrip(".") + ". No change of stage or confidence." if o.get("stage") == n.get("stage") else note
@@ -192,11 +316,26 @@ def main() -> int:
                 else:
                     n.setdefault("history", []).append({"date": args.date, "note": note})
                     n["updated_at"] = args.date
-                    with open(os.path.join(args.dump, "items", f"{k}.json"), "w", encoding="utf-8") as fh:
-                        json.dump(n, fh, ensure_ascii=False, indent=2, sort_keys=True)
-                    fixed.append(k)
+                    save(k, n)
+                    fixed.append(f"{k}: history note added from the run log")
             else:
                 fixable.append(f"{k}: changed fields {sorted(substantive)} without a history note dated {args.date}")
+
+    for k in sorted(new_items):
+        try:
+            check(k, new_items[k])
+        except (AttributeError, KeyError, TypeError, ValueError) as e:
+            # One malformed record must not hide the findings on the others.
+            blocking.append(f"{k}: malformed record, its checks could not finish ({type(e).__name__}: {e})")
+    rep = validate.Report()
+    committed = load_dir(os.path.join(DATA, "items"))
+    try:
+        validate.check_mirrors({**committed, **new_items}, rep)
+    except (AttributeError, TypeError):
+        pass  # the malformed record is already listed
+    blocking += [f"{m} (validate.py)" for m in rep.errors]
+    if schema_validator is None:
+        info.append("JSON Schema not checked: pip install jsonschema and run this again")
 
     for rid, r in runs.items():
         rtext = json.dumps(r, ensure_ascii=False)
@@ -213,6 +352,9 @@ def main() -> int:
                    and (set(old_items[k]) | set(n)) and any(old_items[k].get(f) != n.get(f) for f in set(old_items[k]) | set(n) if f not in MINOR | {"significance", "uncertainties"})]
         if missing and r.get("kind") == "daily":
             info.append(f"runs/{rid}: changed records not listed in changes: {sorted(missing)}")
+
+    if replaced:
+        info.append(f"earlier source checks replaced by a new review on {len(replaced)} records: {', '.join(replaced)}")
 
     report = {
         "date": args.date, "records_in_dump": len(new_items), "changed": changed,
@@ -231,7 +373,9 @@ def main() -> int:
     for f in fixable:
         print(f"  FIXABLE {f}")
     for f in fixed:
-        print(f"  FIXED {f}: history note added from the run log")
+        print(f"  FIXED {f}")
+    if fixed:
+        print("  The FIXED lines are dump corrections: list them in the digest.")
     for i in info:
         print(f"  INFO {i}")
     if args.json:
