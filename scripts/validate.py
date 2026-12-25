@@ -287,7 +287,11 @@ def main() -> int:
     for fname in files:
         it = items.get(fname[:-5])
         if it is not None:
-            validate_item(it, fname, rep, today, ids)
+            try:
+                validate_item(it, fname, rep, today, ids)
+            except (AttributeError, KeyError, TypeError, ValueError) as e:
+                # One malformed record must not hide the findings on the others.
+                rep.err(f"{fname}: malformed record, its checks could not finish ({type(e).__name__}: {e})")
             if schema_validator is not None:
                 for e in schema_validator.iter_errors(it):
                     path = "/".join(str(p) for p in e.absolute_path) or "(root)"

@@ -13,9 +13,11 @@ the review rules the maintainers use (see MAINTAINING.md):
     - a timeline event or court_status URL that is not in the record's sources
     - a dash (em or en) or a personal identifier in public text
     - a model or tool name in public text (review.model is provenance and is allowed)
-    - anything validate.py or the JSON Schema rejects in the record or its cross-references
-    - fewer history entries than the committed record
-  FIXABLE (exit 2 without --fix; fixed in place with --fix, then exit 0):
+    - anything import_dump.py skips or validate.py --strict rejects once the dump, with its
+      repairs, is imported into a temporary copy of data/ (records, meta and run logs)
+    - a history entry of the committed record that is gone or reworded: history is append-only
+  FIXABLE (exit 2 without --fix; fixed in place with --fix, then exit 0; while anything is
+  blocking, --fix writes nothing, so a blocked dump stays as it was exported):
     - a changed record with no history note dated the run day (a note is composed from
       the run log's own change note for that record)
     - a no-action record whose earlier review.source_checks are missing: they document the
@@ -25,8 +27,9 @@ the review rules the maintainers use (see MAINTAINING.md):
       becomes "unknown", and the basis keeps the wording as entered
   INFORMATIONAL (printed, never affects the exit status):
     - records, other than no-action ones, whose earlier source checks a new review replaced
+    - an earlier source check of a no-action record that a new reading of the same page replaced
     - a confidence raised by a review that did not list the earlier checks
-    - history, sources or timeline entries of the committed record that the new one drops or rewords
+    - sources or timeline entries of the committed record that the new one drops or rewords
     - query URLs in red-team evidence or source checks with unencoded brackets
     - confidence label moves, so the digest can list them
 
@@ -41,16 +44,15 @@ from __future__ import annotations
 
 import argparse
 import collections
-import datetime as dt
 import glob
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from urllib.parse import unquote_plus, urlparse
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import validate  # noqa: E402  (the same rules CI applies, so the gate and CI cannot disagree)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -179,6 +181,43 @@ def repair(old: dict | None, new: dict, allowed: re.Pattern[str]) -> list[tuple[
     return done
 
 
+def staged_problems(items: dict, runs: dict, meta: dict, words: list[str]) -> list[str]:
+    """Import the dump into a temporary copy of the repository's data and validate the result the way
+    CI does. Returns what the import skipped and what the validator rejected."""
+    try:
+        import jsonschema  # type: ignore  # noqa: F401
+    except ImportError:
+        return ["the JSON Schema cannot be checked: run python3 -m pip install jsonschema, then this again"]
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copytree(DATA, os.path.join(tmp, "repo", "data"))
+        shutil.copytree(os.path.join(ROOT, "scripts"), os.path.join(tmp, "repo", "scripts"))
+        for kind, docs in (("items", items), ("runs", runs), ("meta", meta)):
+            os.makedirs(os.path.join(tmp, "dump", kind))
+            for k, doc in docs.items():
+                write_json(os.path.join(tmp, "dump", kind, f"{k}.json"), doc)
+        env = {**os.environ, "TRACKER_FORBIDDEN_WORDS": ",".join(words)}
+
+        def script(name: str, *argv: str) -> subprocess.CompletedProcess:
+            return subprocess.run([sys.executable, os.path.join(tmp, "repo", "scripts", name), *argv],
+                                  capture_output=True, text=True, env=env)
+        done = script("import_dump.py", os.path.join(tmp, "dump"))
+        problems = [f"{line} (import_dump.py)" for line in done.stderr.splitlines()]
+        if done.returncode:
+            return problems[-1:] or ["the dump could not be imported (import_dump.py)"]
+        done = script("validate.py", "--strict")
+        found = [line.split(" ", 1)[1] for line in done.stdout.splitlines() if line.startswith(("ERROR ", "WARN "))]
+        if done.returncode and not found:
+            found = ["stopped before it finished: " + (done.stderr.strip().splitlines() or ["no message"])[-1]]
+        return problems + [f"{line} (validate.py)" for line in found]
+
+
+def write_json(path: str, doc: dict) -> None:
+    """Write beside the file, then replace it, so an interrupted write never leaves half a file."""
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=2, sort_keys=True)
+    os.replace(path + ".tmp", path)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("dump")
@@ -189,6 +228,7 @@ def main() -> int:
 
     new_items = load_dir(os.path.join(args.dump, "items"))
     runs = load_dir(os.path.join(args.dump, "runs"))
+    meta = load_dir(os.path.join(args.dump, "meta"))
     old_items = {}
     for k in new_items:
         p = os.path.join(DATA, "items", f"{k}.json")
@@ -210,14 +250,8 @@ def main() -> int:
     changed = 0
 
     allowed_window = window_pattern()
-    schema_validator = validate.load_schema_validator()
-    known_ids = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(DATA, "items", "*.json"))} | set(new_items)
-    today = dt.date.today().isoformat()
     replaced: list[str] = []
-
-    def save(k: str, rec: dict) -> None:
-        with open(os.path.join(args.dump, "items", f"{k}.json"), "w", encoding="utf-8") as fh:
-            json.dump(rec, fh, ensure_ascii=False, indent=2, sort_keys=True)
+    repaired: set[str] = set()
 
     def check(k: str, n: dict) -> None:
         nonlocal changed, blocking, fixable, fixed
@@ -231,7 +265,7 @@ def main() -> int:
                 {"date": args.date, "note": f"{REPAIR_NOTE}{note} The repair changes neither stage nor confidence."}
                 for _, note in repairs)
             n["updated_at"] = args.date
-            save(k, n)
+            repaired.add(k)
             fixed += [f"{k}: {what}" for what, _ in repairs]
         else:
             fixable += [f"{k}: {what}" for what, _ in repairs]
@@ -239,12 +273,10 @@ def main() -> int:
             replaced.append(f"{k} ({n.get('stage')})")
         elif o and repairs and (n.get("confidence") or 0) > (o.get("confidence") or 0) and n.get("stage") == "not_started":
             info.append(f"{k}: confidence {o.get('confidence')} -> {n.get('confidence')} in a review that did not list the earlier checks")
-        rep = validate.Report()
-        validate.validate_item(n, f"{k}.json", rep, today, known_ids)
-        if schema_validator is not None:
-            for e in schema_validator.iter_errors(n):
-                rep.err(f"{k}.json: schema: {'/'.join(str(p) for p in e.absolute_path) or '(root)'}: {e.message[:160]}")
-        blocking += [f"{m} (validate.py)" for m in rep.errors + rep.warnings]
+        if o and n.get("stage") == "not_started":
+            reread = [c.get("url") for c in source_checks(o) if c not in source_checks(n)]
+            if reread:
+                info.append(f"{k}: {len(reread)} earlier source checks replaced by a new reading of the same page: {', '.join(map(str, reread))}")
         pub = public_text(n)
         for d in DASHES:
             if d in pub:
@@ -293,9 +325,10 @@ def main() -> int:
         lost = [f for f in o if f not in n]
         if lost:
             blocking.append(f"{k}: fields lost {lost}")
-        if len(n.get("history") or []) < len(o.get("history") or []):
-            blocking.append(f"{k}: history entries lost ({len(o['history'])} -> {len(n.get('history') or [])})")
-        dropped = {f: len([e for e in o.get(f) or [] if e not in (n.get(f) or [])]) for f in ("history", "sources", "timeline")}
+        gone = [str(e.get("date")) for e in o.get("history") or [] if e not in (n.get("history") or [])]
+        if gone:
+            blocking.append(f"{k}: committed history entries gone or reworded, put them back as they were: {', '.join(gone)}")
+        dropped = {f: len([e for e in o.get(f) or [] if e not in (n.get(f) or [])]) for f in ("sources", "timeline")}
         if any(dropped.values()):
             info.append(f"{k}: no longer lists " + ", ".join(f"{c} {f}" for f, c in dropped.items() if c) + " entries of the committed record")
         diff = {f for f in set(o) | set(n) if o.get(f) != n.get(f)}
@@ -316,7 +349,7 @@ def main() -> int:
                 else:
                     n.setdefault("history", []).append({"date": args.date, "note": note})
                     n["updated_at"] = args.date
-                    save(k, n)
+                    repaired.add(k)
                     fixed.append(f"{k}: history note added from the run log")
             else:
                 fixable.append(f"{k}: changed fields {sorted(substantive)} without a history note dated {args.date}")
@@ -327,15 +360,7 @@ def main() -> int:
         except (AttributeError, KeyError, TypeError, ValueError) as e:
             # One malformed record must not hide the findings on the others.
             blocking.append(f"{k}: malformed record, its checks could not finish ({type(e).__name__}: {e})")
-    rep = validate.Report()
-    committed = load_dir(os.path.join(DATA, "items"))
-    try:
-        validate.check_mirrors({**committed, **new_items}, rep)
-    except (AttributeError, TypeError):
-        pass  # the malformed record is already listed
-    blocking += [f"{m} (validate.py)" for m in rep.errors]
-    if schema_validator is None:
-        info.append("JSON Schema not checked: pip install jsonschema and run this again")
+    blocking += staged_problems(new_items, runs, meta, words)
 
     for rid, r in runs.items():
         rtext = json.dumps(r, ensure_ascii=False)
@@ -356,6 +381,11 @@ def main() -> int:
     if replaced:
         info.append(f"earlier source checks replaced by a new review on {len(replaced)} records: {', '.join(replaced)}")
 
+    if blocking:
+        fixable, fixed = fixable + fixed, []
+    for k in repaired if fixed else ():
+        write_json(os.path.join(args.dump, "items", f"{k}.json"), new_items[k])
+
     report = {
         "date": args.date, "records_in_dump": len(new_items), "changed": changed,
         "stage_changes": stage_changes, "confidence_label_moves": label_moves,
@@ -372,6 +402,8 @@ def main() -> int:
         print(f"  BLOCKING {b}")
     for f in fixable:
         print(f"  FIXABLE {f}")
+    if blocking and fixable and args.fix:
+        print("  Nothing was written: clear the BLOCKING lines, then run --fix again.")
     for f in fixed:
         print(f"  FIXED {f}")
     if fixed:

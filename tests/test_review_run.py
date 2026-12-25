@@ -1,10 +1,9 @@
 """Tests for the review gate (scripts/review_run.py). Run: python3 -m unittest discover -s tests
 
 The gate runs in a temporary repository that holds the real scripts and schema and two made-up
-records, so no change to the published data can break a test. The schema cases need jsonschema.
+records, so no change to the published data can break a test. Needs jsonschema, as the gate does.
 """
 import copy
-import importlib.util
 import json
 import os
 import shutil
@@ -48,21 +47,35 @@ class Gate(unittest.TestCase):
         self.repo, self.dump = os.path.join(tmp.name, "repo"), os.path.join(tmp.name, "dump")
         shutil.copytree(os.path.join(ROOT, "scripts"), os.path.join(self.repo, "scripts"))
         shutil.copytree(os.path.join(ROOT, "data", "schema"), os.path.join(self.repo, "data", "schema"))
-        for d in (os.path.join(self.repo, "data", "items"), os.path.join(self.dump, "items"), os.path.join(self.dump, "runs")):
-            os.makedirs(d)
+        for d in (os.path.join(self.repo, "data"), self.dump):
+            for kind in ("items", "runs", "meta"):
+                os.makedirs(os.path.join(d, kind))
+        self.state(self.repo + "/data", 2)
         self.old = record("c01-01", "c01-02")
         for rec in (self.old, record("c01-02", "c01-01")):
             self.write(os.path.join(self.repo, "data", "items"), rec)
         self.new = copy.deepcopy(self.old)
         self.new["history"].append(NOTE)
 
+    def state(self, folder, total, **counts):
+        with open(os.path.join(folder, "meta", "state.json"), "w", encoding="utf-8") as fh:
+            json.dump({"id": "state", "as_of": DATE, "total": total, "counts": counts or {"not_started": total}}, fh)
+
+    def items_on_disk(self):
+        folder = os.path.join(self.dump, "items")
+        out = {}
+        for name in sorted(os.listdir(folder)):
+            with open(os.path.join(folder, name), encoding="utf-8") as fh:
+                out[name] = fh.read()
+        return out
+
     def write(self, folder, rec):
         with open(os.path.join(folder, rec["id"] + ".json"), "w", encoding="utf-8") as fh:
             json.dump(rec, fh)
 
-    def gate(self, *flags):
+    def gate(self, *flags, **env):
         r = subprocess.run([sys.executable, os.path.join(self.repo, "scripts", "review_run.py"), self.dump, "--date", DATE, *flags],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, env={**os.environ, **env})
         self.assertEqual(r.stderr, "")
         return r.returncode, r.stdout
 
@@ -104,11 +117,13 @@ class Gate(unittest.TestCase):
         checks(self.new)[0]["url"] = API.replace("[", "%5B").replace("]", "%5D")
         code, out = self.run_gate()
         self.assertEqual(code, 0, out)
+        self.assertIn("c01-01: 2 earlier source checks replaced by a new reading of the same page: " + API, out)
 
     def test_checks_restated_after_a_stage_change_are_left_alone(self):
         self.new.update(stage="proposed", progress=5, timeline=[
             {"date": "2026-12-01", "event": "Proposed.", "kind": "primary", "source": "Example Agency", "url": "https://www.example.gov/1"}])
         self.new["review"].update(reviewed_at=DATE, source_checks=checks(self.new)[:1])
+        self.state(self.dump, 2, not_started=1, proposed=1)
         code, out = self.run_gate()
         self.assertEqual(code, 0, out)
         self.assertIn("replaced by a new review on 1 records: c01-01 (proposed)", out)
@@ -135,10 +150,10 @@ class Gate(unittest.TestCase):
             rec.update(stage="completed", progress=100, timeline=[
                 {"date": "2026-12-01", "event": "Done.", "kind": "primary", "source": "Example Agency", "url": "https://www.example.gov/1"}])
         self.write(os.path.join(self.repo, "data", "items"), self.old)
+        self.state(self.repo + "/data", 2, not_started=1, completed=1)
         self.new["est_completion"]["window"] = "done 2026-12-01"
         self.assertEqual(self.fixed()["est_completion"]["window"], "done")
 
-    @unittest.skipUnless(importlib.util.find_spec("jsonschema"), "needs jsonschema")
     def test_the_schema_blocks_what_no_repair_covers(self):
         self.new["est_completion"] = {"window": "2027-2028", "basis": 7}
         code, out = self.run_gate("--fix")
@@ -158,13 +173,74 @@ class Gate(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("not mirrored on c01-01", out)
 
-    def test_lost_history_blocks_and_a_dropped_source_is_reported(self):
-        self.new["history"] = [NOTE]
+    def test_a_committed_history_entry_that_is_gone_or_reworded_blocks(self):
+        reworded = [self.old["history"][0], {"date": "2026-10-19", "note": "Systematic check redone."}, NOTE]
+        for history in ([NOTE], [self.old["history"][0], NOTE], reworded):
+            with self.subTest(len(history)):
+                self.new["history"] = history
+                code, out = self.run_gate("--fix")
+                self.assertEqual(code, 1)
+                self.assertIn("history entries gone or reworded", out)
+
+    def test_a_dropped_source_is_reported(self):
         del self.new["sources"][0]
-        code, out = self.run_gate("--fix")
+        code, out = self.run_gate()
+        self.assertEqual(code, 0, out)
+        self.assertIn("no longer lists 1 sources", out)
+
+    def test_wrong_counts_in_meta_block(self):
+        self.state(self.dump, 7)
+        code, out = self.run_gate()
         self.assertEqual(code, 1)
-        self.assertIn("history entries lost (2 -> 1)", out)
-        self.assertIn("no longer lists 2 history, 1 sources", out)
+        self.assertIn("meta/state.total is 7 but 2 records are counted", out)
+
+    def test_a_faulty_run_log_blocks(self):
+        for run, message in (({"id": "x", "date": "soon"}, "runs/x.json"),
+                             ({"id": "x", "date": DATE, "changes": [{"id": "c99-01"}]}, "unknown record c99-01")):
+            with self.subTest(message):
+                self.write(os.path.join(self.dump, "runs"), run)
+                code, out = self.run_gate()
+                self.assertEqual(code, 1)
+                self.assertIn(message, out)
+
+    def test_a_file_the_import_would_skip_blocks(self):
+        self.write(os.path.join(self.dump, "items"), self.new)
+        os.rename(os.path.join(self.dump, "items", "c01-01.json"), os.path.join(self.dump, "items", "c01-09.json"))
+        self.new["review"]["reviewed_at"] = DATE
+        code, out = self.gate()
+        self.assertEqual(code, 1)
+        self.assertIn("items/c01-09: id field is 'c01-01'; skipped (import_dump.py)", out)
+
+    def test_a_passing_dump_imports_and_validates(self):
+        checks(self.new).pop()
+        self.new["est_completion"]["window"] = "2027-2028"
+        self.fixed()
+        for script in (["import_dump.py", self.dump], ["validate.py", "--strict"]):
+            r = subprocess.run([sys.executable, os.path.join(self.repo, "scripts", script[0]), *script[1:]], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_fix_writes_nothing_while_anything_blocks(self):
+        checks(self.new).pop()
+        other = record("c01-02", "c01-01")
+        other["mechanism"] = "magic"
+        self.write(os.path.join(self.dump, "items"), other)
+        self.write(os.path.join(self.dump, "items"), self.new)
+        before = self.items_on_disk()
+        code, out = self.gate("--fix")
+        self.assertEqual(code, 1)
+        self.assertIn("FIXABLE c01-01: 1 earlier source checks missing", out)
+        self.assertIn("Nothing was written", out)
+        self.assertEqual(self.items_on_disk(), before)
+
+    def test_a_missing_schema_package_blocks(self):
+        stub = os.path.join(self.repo, "stub")
+        os.makedirs(stub)
+        with open(os.path.join(stub, "jsonschema.py"), "w", encoding="utf-8") as fh:
+            fh.write("raise ImportError('not installed')\n")
+        self.write(os.path.join(self.dump, "items"), self.new)
+        code, out = self.gate(PYTHONPATH=stub)
+        self.assertEqual(code, 1)
+        self.assertIn("pip install jsonschema", out)
 
     def test_missing_note_is_composed_even_when_a_repair_adds_its_own(self):
         self.new["history"].pop()
