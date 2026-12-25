@@ -2,19 +2,19 @@
   "agency": "USDA (FNS) / HHS",
   "blockers": [
     "The SNAP and related nutrition statutes assign the programs to the Secretary of Agriculture, so a transfer needs an act of Congress; no bill proposing a transfer was identified.",
-    "Both 2026 farm bill vehicles reviewed keep nutrition inside the farm bill.",
+    "The farm bill signed on 2026-12-23 reauthorizes nutrition programs under the Department of Agriculture alongside farm programs.",
     "USDA chose an in-department reorganization, and congressional Democrats have contested its process and effects (letters of 2026-05-08 and 2026-05-19)."
   ],
   "chapter": "10",
-  "confidence": 64,
+  "confidence": 68,
   "confidence_label": "medium",
-  "confidence_reason": "Absence-based. Five checks: (1) Federal Register API, nothing moving programs to HHS (rerun 2026-10-19 finds only the Unified Agenda introduction); (2) Unified Agenda lists for USDA (110 rules) and HHS (183 rules) read directly on reginfo.gov on 2026-10-19, no transfer or FNS elimination entry, though the check is weakly informative because a transfer would need legislation or a reorganization rather than a rule; (3) congress.gov and GovInfo search, no transfer bill; (4) USDA, HHS and HUD releases, with the FNS newsroom unreadable (partial); (5) one news search, 2018 material only (partial). Set at 64: below the 65 to 68 band for a weakly informative agenda check because the agency check is partial.",
+  "confidence_reason": "The White House signing statement and the enrolled H.R. 11270 were read; Title IV reauthorizes nutrition programs at USDA and the table of contents shows no transfer to HHS. Absence of a transfer in the enacted farm bill is a check that could show the kind of action recommended.",
   "durability": {
     "level": "medium",
     "why": "The reorganization is an administrative restructuring that a later administration could reverse, but it did not move the programs and the underlying statutes are unchanged."
   },
   "est_completion": {
-    "basis": "Inference: a transfer needs legislation, USDA chose an internal reorganization instead, and neither farm bill vehicle nor the HHS FY2027 budget summary moves the programs.",
+    "basis": "Inference: a transfer needs legislation, and the 2026 farm bill has just reauthorized the programs under the Department of Agriculture through fiscal year 2031.",
     "window": "unlikely this term"
   },
   "history": [
@@ -57,10 +57,18 @@
     {
       "date": "2026-12-07",
       "note": "Link correction of 2026-12-07: 2 Federal Register API query link(s) in the review source checks were percent-encoded so they open as written; evidence, stage and confidence unchanged."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Freshness check 2026-12-25: H.R. 11270, the Farm, Food, and National Security Act of 2026, was signed on 2026-12-23. Nutrition programs stay at USDA in Title IV. Stage unchanged (not started). Independent review 2026-12-25: signing confirmed on the White House page and Title IV of the enrolled text read; no transfer to HHS, not started holds, confidence 68."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Correction 2026-12-25: 12 earlier source checks from the documented systematic check, left out when the review of this date was saved, were put back beside the 3 added on this date. No change of stage or confidence."
     }
   ],
   "id": "c10-02",
-  "last_checked": "2026-10-23",
+  "last_checked": "2026-12-25",
   "layer": 1,
   "match": "partial",
   "mechanism": "legislation",
@@ -81,22 +89,21 @@
   "remaining": [
     "Legislation transferring SNAP, WIC, school meals and the other programs from USDA to HHS (no bill or budget proposal found).",
     "Elimination of the Food and Nutrition Service as a USDA component: it was renamed the Food and Nutrition Administration and kept all 16 programs.",
-    "Separate authorization of farm programs and nutrition programs on different timelines (both 2026 farm bill vehicles keep them together)."
+    "Separate authorization of farm programs and nutrition programs on different timelines (H.R. 11270, signed 2026-12-23, authorizes both together through fiscal year 2031)."
   ],
   "requires_congress": "yes",
   "research_agent": "A07",
   "review": {
     "alternative": "Diverged 0, since USDA restructured FNS while keeping the programs at USDA, a design different from the Mandate.",
     "flags": [
-      "Researcher output cited the HHS list URL (agencyCd 0900) twice; the USDA check now uses the USDA list URL (agencyCd 0500).",
-      "FNS entry count differs: researcher 24, review fetch about 20 to 21; the finding does not depend on the count.",
-      "Earlier checks labeled does_not_support (Federal Register query, H.R. 5950, the 2018 nwica item) describe non-qualifying results; the label appears misused (supports or partial would fit). Kept as history."
+      "Signing on 2026-12-23 confirmed on whitehouse.gov.",
+      "Confidence 64 to 68: enacted text is an absence check able to show a statutory transfer."
     ],
     "mandate_check": "verified",
-    "mandate_note": "Page 298 recommends separating farm and nutrition legislation and moving USDA food and nutrition programs to HHS, continuing on page 299 (all means-tested programs in one department, HHS); pages 309 to 310 say FNS would be eliminated once the programs move. The paraphrase and pages are accurate.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "mandate_note": "Page 298 recommends separating farm and nutrition legislation and moving USDA food and nutrition programs to HHS, continuing on page 299 (all means-tested programs in one department, HHS); pages 309 to 310 say FNS would be eliminated once the programs move. The paraphrase and pages are accurate. (rests on the prior review's reading of the printed pages; chapter text not reopened in this review)",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-25",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "USDA page updated 2026-09-25: FNS and its mission area are now the Food and Nutrition Administration, whose administrator reports to the Secretary of Agriculture; staff vacate the Northern Virginia headquarters by 2026-08-31; hubs open by summer 2027; no programs eliminated among 16; no mention of HHS or any transfer.",
@@ -160,6 +167,21 @@
         "note": "Reviewer spot-check of check 1 on 2026-10-19: one document, the 2026-08-14 Unified Agenda introduction; nothing qualifying.",
         "result": "supports",
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Food+and+Nutrition+Administration%22+HHS&conditions[publication_date][gte]=2025-01-20&order=newest"
+      },
+      {
+        "note": "Read 2026-12-25: the White House states the President signed H.R. 11270, the Farm, Food, and National Security Act of 2026, on Wednesday 2026-12-23; it extends USDA programs through fiscal year 2031.",
+        "result": "supports",
+        "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law/"
+      },
+      {
+        "note": "Enrolled bill read in segments on 2026-12-25 (the GovInfo page is about 1.57 million characters). Title IV (sections 4101 to 4309) keeps SNAP and other nutrition programs under the Secretary of Agriculture; no section transfers programs to HHS or eliminates the Food and Nutrition Service in the table of contents or the Title IV text read.",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm"
+      },
+      {
+        "note": "Read 2026-12-25: Senate roll call 317, 2026-12-18, on passage of H.R. 11270, 88 yeas, 9 nays, 3 not voting.",
+        "result": "supports",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00317.htm"
       }
     ]
   },
@@ -249,10 +271,24 @@
       "publisher": "U.S. Department of Agriculture",
       "title": "Secretary Rollins Announces USDA Reorganization, Restoring the Department's Core Mission of Supporting American Agriculture",
       "url": "https://www.usda.gov/about-usda/news/press-releases/2025/07/24/secretary-rollins-announces-usda-reorganization-restoring-departments-core-mission-supporting"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "primary",
+      "publisher": "The White House",
+      "title": "Congressional Bill H.R. 11270 Signed into Law",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law/"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "primary",
+      "publisher": "GovInfo",
+      "title": "H.R. 11270, Farm, Food, and National Security Act of 2026 (enrolled bill)",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm"
     }
   ],
   "stage": "not_started",
-  "status_summary": "No transfer of nutrition programs to HHS, and no bill or budget proposal for one in 2025 or 2026, was found. On 2026-04-30 USDA announced a reorganization that renames the Food and Nutrition Service the Food and Nutrition Administration, keeps all 16 nutrition programs at USDA, and relocates most staff from the Washington area to program hubs opening by summer 2027; USDA's page and press coverage do not mention HHS. House Democrats (2026-05-08) and 26 senators (2026-05-19) wrote to USDA opposing the plan, citing staff losses of nearly 30 percent, and neither letter mentions HHS. The House-passed 2026 farm bill (H.R. 7567, 224 to 200 on 2026-04-30) and the Senate Agriculture chair's June 2026 discussion draft both keep nutrition as Title IV (the Senate Agriculture Committee approved its bill 12 to 11 on 2026-09-16, with nutrition programs still included), so farm and nutrition programs have not been separated. The readable text of the HHS FY2027 Budget in Brief shows no nutrition-program transfer. A June 2018 White House reorganization plan from the first Trump term had proposed moving SNAP, WIC and some other programs to HHS, but no 2025-2026 equivalent was found.",
+  "status_summary": "No transfer of nutrition programs to HHS, and no bill or budget proposal for one in 2025 or 2026, was found. On 2026-04-30 USDA announced a reorganization that renames the Food and Nutrition Service the Food and Nutrition Administration, keeps all 16 nutrition programs at USDA, and relocates most staff from the Washington area to program hubs opening by summer 2027; USDA's page and press coverage do not mention HHS. House Democrats (2026-05-08) and 26 senators (2026-05-19) wrote to USDA opposing the plan, citing staff losses of nearly 30 percent, and neither letter mentions HHS. The Farm, Food, and National Security Act of 2026 (H.R. 11270) passed the House 376-43 on 2026-12-11 and the Senate 88-9 on 2026-12-18 and was signed on 2026-12-23. It keeps nutrition programs as Title IV and reauthorizes them under the Department of Agriculture, so farm and nutrition programs have not been separated and no program moves to HHS. The readable text of the HHS FY2027 Budget in Brief shows no nutrition-program transfer. A June 2018 White House reorganization plan from the first Trump term had proposed moving SNAP, WIC and some other programs to HHS, but no 2025-2026 equivalent was found.",
   "timeline": [
     {
       "date": "2025-07-24",
@@ -309,10 +345,17 @@
       "kind": "news",
       "source": "Associated Press (via WJLA)",
       "url": "https://wjla.com/news/nation-world/mcconnell-returns-to-back-senate-farm-bill-as-panel-advances-it-on-party-line-vote"
+    },
+    {
+      "date": "2026-12-23",
+      "event": "The White House states that the President signed H.R. 11270, the Farm, Food, and National Security Act of 2026, which modifies and extends Department of Agriculture programs through fiscal year 2031.",
+      "kind": "primary",
+      "source": "The White House",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law/"
     }
   ],
   "title": "Move USDA food and nutrition programs to HHS and eliminate the Food and Nutrition Service",
   "tracked": true,
-  "uncertainties": "The not_started stage rests on absence of evidence. No bill, order or rule moving SNAP, WIC or school meals to HHS or eliminating the Food and Nutrition Service was found; the April 2026 reorganization renames FNS the Food and Nutrition Administration and keeps all programs at USDA. The USDA and HHS Unified Agenda rule lists on reginfo.gov (Agency Rule List - 2026) carry no transfer entry, though a transfer would need legislation or a reorganization rather than a rule. The FNS newsroom could not be read, and a bill not covered in news could have been missed. Not_started versus diverged remains a judgment, since USDA reorganized the agency on a different design. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-12-07"
+  "uncertainties": "The not_started stage rests on absence of evidence. No bill, order or rule moving SNAP, WIC or school meals to HHS or eliminating the Food and Nutrition Service was found; the April 2026 reorganization renames FNS the Food and Nutrition Administration and keeps all programs at USDA. The USDA and HHS Unified Agenda rule lists on reginfo.gov (Agency Rule List - 2026) carry no transfer entry, though a transfer would need legislation or a reorganization rather than a rule. The FNS newsroom could not be read, and a bill not covered in news could have been missed. Not_started versus diverged remains a judgment, since USDA reorganized the agency on a different design. Checked systematically on 2026-10-19. Update 2026-12-25: H.R. 11270 was signed on 2026-12-23; its provisions cited here were read in the enrolled bill on GovInfo, in segments rather than as a whole; no public law number was confirmed. Earlier statements in this note that describe the farm bill as pending are superseded.",
+  "updated_at": "2026-12-25"
 }

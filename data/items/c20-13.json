@@ -2,16 +2,16 @@
   "agency": "VA (VHA)",
   "blockers": [],
   "chapter": "20",
-  "confidence": 63,
+  "confidence": 72,
   "confidence_label": "medium",
-  "confidence_reason": "Chapter text page 646 checked. Five checks documented: (1) Federal Register API with a variant, supports (nothing qualifying); (2) Unified Agenda VA list, 62 rules read on 2026-10-19, supports; (3) congress.gov and govinfo search, partial (119th Congress reintroduction not ruled out); (4) VA news homepage, partial (data pages not evaluated); (5) one news search, supports. Confidence 63 with two partial checks.",
+  "confidence_reason": "The House roll call and the Senate amendment's table of contents were read and confirm passage and the Sec. 609 posting provision; news searches on 2026-12-25 reported no signature. Only parts of the long amendment text were read, and the narrow postings match only a small part of the recommendation, so confidence is medium.",
   "durability": {
     "level": "low",
     "why": "Nothing exists; an administrative reporting policy could be reversed."
   },
   "est_completion": {
-    "basis": "Inference: no related action was found.",
-    "window": "unknown"
+    "basis": "Inference: the narrower postings could become law soon and take effect over the following year, but no step toward a system-wide reporting standard on Accountable Care Organization measures was found.",
+    "window": "unlikely this term"
   },
   "headline": false,
   "history": [
@@ -42,10 +42,14 @@
     {
       "date": "2026-10-28",
       "note": "On 2026-10-28 wording that described how documents were obtained was replaced with wording that names the host and the kind of copy read; no fact, source, stage or confidence changed. No change of stage or progress."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Freshness check 2026-12-25: added congressional passage of H.R. 9237 (Senate 2026-12-11, House 2026-12-16), which would require narrow VA public postings, and a VA release of 2026-05-18 on CMS star ratings. Stage moved from not_started to proposed. Independent review 2026-12-25: passage confirmed and no signature found, so proposed holds, but progress is set at 5 because the bill's postings cover only a narrow part of the recommended reporting."
     }
   ],
   "id": "c20-13",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-25",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_action",
@@ -53,10 +57,11 @@
     646
   ],
   "position": "VA Secretary and VHA leadership",
-  "progress": 0,
+  "progress": 5,
   "proposal": "The Mandate recommends requiring VHA to report publicly on all aspects of its operation, including quality, safety, patient experience, timeliness and cost-effectiveness, using standards similar to those of the Medicare Accountable Care Organization program (p. 646).",
   "related_ids": [],
   "remaining": [
+    "Enactment and implementation of the narrower public postings in H.R. 9237",
     "A VA reporting standard covering quality, safety, patient experience, timeliness and cost",
     "Public dashboards aligned to the Accountable Care Organization measures"
   ],
@@ -71,44 +76,34 @@
       "url": "https://www.veterans.senate.gov/2025/6/blumenthal-takano-call-on-trump-va-to-maintain-medical-data-transparency-for-veterans-congress"
     },
     "flags": [
-      "Existing source_checks labeled does_not_support for the Federal Register rerun, congress.gov search, VA news page and news search record that nothing qualifying was found; under the rubric they read as supports."
+      "passed but unsigned bill: proposed at most",
+      "researcher proposed 10; reviewer set 5 for narrow coverage"
     ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 646 recommends requiring VHA to report publicly on all aspects of operation, including quality, safety, patient experience, timeliness and cost-effectiveness, on standards like those of the Medicare ACO program. The proposal matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "mandate_check": "verified",
+    "mandate_note": "Rests on the prior review's reading of p. 646: VHA public reporting on quality, safety, patient experience, timeliness and cost-effectiveness on standards like the Medicare ACO program.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-25",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "2026-10-18: reviewer rerun with terms Veterans Health Administration, patient experience, transparency since 2025-01-20: 9 CMS rules (OPPS, physician fee schedule, IPPS, GLOBE model); none establishes VHA public reporting. Researcher query on VHA quality, safety, timeliness, cost, public reporting returned 13 unrelated documents.",
+        "note": "Read 2026-12-25: H.R. 9237, motion to suspend the rules and concur in the Senate amendment, 2026-12-16, 372 to 51.",
         "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Veterans+Health+Administration%22+%22patient+experience%22+transparency&conditions[publication_date][gte]=2025-01-20&per_page=20"
+        "url": "https://clerk.house.gov/evs/2026/roll378"
       },
       {
-        "note": "2026-10-18: reginfo.gov Unified Agenda landing page reached, item listings could not be opened in this review; Federal Register fallback used. Terms: VA, VHA, quality reporting.",
+        "note": "Read 2026-12-25 (first 100,000 characters): table of contents lists Sec. 609 on publication of community care network sufficiency and payment waiver data and Sec. 610 on community care provider quality; no ACO reference in the part read. Narrow postings only.",
         "result": "partial",
-        "url": "https://www.reginfo.gov/public/do/eAgendaMain"
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9237eas/html/BILLS-119hr9237eas.htm"
       },
       {
-        "note": "2026-10-18: researcher search limited to congress.gov and govinfo.gov on VHA public quality reporting; results were earlier-Congress bills such as S. 1319 (117th); no 119th Congress bill identified. Not repeated by the reviewer.",
-        "result": "supports",
-        "url": "https://www.congress.gov/bill/117th-congress/senate-bill/1319"
+        "note": "Read 2026-12-25: dated 2026-05-18; 78 percent of rated VA hospitals earned four or five CMS stars; points to existing Care Compare data and announces no new reporting requirement. Context only.",
+        "result": "partial",
+        "url": "https://news.va.gov/press-room/va-hospitals-earn-record-high-quality-ratings-in-2026-cms-report/"
       },
       {
-        "note": "2026-10-18: VA news homepage fetched by the researcher; no item on public reporting of VHA quality, safety, timeliness or cost.",
-        "result": "supports",
-        "url": "https://news.va.gov"
-      },
-      {
-        "note": "2026-10-18: one researcher news search on new VHA public reporting requirements returned press releases on the 117th Congress bill and older items; no search URL was recorded, so the VA news page is listed as a placeholder.",
-        "result": "supports",
-        "url": "https://news.va.gov"
-      },
-      {
-        "date": "2026-10-19",
-        "note": "Reviewer opened the VA list on 2026-10-19: Agency Rule List - 2026, 62 rules (32 proposed, 30 final). No title concerns VHA public reporting of quality, safety, patient experience, timeliness or cost, or accountable care standards; nearest titles are 2900-AS65 (reevaluating VHA clinical determinations), 2900-AS67 (medical foster homes oversight) and 2900-AS93 (Veteran Readiness and Employment changes), none a reporting requirement.",
-        "result": "supports",
-        "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=2900"
+        "note": "Search result 2026-12-25: reports the bill sent to the President after the 2026-12-16 House vote; no signature reported in this or other results reviewed.",
+        "result": "partial",
+        "url": "https://www.stripes.com/veterans/2026-12-17/take-care-of-americas-veterans-bill-passes-23788072.html"
       }
     ]
   },
@@ -154,13 +149,49 @@
       "publisher": "House Veterans' Affairs Committee",
       "title": "Statement of Secretary Collins, House Veterans' Affairs hearing",
       "url": "https://docs.house.gov/meetings/VR/VR00/20260211/118948/HHRG-119-VR00-Wstate-CollinsD-20260211.pdf"
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "primary",
+      "publisher": "GovInfo",
+      "title": "H.R. 9237, Senate engrossed amendment (Major Richard Star Take Care of America's Veterans Act)",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9237eas/html/BILLS-119hr9237eas.htm"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "primary",
+      "publisher": "Clerk of the U.S. House of Representatives",
+      "title": "Roll Call 378, H.R. 9237, motion to suspend the rules and concur in the Senate amendment",
+      "url": "https://clerk.house.gov/evs/2026/roll378"
+    },
+    {
+      "date": "2026-05-18",
+      "kind": "primary",
+      "publisher": "Department of Veterans Affairs",
+      "title": "VA hospitals earn record-high quality ratings in 2026 CMS report",
+      "url": "https://news.va.gov/press-room/va-hospitals-earn-record-high-quality-ratings-in-2026-cms-report/"
     }
   ],
-  "stage": "not_started",
-  "status_summary": "No new VA public reporting requirement, dashboard or directive modeled on Medicare Accountable Care Organization standards was found since 2025-01-20. On 2025-06-02 the ranking members of the House and Senate veterans committees wrote that VA might reduce quality data sharing, including stopping submissions for hospital star ratings and cutting congressional quality briefings; the letter did not confirm any final VA decision. The Secretary's written testimony of 2026-02-11 did not address public reporting.",
-  "timeline": [],
+  "stage": "proposed",
+  "status_summary": "No VA public reporting requirement covering quality, safety, patient experience, timeliness and cost on standards like those of the Medicare Accountable Care Organization program was found. H.R. 9237, passed by the Senate on 2026-12-11 and by the House on 2026-12-16 and not reported signed as of 2026-12-25, would require narrower public postings: community care network sufficiency and waiver data, and availability and wait times for covered mental health residential treatment programs. On 2025-06-02 the ranking members of the House and Senate veterans committees wrote that VA might reduce quality data sharing, including stopping submissions for hospital star ratings; the letter did not confirm any final VA decision. VA reported on 2026-05-18 that 78 percent of its hospitals receiving a CMS Overall Hospital Quality Star Rating earned four or five stars in 2026. The Secretary's written testimony of 2026-02-11 did not address public reporting.",
+  "timeline": [
+    {
+      "date": "2026-12-11",
+      "event": "The Senate passed H.R. 9237 with an amendment that would require VA to publish community care network sufficiency information and waiver data at least annually (Sec. 609) and to post availability and wait-time data for covered mental health residential treatment programs at least monthly (new 38 U.S.C. 1793). It does not adopt Accountable Care Organization measures.",
+      "kind": "primary",
+      "source": "GovInfo (Senate engrossed amendment)",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9237eas/html/BILLS-119hr9237eas.htm"
+    },
+    {
+      "date": "2026-12-16",
+      "event": "The House agreed to the Senate amendment to H.R. 9237 by 372 to 51, completing congressional passage; presidential signature had not been reported as of 2026-12-25.",
+      "kind": "primary",
+      "source": "Clerk of the U.S. House of Representatives",
+      "url": "https://clerk.house.gov/evs/2026/roll378"
+    }
+  ],
   "title": "Require VHA to report publicly on quality, safety, timeliness and cost",
   "tracked": true,
-  "uncertainties": "No new VA public reporting requirement, dashboard or directive modeled on Medicare Accountable Care Organization standards was found since 2025-01-20. A minority letter of 2025-06-02 described possible reductions in VA quality data sharing that were not confirmed from a VA source. Federal Register searches found only CMS rules; a congress.gov and govinfo search returned earlier-Congress bills and a 119th Congress reintroduction was not ruled out; the VA news homepage showed nothing, and VA's existing access and quality pages were not evaluated for changes; one news search returned older items. The VA list in the reginfo.gov Unified Agenda (Agency Rule List - 2026, 62 rules) holds no reporting entry. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-28"
+  "uncertainties": "H.R. 9237 had passed both chambers, with no signature reported in news searches on 2026-12-25; as a passed but unsigned bill it supports proposed at most. Its postings cover only part of the timeliness element and community care network data, so progress is set at the low end (5). Only portions of the 698,000-character Senate amendment text were read (the opening section and roughly the last 300,000 characters); the middle portion was not. A search excerpt indicated that VA's Access to Care website described changes to its quality scorecards dated November 2025 and January 2026, but the copy read ended at October 2023, so those changes were not verified. The 2025-06-02 letter's concerns were not confirmed from a VA source. The VA list in the reginfo.gov Unified Agenda, read in the 2026-10-19 check, holds no reporting entry. The Senate amendment's table of contents also lists Sec. 610 on requirements relating to the quality of community care providers; its body was not read, so whether it adds any public posting is not verified.",
+  "updated_at": "2026-12-25"
 }
