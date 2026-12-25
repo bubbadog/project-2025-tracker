@@ -325,9 +325,14 @@ def main() -> int:
         lost = [f for f in o if f not in n]
         if lost:
             blocking.append(f"{k}: fields lost {lost}")
-        gone = [str(e.get("date")) for e in o.get("history") or [] if e not in (n.get("history") or [])]
+        kept, gone = list(n.get("history") or []), []
+        for e in o.get("history") or []:
+            if e in kept:
+                kept.remove(e)
+            else:
+                gone.append(str(e.get("date")))
         if gone:
-            blocking.append(f"{k}: committed history entries gone or reworded, put them back as they were: {', '.join(gone)}")
+            blocking.append(f"{k}: committed history entries gone or reworded, copy them back from data/items: {', '.join(gone)}")
         dropped = {f: len([e for e in o.get(f) or [] if e not in (n.get(f) or [])]) for f in ("sources", "timeline")}
         if any(dropped.values()):
             info.append(f"{k}: no longer lists " + ", ".join(f"{c} {f}" for f, c in dropped.items() if c) + " entries of the committed record")

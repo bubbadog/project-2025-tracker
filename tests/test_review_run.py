@@ -175,8 +175,12 @@ class Gate(unittest.TestCase):
 
     def test_a_committed_history_entry_that_is_gone_or_reworded_blocks(self):
         reworded = [self.old["history"][0], {"date": "2026-10-19", "note": "Systematic check redone."}, NOTE]
-        for history in ([NOTE], [self.old["history"][0], NOTE], reworded):
-            with self.subTest(len(history)):
+        twice = self.old["history"] + [self.old["history"][1]]
+        self.write(os.path.join(self.repo, "data", "items"), {**self.old, "history": twice})
+        self.new["history"] = twice + [NOTE]
+        self.assertEqual(self.run_gate()[0], 0)
+        for history in ([NOTE], [self.old["history"][0], NOTE], reworded, self.old["history"] + [NOTE]):
+            with self.subTest(history):
                 self.new["history"] = history
                 code, out = self.run_gate("--fix")
                 self.assertEqual(code, 1)
