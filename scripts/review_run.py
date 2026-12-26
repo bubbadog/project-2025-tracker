@@ -22,12 +22,11 @@ the review rules the maintainers use (see MAINTAINING.md):
       the run log's own change note for that record)
     - a no-action record whose earlier review.source_checks are missing: they document the
       systematic check its confidence rests on, so they are put back beside the new ones
-    - an est_completion.window outside the format: a span of years becomes its later year, a
-      reordered half or quarter is put in order, text that is open-ended or names no year
-      becomes "unknown", and the basis keeps the wording as entered
+    - an est_completion.window outside the format: a plain date or span becomes its (later) end
+      in the format, any other wording becomes "unknown", and the basis keeps what was entered
   INFORMATIONAL (printed, never affects the exit status):
-    - records, other than no-action ones, whose earlier source checks a new review replaced
-    - an earlier source check of a no-action record that a new reading of the same page replaced
+    - records, other than no-action ones, that no longer hold an earlier source check
+    - records on which a new reading of a page took the place of an earlier check of it
     - a confidence raised by a review that did not list the earlier checks
     - sources or timeline entries of the committed record that the new one drops or rewords
     - query URLs in red-team evidence or source checks with unencoded brackets
@@ -52,7 +51,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from urllib.parse import unquote_plus, urlparse
+from urllib.parse import quote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -118,57 +117,73 @@ def window_pattern() -> re.Pattern[str]:
         return re.compile(json.load(fh)["properties"]["est_completion"]["properties"]["window"]["pattern"])
 
 
+MONTHS = "jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?"
+DATE_FORMS = (  # the forms a window may be entered in; anything else is not guessed at
+    r"(?P<y>\d{4})[ -]?(?P<part>[qh][1-4])", r"(?P<part>[qh][1-4])[ -]?(?P<y>\d{4})",
+    r"(?P<y>\d{4})-(0[1-9]|1[0-2])", rf"((early|mid|late|{MONTHS})[ -])?(?P<y>\d{{4}})")
+
+
 def nearest_window(w: str, stage: str | None, allowed: re.Pattern[str]) -> str:
-    """The allowed window closest to what the run wrote. A span of years gives its later year;
-    text that is open-ended or names no year gives "unknown"."""
+    """The allowed window for what the run wrote: a plain date gives its year, with the quarter or
+    half if it has one, and a span gives its later end. Any other wording gives "unknown"."""
+    def one(text: str) -> tuple[int, int, str] | None:
+        m = next(filter(None, (re.fullmatch(form, text) for form in DATE_FORMS)), None)
+        if not m:
+            return None
+        part = (m.groupdict().get("part") or "").upper()
+        last_month = int(part[1]) * (3 if part[0] == "Q" else 6) if part else 12
+        return (int(m["y"]), last_month, f"{m['y']}-{part}" if part else m["y"])
+
     w = re.sub("[\u2010-\u2015\u2212]", "-", w).strip().rstrip(".").lower()
-    if allowed.match(w):
-        return w
     if stage == "completed":
-        return "done"
-    if w.startswith("unlikely"):
-        return "unlikely this term"
-    m = re.fullmatch(r"(\d{4})[ -]?([qh][1-4])", w)
-    if m:
-        return f"{m[1]}-{m[2].upper()}"
-    m = re.fullmatch(r"([qh][1-4])[ -]?(\d{4})", w)
-    if m:
-        return f"{m[2]}-{m[1].upper()}"
-    m = re.fullmatch(r"(\d\d)(\d\d)[-/](\d\d)", w)
-    if m and int(m[3]) > max(12, int(m[2])):  # 2027-28 is a span; 2027-12 is a month
-        return m[1] + m[3]
-    years = re.findall(r"\b20\d\d\b", w)
-    if not years or re.search(r"\b(later|after|beyond|least|earliest|earlier than|sooner than|not before|onwards?|since|from(?!.*\b(to|through|until)\b))\b|\+|http", w):
-        return "unknown"
-    return max(years)
+        found = "done"
+    elif w.startswith("unlikely"):
+        found = "unlikely this term"
+    elif m := re.fullmatch(r"(\d\d)(\d\d)[-/](\d\d)", w):  # 2027-28 is a span; 2027-12 is a month
+        found = m[1] + m[3] if int(m[3]) > max(12, int(m[2])) else m[1] + m[2]
+    elif single := one(w):
+        found = single[2]
+    else:
+        text = re.sub(r"^between (.+) and ", r"\1 to ", w).removeprefix("from ")
+        cuts = [(one(text[:m.start()]), one(text[m.end():])) for m in re.finditer(r" (?:to|through) | ?[-/] ?", text)]
+        found = next((end[2] for start, end in cuts if start and end and start[:2] <= end[:2]), "unknown")
+    return found if allowed.match(found) else "unknown"
 
 
 def source_checks(rec: dict) -> list:
     return (rec.get("review") or {}).get("source_checks") or []
 
 
-def lost_checks(old: dict, new: dict) -> list:
-    """Committed checks the new record no longer holds. A page read again replaces the older
-    reading, so a URL with as many checks as before has lost none; a URL with fewer has lost the
-    ones that are not there word for word (several searches can share one URL). A query URL may be
-    re-encoded, so URLs are compared decoded."""
-    def key(c: dict) -> str:
-        return unquote_plus(str(c.get("url") or ""))
-    before, after = (collections.Counter(map(key, source_checks(r))) for r in (old, new))
-    kept = {(key(c), c.get("note")) for c in source_checks(new)}
-    return [c for c in source_checks(old) if after[key(c)] < before[key(c)] and (key(c), c.get("note")) not in kept]
+def missing_checks(old: dict, new: dict) -> tuple[list, list]:
+    """Earlier checks the new record does not hold word for word, as (lost, reread). Checks are
+    counted, so one of two equal checks can be missing. On a page with at least as many new checks as
+    missing ones, the new readings took their place (reread); on any other page they are lost."""
+    def page(c: dict) -> str:  # encodes raw characters only, so two different addresses never look the same
+        return re.sub("%[0-9a-fA-F]{2}", lambda m: m[0].upper(), quote(str(c.get("url") or ""), safe="!#$%&'()*+,/:;=?@~"))
+
+    def text(c: dict) -> str:
+        return json.dumps({**c, "url": page(c)}, sort_keys=True)
+    left = collections.Counter(map(text, source_checks(new)))
+    missing = []
+    for c in source_checks(old):
+        if left[text(c)]:
+            left[text(c)] -= 1
+        else:
+            missing.append(c)
+    added = collections.Counter(page(json.loads(t)) for t in left.elements())
+    gone = collections.Counter(map(page, missing))
+    lost = [c for c in missing if added[page(c)] < gone[page(c)]]
+    return lost, [c for c in missing if c not in lost]
 
 
-def repair(old: dict | None, new: dict, allowed: re.Pattern[str]) -> list[tuple[str, str]]:
+def repair(new: dict, lost: list, allowed: re.Pattern[str]) -> list[tuple[str, str]]:
     """Apply the mechanical repairs to new; return (finding, history note) for each."""
     done = []
-    if old and old.get("stage") == new.get("stage") == "not_started":
-        lost = lost_checks(old, new)
-        if lost:
-            new["review"] = {**(new.get("review") or {}), "source_checks": lost + source_checks(new)}
-            done.append((f"{len(lost)} earlier source checks missing from a no-action record",
-                         f"{len(lost)} earlier source checks from the documented systematic check, missing from "
-                         "the new review, were put back."))
+    if lost:
+        new["review"] = {**(new.get("review") or {}), "source_checks": lost + source_checks(new)}
+        done.append((f"{len(lost)} earlier source checks missing from a no-action record",
+                     f"{len(lost)} earlier source checks from the documented systematic check, missing from "
+                     "the new review, were put back."))
     est = new.get("est_completion")
     if isinstance(est, dict) and isinstance(est.get("window"), str) and isinstance(est.get("basis"), str) \
             and est["basis"].strip() and not allowed.match(est["window"]):
@@ -212,10 +227,8 @@ def staged_problems(items: dict, runs: dict, meta: dict, words: list[str]) -> li
 
 
 def write_json(path: str, doc: dict) -> None:
-    """Write beside the file, then replace it, so an interrupted write never leaves half a file."""
-    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+    with open(path, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=2, sort_keys=True)
-    os.replace(path + ".tmp", path)
 
 
 def main() -> int:
@@ -251,6 +264,7 @@ def main() -> int:
 
     allowed_window = window_pattern()
     replaced: list[str] = []
+    reread: list[str] = []
     repaired: set[str] = set()
 
     def check(k: str, n: dict) -> None:
@@ -259,7 +273,9 @@ def main() -> int:
         has_note = any(h.get("date") == args.date and not str(h.get("note")).startswith(REPAIR_NOTE)
                        for h in n.get("history") or [] if isinstance(h, dict))
         # Everything below judges the repaired record, so one pass shows what is left after --fix.
-        repairs = repair(o, n, allowed_window)
+        lost_checks, reread_checks = missing_checks(o, n) if o else ([], [])
+        no_action = bool(o) and o.get("stage") == n.get("stage") == "not_started"
+        repairs = repair(n, lost_checks if no_action else [], allowed_window)
         if repairs and args.fix:
             n.setdefault("history", []).extend(
                 {"date": args.date, "note": f"{REPAIR_NOTE}{note} The repair changes neither stage nor confidence."}
@@ -269,14 +285,12 @@ def main() -> int:
             fixed += [f"{k}: {what}" for what, _ in repairs]
         else:
             fixable += [f"{k}: {what}" for what, _ in repairs]
-        if o and lost_checks(o, n):
+        if lost_checks and not no_action:
             replaced.append(f"{k} ({n.get('stage')})")
-        elif o and repairs and (n.get("confidence") or 0) > (o.get("confidence") or 0) and n.get("stage") == "not_started":
+        if reread_checks:
+            reread.append(f"{k} ({len(reread_checks)})")
+        if lost_checks and no_action and (n.get("confidence") or 0) > (o.get("confidence") or 0):
             info.append(f"{k}: confidence {o.get('confidence')} -> {n.get('confidence')} in a review that did not list the earlier checks")
-        if o and n.get("stage") == "not_started":
-            reread = [c.get("url") for c in source_checks(o) if c not in source_checks(n)]
-            if reread:
-                info.append(f"{k}: {len(reread)} earlier source checks replaced by a new reading of the same page: {', '.join(map(str, reread))}")
         pub = public_text(n)
         for d in DASHES:
             if d in pub:
@@ -346,16 +360,19 @@ def main() -> int:
             label_moves.append((k, o.get("confidence_label"), n.get("confidence_label"), o.get("confidence"), n.get("confidence")))
         substantive = diff - MINOR - {"significance"}
         if substantive and not has_note:
-            if args.fix:
-                note = run_notes.get(k) or "Checked by the daily run with no new action found; public fields updated."
-                note = note.replace("Watch item: ", "Watch item check: ").rstrip(".") + ". No change of stage or confidence." if o.get("stage") == n.get("stage") else note
-                if any(d in note for d in DASHES) or "http" in note:
-                    blocking.append(f"{k}: cannot compose a history note from the run log (dash or URL)")
-                else:
-                    n.setdefault("history", []).append({"date": args.date, "note": note})
-                    n["updated_at"] = args.date
-                    repaired.add(k)
-                    fixed.append(f"{k}: history note added from the run log")
+            note = run_notes.get(k) or f"Fields updated without a note in the run log: {', '.join(sorted(substantive))}."
+            note = note.replace("Watch item: ", "Watch item check: ")
+            if all(o.get(f) == n.get(f) for f in ("stage", "progress", "confidence")):
+                note = note.rstrip(".") + ". No change of stage or confidence."
+            if any(d in note for d in DASHES) or "http" in note:
+                blocking.append(f"{k}: cannot compose a history note from the run log (dash or URL)")
+            elif any(h.get("note") == note for h in kept):
+                pass  # an earlier --fix, perhaps run on another day, already added it
+            elif args.fix:
+                n.setdefault("history", []).append({"date": args.date, "note": note})
+                n["updated_at"] = args.date
+                repaired.add(k)
+                fixed.append(f"{k}: history note added from the run log")
             else:
                 fixable.append(f"{k}: changed fields {sorted(substantive)} without a history note dated {args.date}")
 
@@ -384,12 +401,19 @@ def main() -> int:
             info.append(f"runs/{rid}: changed records not listed in changes: {sorted(missing)}")
 
     if replaced:
-        info.append(f"earlier source checks replaced by a new review on {len(replaced)} records: {', '.join(replaced)}")
+        info.append(f"earlier source checks no longer listed on {len(replaced)} records: {', '.join(replaced)}")
+    if reread:
+        info.append(f"earlier source checks replaced by a new reading of the same page on {len(reread)} records: {', '.join(reread)}")
 
     if blocking:
         fixable, fixed = fixable + fixed, []
-    for k in repaired if fixed else ():
-        write_json(os.path.join(args.dump, "items", f"{k}.json"), new_items[k])
+    # Every file is written in full beside its original before the first one is replaced. A run stopped
+    # between two replacements leaves whole files, and the next --fix finishes the rest.
+    paths = {k: os.path.join(args.dump, "items", f"{k}.json") for k in (sorted(repaired) if fixed else ())}
+    for k, path in paths.items():
+        write_json(path + ".tmp", new_items[k])
+    for path in paths.values():
+        os.replace(path + ".tmp", path)
 
     report = {
         "date": args.date, "records_in_dump": len(new_items), "changed": changed,

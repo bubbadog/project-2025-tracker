@@ -117,7 +117,39 @@ class Gate(unittest.TestCase):
         checks(self.new)[0]["url"] = API.replace("[", "%5B").replace("]", "%5D")
         code, out = self.run_gate()
         self.assertEqual(code, 0, out)
-        self.assertIn("c01-01: 2 earlier source checks replaced by a new reading of the same page: " + API, out)
+        self.assertIn("replaced by a new reading of the same page on 1 records: c01-01 (1)", out)
+
+    def test_every_check_is_counted_word_for_word(self):
+        url = "https://www.example.gov/1"
+        for name, extra in {"equal": {"result": "supports", "note": "Check 1, nothing found."},
+                            "other result": {"result": "partial", "note": "Check 1, nothing found."}}.items():
+            with self.subTest(name):
+                old = copy.deepcopy(self.old)
+                checks(old).append({"url": url, **extra})
+                self.write(os.path.join(self.repo, "data", "items"), old)
+                self.new = copy.deepcopy(self.old)
+                self.new["history"].append(NOTE)
+                self.assertCountEqual(checks(self.fixed()), checks(old))
+
+    def test_fewer_new_readings_than_missing_checks_put_the_earlier_ones_back(self):
+        fresh = {"url": "https://www.example.gov/1", "result": "supports", "note": "Read again today."}
+        self.new["review"]["source_checks"] = [c for c in checks(self.old) if c["url"] != fresh["url"]] + [fresh]
+        self.assertCountEqual(checks(self.fixed()), checks(self.old) + [fresh])
+
+    def test_two_addresses_that_only_look_alike_are_told_apart(self):
+        for stage, message in (("not_started", "FIXABLE c01-01: 1 earlier source checks missing"),
+                               ("proposed", "earlier source checks no longer listed on 1 records: c01-01 (proposed)")):
+            with self.subTest(stage):
+                old, new = copy.deepcopy(self.old), copy.deepcopy(self.new)
+                for rec, last in ((old, "A+B"), (new, "A%20B")):
+                    checks(rec)[4]["url"] = "https://www.example.gov/" + last
+                    if stage == "proposed":
+                        rec.update(stage=stage, progress=5, timeline=[{"date": "2026-12-01", "event": "Proposed.", "kind": "primary",
+                                                                       "source": "Example Agency", "url": "https://www.example.gov/1"}])
+                        self.state(self.repo + "/data", 2, not_started=1, proposed=1)
+                self.write(os.path.join(self.repo, "data", "items"), old)
+                self.write(os.path.join(self.dump, "items"), new)
+                self.assertIn(message, self.gate()[1])
 
     def test_checks_restated_after_a_stage_change_are_left_alone(self):
         self.new.update(stage="proposed", progress=5, timeline=[
@@ -126,7 +158,7 @@ class Gate(unittest.TestCase):
         self.state(self.dump, 2, not_started=1, proposed=1)
         code, out = self.run_gate()
         self.assertEqual(code, 0, out)
-        self.assertIn("replaced by a new review on 1 records: c01-01 (proposed)", out)
+        self.assertIn("no longer listed on 1 records: c01-01 (proposed)", out)
 
     def test_a_confidence_raised_without_the_earlier_checks_is_reported(self):
         self.new["confidence"] = 70
@@ -134,11 +166,14 @@ class Gate(unittest.TestCase):
         self.assertIn("c01-01: confidence 64 -> 70", self.run_gate("--fix")[1])
 
     def test_window_repairs(self):
-        for bad, good in {"2027-2028": "2028", "2027\u20132029": "2029", "2027/2028": "2028", "2027-28": "2028", "H1 2028": "2028-H1",
-                          "2028 q3": "2028-Q3", "2027-Q3 to 2028-Q1": "2028", "December 2027": "2027", "2027-12": "2027",
-                          "2027 or later": "unknown", "no earlier than 2028": "unknown", "2027+": "unknown",
-                          "since 2025": "unknown", "from 2027 on": "unknown", "from 2027 to 2028": "2028", "someday": "unknown", "Unknown": "unknown", "": "unknown",
-                          "unlikely": "unlikely this term", "2028 per https://www.example.gov/a": "unknown"}.items():
+        for bad, good in {
+                "2027-2028": "2028", "2027\u20132029": "2029", "2027/2028": "2028", "2027-28": "2028", "2100-2101": "2101", "from 2027 to 2028": "2028",
+                "between 2027 and 2028": "2028", "2027-Q3 to 2028-Q1": "2028-Q1", "2027-Q3\u20132028-Q1": "2028-Q1", "H2 2027 - H1 2028": "2028-H1",
+                "H1 2028": "2028-H1", "2028 q3": "2028-Q3", "December 2027": "2027", "late 2027": "2027", "2027-12": "2027", "unlikely": "unlikely this term",
+                "2028-2027": "unknown", "2028-Q3 to 2028-Q1": "unknown", "before 2028": "unknown", "by 2028": "unknown", "not in 2028": "unknown",
+                "2027 or later": "unknown", "no earlier than 2028": "unknown", "2027+": "unknown", "since 2025": "unknown", "from 2027 on": "unknown",
+                "2027 or 2031": "unknown", "FY2028": "unknown", "someday": "unknown", "Unknown": "unknown", "": "unknown",
+                "2028 per https://www.example.gov/a": "unknown"}.items():
             with self.subTest(bad):
                 self.new["est_completion"]["window"] = bad
                 est = self.fixed()["est_completion"]
@@ -259,7 +294,49 @@ class Gate(unittest.TestCase):
         checks(self.new).pop()
         self.write(os.path.join(self.dump, "runs"), {"id": DATE + "-daily", "date": DATE, "kind": "daily", "changes": [
             {"id": "c01-01", "note": "See https://www.example.gov/1"}]})
-        self.assertEqual([self.run_gate("--fix")[0], self.gate("--fix")[0], self.gate()[0]][:2], [1, 1])
+        self.assertEqual([self.run_gate("--fix")[0], self.gate("--fix")[0], self.gate()[0]], [1, 1, 1])
+
+    def test_a_composed_note_says_only_what_is_known(self):
+        self.new["history"].pop()
+        self.new.update(uncertainties="Checked again.", confidence=60)
+        self.assertEqual(self.fixed()["history"][-1]["note"],
+                         "Fields updated without a note in the run log: confidence, uncertainties.")
+
+    def test_fix_run_again_adds_nothing_even_on_a_later_day(self):
+        self.new["history"].pop()
+        self.new["uncertainties"] = "Checked again."
+        self.new["est_completion"]["window"] = "2027-2028"
+        checks(self.new).pop()
+        self.fixed()
+        before = self.items_on_disk()
+        for date in (DATE, "2026-12-26"):
+            code, out = self.gate("--fix", "--date", date)
+            self.assertEqual(code, 0, out)
+            self.assertEqual(self.items_on_disk(), before)
+
+    def test_fix_finishes_a_dump_that_was_partly_written(self):
+        for i, other in (("c01-01", "c01-02"), ("c01-02", "c01-01")):
+            rec = record(i, other)
+            rec["history"].append(NOTE)
+            checks(rec).pop()
+            self.write(os.path.join(self.dump, "items"), rec)
+        damaged = self.items_on_disk()
+        self.assertEqual(self.gate("--fix")[0], 0)
+        repaired = self.items_on_disk()
+        with open(os.path.join(self.dump, "items", "c01-02.json"), "w", encoding="utf-8") as fh:
+            fh.write(damaged["c01-02.json"])
+        self.assertEqual([self.gate()[0], self.gate("--fix")[0]], [2, 0])
+        self.assertEqual(self.items_on_disk(), repaired)
+
+    def test_a_new_record_passes_with_matching_counts(self):
+        new = record("c01-03", "c01-01")
+        new["related_ids"] = []
+        new["review"]["reviewed_at"] = DATE
+        self.write(os.path.join(self.dump, "items"), new)
+        self.assertEqual(self.gate()[0], 1)
+        self.state(self.dump, 3)
+        code, out = self.gate()
+        self.assertEqual(code, 0, out)
 
     def test_a_malformed_record_does_not_hide_the_others(self):
         for field, value in (("review", []), ("sources", ["x"]), ("timeline", ["x"]), ("history", "x")):
