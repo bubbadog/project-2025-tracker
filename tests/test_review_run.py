@@ -221,11 +221,23 @@ class Gate(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn("history entries gone or reworded", out)
 
+    def test_committed_history_keeps_its_order(self):
+        first, second = self.old["history"]
+        for history in ([second, first, NOTE], [first, NOTE, second]):
+            with self.subTest(history):
+                self.new["history"] = history
+                code, out = self.run_gate("--fix")
+                self.assertEqual(code, 1)
+                self.assertIn("c01-01: committed history is in another order", out)
+
     def test_a_dropped_source_is_reported(self):
-        del self.new["sources"][0]
-        code, out = self.run_gate()
-        self.assertEqual(code, 0, out)
-        self.assertIn("no longer lists 1 sources", out)
+        for old in (self.old["sources"], self.old["sources"] + self.old["sources"][:1]):
+            with self.subTest(len(old)):
+                self.write(os.path.join(self.repo, "data", "items"), {**self.old, "sources": old})
+                self.new["sources"] = old[1:]
+                code, out = self.run_gate()
+                self.assertEqual(code, 0, out)
+                self.assertIn("no longer lists 1 sources", out)
 
     def test_wrong_counts_in_meta_block(self):
         self.state(self.dump, 7)
@@ -241,6 +253,51 @@ class Gate(unittest.TestCase):
                 code, out = self.run_gate()
                 self.assertEqual(code, 1)
                 self.assertIn(message, out)
+
+    def test_a_malformed_document_is_named_and_does_not_hide_the_rest(self):
+        self.new["confidence"] = 75
+        for kind, doc, message in (("runs", [], "runs/x: not a JSON object"), ("meta", "x", "meta/x: not a JSON object"),
+                                   ("items", None, "items/x: not a JSON object"),
+                                   ("runs", {"id": "x", "date": DATE, "changes": ["c01-01", None]}, "runs/x: changes must be a list"),
+                                   ("runs", {"id": "x", "date": DATE, "changes": "c01-01"}, "runs/x: changes must be a list")):
+            with self.subTest(message):
+                path = os.path.join(self.dump, kind, "x.json")
+                with open(path, "w", encoding="utf-8") as fh:
+                    json.dump(doc, fh)
+                code, out = self.run_gate("--fix")
+                os.remove(path)
+                self.assertEqual(code, 1)
+                self.assertIn(message, out)
+                self.assertIn("c01-01", out)
+
+    def test_the_note_of_the_latest_run_is_used(self):
+        self.new["history"].pop()
+        self.new["uncertainties"] = "Checked again."
+        for name, date, note in (("a", DATE, "Second look."), ("b", "2026-12-24", "First look."), ("c", DATE, "")):
+            self.write(os.path.join(self.dump, "runs"), {"id": name, "date": date, "changes": [{"id": "c01-01", "note": note}]})
+        self.assertEqual(self.fixed()["history"][-1]["note"], "Second look. No change of stage or confidence.")
+
+    def test_an_identifier_in_a_run_log_is_found_in_any_case(self):
+        self.new["uncertainties"] = "Checked again."
+        self.write(os.path.join(self.dump, "items"), self.new)
+        for note, hit in (("Seen by EXAMPLENAME.", True), ("Seen by examplenames.", False)):
+            with self.subTest(note):
+                self.write(os.path.join(self.dump, "runs"), {"id": "x", "date": DATE, "changes": [{"id": "c01-01", "note": note}]})
+                code, out = self.gate(TRACKER_FORBIDDEN_WORDS="Examplename")
+                self.assertEqual((code, "BLOCKING runs/x: personal identifier\n" in out), (int(hit), hit), out)
+
+    def test_an_import_that_skips_a_file_and_stops_reports_both(self):
+        self.write(os.path.join(self.dump, "items"), self.new)
+        os.rename(os.path.join(self.dump, "items", "c01-01.json"), os.path.join(self.dump, "items", "c01-09.json"))
+        importer = os.path.join(self.repo, "scripts", "import_dump.py")
+        with open(importer, encoding="utf-8") as fh:
+            text = fh.read()
+        with open(importer, "w", encoding="utf-8") as fh:
+            fh.write(text.replace('    meta = load_dir(', '    raise ValueError("stopped here")\n    meta = load_dir(', 1))
+        code, out = self.gate()
+        self.assertEqual(code, 1)
+        self.assertIn("items/c01-09: id field is 'c01-01'; skipped", out)
+        self.assertIn("ValueError: stopped here", out)
 
     def test_a_file_the_import_would_skip_blocks(self):
         self.write(os.path.join(self.dump, "items"), self.new)

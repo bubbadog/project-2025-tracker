@@ -15,7 +15,8 @@ the review rules the maintainers use (see MAINTAINING.md):
     - a model or tool name in public text (review.model is provenance and is allowed)
     - anything import_dump.py skips or validate.py --strict rejects once the dump, with its
       repairs, is imported into a temporary copy of data/ (records, meta and run logs)
-    - a history entry of the committed record that is gone or reworded: history is append-only
+    - committed history that is gone, reworded or in another order: history is append-only
+    - a file or a run-log change that is not a JSON object
   FIXABLE (exit 2 without --fix; fixed in place with --fix, then exit 0; while anything is
   blocking, --fix writes nothing, so a blocked dump stays as it was exported):
     - a changed record with no history note dated the run day (a note is composed from
@@ -87,7 +88,7 @@ COPY_RE = re.compile(r"copy hosted|copy posted|hosted copy|copy of|\(copy|filed 
 
 def load_dir(path: str) -> dict[str, dict]:
     out = {}
-    for f in glob.glob(os.path.join(path, "*.json")):
+    for f in sorted(glob.glob(os.path.join(path, "*.json"))):
         with open(f, encoding="utf-8") as fh:
             out[os.path.basename(f)[:-5]] = json.load(fh)
     return out
@@ -102,6 +103,22 @@ def forbidden_words() -> list[str]:
         with open(priv, encoding="utf-8") as fh:
             words += [l.strip() for l in fh if l.strip() and not l.startswith("#")]
     return words
+
+
+def names_identifier(words: list[str], text: str) -> bool:
+    """The matcher validate.py uses: whole words, any case ("adjusting" is not a hit)."""
+    return bool(words and re.search(r"\b(" + "|".join(re.escape(w) for w in words) + r")\b", text, re.I))
+
+
+def without(entries: list, found: list) -> list:
+    """The entries that found does not hold, counted: of two equal entries, one can be missing."""
+    left, out = list(found), []
+    for e in entries:
+        if e in left:
+            left.remove(e)
+        else:
+            out.append(e)
+    return out
 
 
 def public_text(rec: dict) -> str:
@@ -218,7 +235,9 @@ def staged_problems(items: dict, runs: dict, meta: dict, words: list[str]) -> li
         done = script("import_dump.py", os.path.join(tmp, "dump"))
         problems = [f"{line} (import_dump.py)" for line in done.stderr.splitlines()]
         if done.returncode:
-            return problems[-1:] or ["the dump could not be imported (import_dump.py)"]
+            # What was skipped, and the line that says why it stopped; not the traceback between them.
+            return [line for line in problems[:-1] if "; skipped" in line] + (
+                problems[-1:] or ["the dump could not be imported (import_dump.py)"])
         done = script("validate.py", "--strict")
         found = [line.split(" ", 1)[1] for line in done.stdout.splitlines() if line.startswith(("ERROR ", "WARN "))]
         if done.returncode and not found:
@@ -248,12 +267,21 @@ def main() -> int:
         if os.path.exists(p):
             with open(p, encoding="utf-8") as fh:
                 old_items[k] = json.load(fh)
-    run_notes: dict[str, str] = {}
-    for r in runs.values():
-        for c in r.get("changes") or []:
-            run_notes.setdefault(c.get("id", ""), c.get("note", ""))
-
     blocking: list[str] = []
+    for kind, docs in (("items", new_items), ("runs", runs), ("meta", meta)):
+        for k in [k for k, doc in docs.items() if not isinstance(doc, dict)]:
+            blocking.append(f"{kind}/{k}: not a JSON object, nothing in it was checked")
+            del docs[k]
+    changes: dict[str, list[dict]] = {}
+    for rid, r in runs.items():
+        entries = r.get("changes") or []
+        changes[rid] = [c for c in entries if isinstance(c, dict)] if isinstance(entries, list) else []
+        if not isinstance(entries, list) or len(changes[rid]) != len(entries):
+            blocking.append(f"runs/{rid}: changes must be a list of objects")
+    run_notes: dict[str, str] = {}  # when two run logs note the same record, the later run's note counts
+    for rid in sorted(runs, key=lambda rid: (str(runs[rid].get("date")), rid)):
+        run_notes.update({str(c.get("id")): str(c["note"]) for c in changes[rid] if c.get("note")})
+
     fixable: list[str] = []
     info: list[str] = []
     fixed: list[str] = []
@@ -296,8 +324,7 @@ def main() -> int:
             if d in pub:
                 blocking.append(f"{k}: dash in public text")
                 break
-        if words and re.search(r"\b(" + "|".join(re.escape(w.lower()) for w in words) + r")\b", pub, re.I):
-            # same matcher as validate.py: whole words, any case ("adjusting" is not a hit)
+        if names_identifier(words, pub):
             blocking.append(f"{k}: personal identifier in public text")
         m = METHOD_RE.search(pub)
         if m:
@@ -339,15 +366,14 @@ def main() -> int:
         lost = [f for f in o if f not in n]
         if lost:
             blocking.append(f"{k}: fields lost {lost}")
-        kept, gone = list(n.get("history") or []), []
-        for e in o.get("history") or []:
-            if e in kept:
-                kept.remove(e)
-            else:
-                gone.append(str(e.get("date")))
+        past, history = o.get("history") or [], n.get("history") or []
+        gone = without(past, history)
         if gone:
-            blocking.append(f"{k}: committed history entries gone or reworded, copy them back from data/items: {', '.join(gone)}")
-        dropped = {f: len([e for e in o.get(f) or [] if e not in (n.get(f) or [])]) for f in ("sources", "timeline")}
+            blocking.append(f"{k}: committed history entries gone or reworded, copy them back from data/items: "
+                            + ", ".join(str(e.get("date")) for e in gone))
+        elif history[:len(past)] != past:
+            blocking.append(f"{k}: committed history is in another order, put it back as in data/items with new entries after it")
+        dropped = {f: len(without(o.get(f) or [], n.get(f) or [])) for f in ("sources", "timeline")}
         if any(dropped.values()):
             info.append(f"{k}: no longer lists " + ", ".join(f"{c} {f}" for f, c in dropped.items() if c) + " entries of the committed record")
         diff = {f for f in set(o) | set(n) if o.get(f) != n.get(f)}
@@ -366,7 +392,7 @@ def main() -> int:
                 note = note.rstrip(".") + ". No change of stage or confidence."
             if any(d in note for d in DASHES) or "http" in note:
                 blocking.append(f"{k}: cannot compose a history note from the run log (dash or URL)")
-            elif any(h.get("note") == note for h in kept):
+            elif any(h.get("note") == note for h in without(history, past)):
                 pass  # an earlier --fix, perhaps run on another day, already added it
             elif args.fix:
                 n.setdefault("history", []).append({"date": args.date, "note": note})
@@ -388,13 +414,12 @@ def main() -> int:
         rtext = json.dumps(r, ensure_ascii=False)
         if any(d in rtext for d in DASHES):
             blocking.append(f"runs/{rid}: dash")
-        for w in words:
-            if w and w in rtext:
-                blocking.append(f"runs/{rid}: personal identifier")
+        if names_identifier(words, rtext):
+            blocking.append(f"runs/{rid}: personal identifier")
         for w in MODEL_WORDS:
             if re.search(r"\b" + re.escape(w.strip()) + r"\b", rtext):
                 blocking.append(f"runs/{rid}: model or tool name in the run log")
-        listed = {c.get("id") for c in r.get("changes") or []}
+        listed = {str(c.get("id")) for c in changes[rid]}
         missing = [k for k, n in new_items.items() if k in old_items and k not in listed
                    and (set(old_items[k]) | set(n)) and any(old_items[k].get(f) != n.get(f) for f in set(old_items[k]) | set(n) if f not in MINOR | {"significance", "uncertainties"})]
         if missing and r.get("kind") == "daily":
