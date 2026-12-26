@@ -166,18 +166,12 @@ class Gate(unittest.TestCase):
         self.assertIn("c01-01: confidence 64 -> 70", self.run_gate("--fix")[1])
 
     def test_window_repairs(self):
-        for bad, good in {
-                "2027-2028": "2028", "2027\u20132029": "2029", "2027/2028": "2028", "2027-28": "2028", "2100-2101": "2101", "from 2027 to 2028": "2028",
-                "between 2027 and 2028": "2028", "2027-Q3 to 2028-Q1": "2028-Q1", "2027-Q3\u20132028-Q1": "2028-Q1", "H2 2027 - H1 2028": "2028-H1",
-                "H1 2028": "2028-H1", "2028 q3": "2028-Q3", "December 2027": "2027", "late 2027": "2027", "2027-12": "2027", "unlikely": "unlikely this term",
-                "2028-2027": "unknown", "2028-Q3 to 2028-Q1": "unknown", "before 2028": "unknown", "by 2028": "unknown", "not in 2028": "unknown",
-                "2027 or later": "unknown", "no earlier than 2028": "unknown", "2027+": "unknown", "since 2025": "unknown", "from 2027 on": "unknown",
-                "2027 or 2031": "unknown", "FY2028": "unknown", "someday": "unknown", "Unknown": "unknown", "": "unknown",
-                "2028 per https://www.example.gov/a": "unknown"}.items():
+        for bad in ("2027-2028", "2027\u20132029", "Q1 2028", "late 2027", "2027-12", "before 2028", "unlikely before 2030", "Unknown", "",
+                    "2028 per https://www.example.gov/a"):
             with self.subTest(bad):
                 self.new["est_completion"]["window"] = bad
                 est = self.fixed()["est_completion"]
-                self.assertEqual(est["window"], good)
+                self.assertEqual(est["window"], "unknown")
                 self.assertTrue(est["basis"].startswith("Inference: no date is set. (Window entered as: "), est["basis"])
 
     def test_window_of_a_completed_record_is_done(self):

@@ -23,8 +23,8 @@ the review rules the maintainers use (see MAINTAINING.md):
       the run log's own change note for that record)
     - a no-action record whose earlier review.source_checks are missing: they document the
       systematic check its confidence rests on, so they are put back beside the new ones
-    - an est_completion.window outside the format: a plain date or span becomes its (later) end
-      in the format, any other wording becomes "unknown", and the basis keeps what was entered
+    - an est_completion.window outside the format becomes "unknown" ("done" on a completed
+      record), and the basis keeps what was entered
   INFORMATIONAL (printed, never affects the exit status):
     - records, other than no-action ones, that no longer hold an earlier source check
     - records on which a new reading of a page took the place of an earlier check of it
@@ -134,39 +134,6 @@ def window_pattern() -> re.Pattern[str]:
         return re.compile(json.load(fh)["properties"]["est_completion"]["properties"]["window"]["pattern"])
 
 
-MONTHS = "jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?"
-DATE_FORMS = (  # the forms a window may be entered in; anything else is not guessed at
-    r"(?P<y>\d{4})[ -]?(?P<part>[qh][1-4])", r"(?P<part>[qh][1-4])[ -]?(?P<y>\d{4})",
-    r"(?P<y>\d{4})-(0[1-9]|1[0-2])", rf"((early|mid|late|{MONTHS})[ -])?(?P<y>\d{{4}})")
-
-
-def nearest_window(w: str, stage: str | None, allowed: re.Pattern[str]) -> str:
-    """The allowed window for what the run wrote: a plain date gives its year, with the quarter or
-    half if it has one, and a span gives its later end. Any other wording gives "unknown"."""
-    def one(text: str) -> tuple[int, int, str] | None:
-        m = next(filter(None, (re.fullmatch(form, text) for form in DATE_FORMS)), None)
-        if not m:
-            return None
-        part = (m.groupdict().get("part") or "").upper()
-        last_month = int(part[1]) * (3 if part[0] == "Q" else 6) if part else 12
-        return (int(m["y"]), last_month, f"{m['y']}-{part}" if part else m["y"])
-
-    w = re.sub("[\u2010-\u2015\u2212]", "-", w).strip().rstrip(".").lower()
-    if stage == "completed":
-        found = "done"
-    elif w.startswith("unlikely"):
-        found = "unlikely this term"
-    elif m := re.fullmatch(r"(\d\d)(\d\d)[-/](\d\d)", w):  # 2027-28 is a span; 2027-12 is a month
-        found = m[1] + m[3] if int(m[3]) > max(12, int(m[2])) else m[1] + m[2]
-    elif single := one(w):
-        found = single[2]
-    else:
-        text = re.sub(r"^between (.+) and ", r"\1 to ", w).removeprefix("from ")
-        cuts = [(one(text[:m.start()]), one(text[m.end():])) for m in re.finditer(r" (?:to|through) | ?[-/] ?", text)]
-        found = next((end[2] for start, end in cuts if start and end and start[:2] <= end[:2]), "unknown")
-    return found if allowed.match(found) else "unknown"
-
-
 def source_checks(rec: dict) -> list:
     return (rec.get("review") or {}).get("source_checks") or []
 
@@ -206,9 +173,9 @@ def repair(new: dict, lost: list, allowed: re.Pattern[str]) -> list[tuple[str, s
             and est["basis"].strip() and not allowed.match(est["window"]):
         entered = re.sub("[\u2013\u2014]", " to ", est["window"]).strip()
         entered = "text with a link" if "http" in entered else entered or "blank"
-        window = nearest_window(est["window"], new.get("stage"), allowed)
+        window = "done" if new.get("stage") == "completed" else "unknown"  # what was meant is never guessed
         new["est_completion"] = {**est, "window": window, "basis": f"{est['basis']} (Window entered as: {entered}.)"}
-        done.append((f"est_completion.window '{entered}' is outside the format, nearest is '{window}'",
+        done.append((f"est_completion.window '{entered}' is outside the format, set to '{window}'",
                      f"the estimated completion window was put in the record's format, {window} (entered as: {entered})."))
     return done
 
