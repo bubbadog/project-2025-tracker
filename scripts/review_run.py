@@ -16,7 +16,7 @@ the review rules the maintainers use (see MAINTAINING.md):
     - anything import_dump.py skips or validate.py --strict rejects once the dump, with its
       repairs, is imported into a temporary copy of data/ (records, meta and run logs)
     - committed history that is gone, reworded or in another order: history is append-only
-    - a file or a run-log change that is not a JSON object
+    - a record, run log or run-log change that is not a JSON object
   FIXABLE (exit 2 without --fix; fixed in place with --fix, then exit 0; while anything is
   blocking, --fix writes nothing, so a blocked dump stays as it was exported):
     - a changed record with no history note dated the run day (a note is composed from
@@ -268,7 +268,7 @@ def main() -> int:
             with open(p, encoding="utf-8") as fh:
                 old_items[k] = json.load(fh)
     blocking: list[str] = []
-    for kind, docs in (("items", new_items), ("runs", runs), ("meta", meta)):
+    for kind, docs in (("items", new_items), ("runs", runs)):  # meta/chapters is a list
         for k in [k for k, doc in docs.items() if not isinstance(doc, dict)]:
             blocking.append(f"{kind}/{k}: not a JSON object, nothing in it was checked")
             del docs[k]

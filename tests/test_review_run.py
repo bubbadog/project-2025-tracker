@@ -256,7 +256,7 @@ class Gate(unittest.TestCase):
 
     def test_a_malformed_document_is_named_and_does_not_hide_the_rest(self):
         self.new["confidence"] = 75
-        for kind, doc, message in (("runs", [], "runs/x: not a JSON object"), ("meta", "x", "meta/x: not a JSON object"),
+        for kind, doc, message in (("runs", [], "runs/x: not a JSON object"),
                                    ("items", None, "items/x: not a JSON object"),
                                    ("runs", {"id": "x", "date": DATE, "changes": ["c01-01", None]}, "runs/x: changes must be a list"),
                                    ("runs", {"id": "x", "date": DATE, "changes": "c01-01"}, "runs/x: changes must be a list")):
@@ -269,6 +269,12 @@ class Gate(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn(message, out)
                 self.assertIn("c01-01", out)
+
+    def test_a_list_of_chapters_passes(self):
+        with open(os.path.join(self.dump, "meta", "chapters.json"), "w", encoding="utf-8") as fh:
+            json.dump([{"id": "01", "title": "Example"}], fh)
+        code, out = self.run_gate()
+        self.assertEqual(code, 0, out)
 
     def test_the_note_of_the_latest_run_is_used(self):
         self.new["history"].pop()
