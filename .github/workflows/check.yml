@@ -63,6 +63,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install jsonschema==4.23.0
+      - name: Test the review gate
+        run: python3 -m unittest discover -s tests
       - name: Validate every record and meta document
         # TRACKER_FORBIDDEN_WORDS is a repository secret: the private list of
         # identifiers that must never appear in public data. GitHub masks it in
