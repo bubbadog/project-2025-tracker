@@ -5,9 +5,9 @@
     "Funding sits inside a broader ICE appropriation; Section 202 of Public Law 119-98 gives no 287(g)-specific amount"
   ],
   "chapter": "05",
-  "confidence": 74,
+  "confidence": 72,
   "confidence_label": "medium",
-  "confidence_reason": "Chapter text (pp. 141 and 153) checked; Executive Order 14159 was read in full on the Federal Register and Section 202 of Public Law 119-98 on GovInfo in earlier reviews. On 2026-10-26 ICE's 287(g) participating agencies page was opened, but the copy returned gave figures as of 2025-02-15 (60 jail enforcement, 75 warrant service officer and 2 task force agencies), an official early 2025 baseline rather than the 2026 counts, and a release of 2025-09-02 from a senator's office on senate.gov confirmed the reimbursement program's terms. The 2026 agreement counts, which decide the stage, still rest on news reports citing ICE's tracker, so the finding is partial and confidence rises from 72 to 74 within medium.",
+  "confidence_reason": "Pages 141 and 153 were re-read and the 2026-12-01 count report was read in this review; Executive Order 14159 and Section 202 of Public Law 119-98 were read earlier on primary hosts, but the 2026 agreement counts that decide the stage still rest on news reports citing ICE's tracker rather than the tracker itself.",
   "durability": {
     "level": "medium",
     "why": "Agreements are voluntary arrangements that DHS could end or let lapse, but thousands are signed and statutory funding in the reconciliation law would outlast a policy change."
@@ -56,10 +56,14 @@
     {
       "date": "2026-11-06",
       "note": "Red-team check on an objective counted as in effect: holds. No injunction, suspension or rescission affecting 287(g) agreements was found after 2026-09-15; the stage is unchanged."
+    },
+    {
+      "date": "2026-12-22",
+      "note": "Refutation check added a 2026-12-01 count of 2,836 287(g) agreements (latintimes.com); independent review kept implemented at progress 65 with the red-team verdict holds; confidence 72."
     }
   ],
   "id": "c05-10",
-  "last_checked": "2026-11-06",
+  "last_checked": "2026-12-22",
   "layer": 2,
   "match": "partial",
   "mechanism": "mixed",
@@ -71,11 +75,24 @@
   "progress": 65,
   "proposal": "The Mandate recommends that ICE stop ignoring criminal aliens identified by local police partners in the 287(g) program and take custody of those with felony, violent-crime, DUI or prior-removal records (with Congress to codify this), and that DHS issue a memo barring denial of 287(g) access to any applying jurisdiction unless good cause is shown.",
   "redteam": {
-    "date": "2026-11-06",
-    "evidence": [],
-    "note": "No injunction, termination or reversal of the 287(g) expansion was found; searches returned no newer agreement count than 2,510 as of 2026-09-15.",
+    "date": "2026-12-22",
+    "evidence": [
+      {
+        "date": "2026-12-01",
+        "note": "Reports 2,836 signed agreements, up from 2,510 on 2026-09-15; reports no court ruling against the agreements.",
+        "source": "Latin Times",
+        "url": "https://www.latintimes.com/ice-expands-local-enforcement-2836-agreements-38-states-texas-mandate-takes-effect-602009"
+      },
+      {
+        "date": "2026-09-01",
+        "note": "Search result: a federal judge preliminarily blocked parts of a Virginia law limiting existing agreements; a state-level restriction, not a limit on the federal program.",
+        "source": "Virginia Mercury",
+        "url": "https://virginiamercury.com/2026/09/01/federal-judge-effectively-blocks-new-state-law-limiting-virginias-cooperation-with-ice/"
+      }
+    ],
+    "note": "The program continues to expand; no federal reversal found.",
     "verdict": "holds",
-    "what_was_tested": "Searched for a court order, funding lapse, rescission or program suspension affecting 287(g) agreements after the 2026-09-15 agreement count."
+    "what_was_tested": "Looked for a court order, funding lapse, rescission or suspension of the 287(g) program and for a newer agreement count."
   },
   "related_ids": [
     "c00-11",
@@ -92,84 +109,22 @@
   "requires_congress": "partial",
   "research_agent": "D2",
   "review": {
-    "flags": [
-      "progress lowered from 70 to 65: the program is operative and funded but neither of the Mandate's two specific instruments was found",
-      "in_progress at the top of its band is also defensible because the specific asks are absent",
-      "agreement counts relayed by news outlets; ICE page unreachable",
-      "Calibration pass 2026-10-26: The ICE page's date (2025-02-15) is the as-of date of figures in an apparently cached copy, not a publication date; recheck the live page for 2026 counts, which would decide the stage.",
-      "Calibration pass 2026-10-26: The senate.gov release is a senator's office statement on an official host, not the DHS announcement; it corroborates the program terms only.",
-      "Calibration pass 2026-10-26: The ICE baseline counts agencies, while the 2026 figures count agreements; avoid treating them as one series."
-    ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 141 asks that ICE stop ignoring criminal aliens identified through 287(g) partners, with Congress ultimately to act and ICE meanwhile directed to take custody of those with felony, violent-crime, DUI, prior-removal or similar records; page 153 asks for a memo barring denial of 287(g) access to an applying jurisdiction without good cause. The proposal matches.",
+    "flags": [],
+    "mandate_check": "verified",
+    "mandate_note": "Pages 141 and 153 ask ICE to take custody of listed criminal aliens identified by 287(g) partners (with Congress to codify) and DHS to bar denial of program access without good cause; the record reflects this.",
     "model": "claude-opus",
-    "reviewed_at": "2026-10-26",
-    "reviewer": "independent AI reviewer (calibration pass on in-effect records)",
+    "reviewed_at": "2026-12-22",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "90 FR 8443, FR Doc. 2025-02006, signed 2025-01-20, published 2025-01-29; Section 11 directs DHS to pursue 287(g) agreements or other means for qualified state and local officers; no custody direction and no good-cause access rule.",
+        "note": "Body reports 2,836 agreements as of 2026-12-01 with a matching model breakdown (meta description says 2,817); supports continued operation of the expanded program, so implemented holds, but it is a secondary report.",
         "result": "partial",
-        "url": "https://www.federalregister.gov/documents/2025/01/29/2025-02006/protecting-the-american-people-against-invasion"
+        "url": "https://www.latintimes.com/ice-expands-local-enforcement-2836-agreements-38-states-texas-mandate-takes-effect-602009"
       },
       {
-        "note": "Secure America Act approved 2026-06-10; Section 202 appropriates 31,075,000,000 dollars to ICE until 2029-09-30, purpose (6) covers expanding, facilitating and implementing 287(g) agreements; no separate amount.",
+        "note": "Search-result lead only: a court action against a state restriction, not against the federal program; consistent with implemented.",
         "result": "supports",
-        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ98/html/PLAW-119publ98.htm"
-      },
-      {
-        "note": "Fetch error; agreement counts remain secondary.",
-        "result": "unreachable",
-        "url": "https://www.ice.gov/identify-and-arrest/287g"
-      },
-      {
-        "note": "Opened 2026-10-22: Border Report story via NewsNation, metadata date 2026-06-03 (visible text shows only a relative date), citing ICE data: 1,891 agreements as of an unstated Tuesday (1,211 task force, 501 warrant service officer, 179 jail enforcement), up from 1,372 in January. Consistent with implemented and the growth trend; not added as an event for lack of an exact as-of date.",
-        "result": "supports",
-        "url": "https://www.newsnationnow.com/us-news/immigration/immigration-enforcement-deals-between-feds-and-local-agencies-accumulating/amp/"
-      },
-      {
-        "note": "Opened by the researcher and re-opened on 2026-10-23: Gov1 report of 2025-09-05 on the DHS reimbursement program (salary and benefits, overtime up to 25 percent, quarterly awards of 1,000, 750 and 500 dollars per officer); no startup costs; the announcement date of 2025-09-02 comes from the linked DHS release address, not the article text. Context for the implemented stage; does not decide it.",
-        "result": "supports",
-        "url": "https://www.gov1.com/public-safety/dhs-introduces-program-to-reimburse-287g-partner-agencies-for-officer-salaries"
-      },
-      {
-        "note": "Opened by the researcher and re-opened on 2026-10-23: Stateline (2026-03-03) gives 1,493 active agreements in 40 states as of 2026-03-02 per ICE's dashboard, consistent with the implemented stage; its 135 (January 2025) and 1,372 (2026-01-26) figures are attributed to FWD.us, so they stay unverified leads.",
-        "result": "supports",
-        "url": "https://stateline.org/2026/03/03/as-federal-immigration-enforcement-expands-local-police-struggle-with-cooperation/"
-      },
-      {
-        "note": "Opened by the researcher and re-opened on 2026-10-23: NBC DFW (2025-10-24) reports the Dallas police chief standing by his rejection of a 25 million dollar ICE 287(g) partnership; no council action. Supports the voluntary-participation blocker; no effect on the stage.",
-        "result": "supports",
-        "url": "https://www.nbcdfw.com/news/local/dallas-police-chief-ice-partnership-rejection/3936569/"
-      },
-      {
-        "note": "Opened by the researcher and re-opened on 2026-10-23: NBC DFW (2025-11-06) reports council members backed the chief's decision at that day's session, with no formal vote; the council did not itself decline the offer. Corrects the blocker wording; no effect on the stage.",
-        "result": "supports",
-        "url": "https://www.nbcdfw.com/news/local/dallas-city-council-chief-comeauxs-287g-agreement/3942066/"
-      },
-      {
-        "note": "Opened by the researcher: Governing republication (2025-12-19) of a Daily Yonder piece describing the same reimbursement terms, no startup costs. Corroborates Gov1; not cited.",
-        "result": "partial",
-        "url": "https://www.governing.com/workforce/cash-strapped-counties-face-new-pressure-to-enforce-immigration-law"
-      },
-      {
-        "note": "Opened by the researcher: the 135 and 1,372 figures are FWD.us's own analysis, so the report is not independent confirmation of the 2026-01-26 count. Not cited.",
-        "result": "does_not_support",
-        "url": "https://justthenews.com/government/federal-agencies/enforcement-agreements-between-ice-local-police-climbed-950-trumps"
-      },
-      {
-        "note": "2026-10-26: Copy returned states that as of 2025-02-15 ICE had 287(g) jail enforcement agreements with 60 agencies in 16 states, plus 75 warrant service officer and 2 task force agencies; no 2026 figures.",
-        "result": "partial",
-        "url": "https://www.ice.gov/identify-and-arrest/287g"
-      },
-      {
-        "note": "2026-10-26: Overview page links to the list of participating agencies and gives no counts.",
-        "result": "partial",
-        "url": "https://www.ice.gov/287g"
-      },
-      {
-        "note": "2026-10-26: Release of 2025-09-02 states ICE will fully reimburse annual salary and benefits of each eligible trained 287(g) officer, effective 2025-10-01, with per-officer award tiers of 1,000, 750 and 500 dollars.",
-        "result": "supports",
-        "url": "https://www.lgraham.senate.gov/public/index.cfm/2025/9/graham-applauds-trump-administration-s-new-reimbursement-opportunities-for-state-and-local-law-enforcement-partnering-with-ice"
+        "url": "https://virginiamercury.com/2026/09/01/federal-judge-effectively-blocks-new-state-law-limiting-virginias-cooperation-with-ice/"
       }
     ]
   },
@@ -287,10 +242,17 @@
       "publisher": "Office of Senator Lindsey Graham",
       "title": "Graham Applauds Trump Administration's New Reimbursement Opportunities for State and Local Law Enforcement Partnering with ICE",
       "url": "https://www.lgraham.senate.gov/public/index.cfm/2025/9/graham-applauds-trump-administration-s-new-reimbursement-opportunities-for-state-and-local-law-enforcement-partnering-with-ice"
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "news",
+      "publisher": "Latin Times",
+      "title": "ICE expands local enforcement to 2,836 agreements in 38 states as Texas mandate takes effect",
+      "url": "https://www.latintimes.com/ice-expands-local-enforcement-2836-agreements-38-states-texas-mandate-takes-effect-602009"
     }
   ],
   "stage": "implemented",
-  "status_summary": "Executive Order 14159 (signed 2025-01-20, published 2025-01-29 at 90 FR 8443) directs DHS in Section 11 to pursue 287(g) agreements or other means so that qualified state and local officers can perform immigration officer functions, within the law and with local consent where appropriate. Counts of agreements rose from 1,493 active agreements in 40 states as of 2026-03-02 (ICE's dashboard, as reported by Stateline on 2026-03-03) to 2,365 signed agreements as of 2026-08-21 and 2,510 as of 2026-09-15, according to news reports citing ICE's own tracker (as of 2026-09-15: 1,778 task force model, 553 warrant service officer, 179 jail enforcement model). The Secure America Act (Public Law 119-98, enacted 2026-06-10) appropriates 31,075,000,000 dollars to ICE in Section 202, available until 2029-09-30, and lists supporting coordination with state and local authorities by expanding, facilitating and implementing 287(g) agreements among its purposes, with no separate 287(g) amount; DHS announced on 2025-09-02 a program reimbursing partner agencies for trained task force officers' salary and benefits, overtime up to 25 percent and quarterly performance awards (Gov1, 2025-09-05). The Mandate's two specific asks, a memo barring denial of access without good cause and a direction that ICE take custody of all listed criminal aliens identified by partners, were not located, and the order contains neither, so the match is partial.",
+  "status_summary": "Executive Order 14159 (signed 2025-01-20, published 2025-01-29 at 90 FR 8443) directs DHS in Section 11 to pursue 287(g) agreements or other means so that qualified state and local officers can perform immigration officer functions, within the law and with local consent where appropriate. Counts of agreements rose from 1,493 active agreements in 40 states as of 2026-03-02 (ICE's dashboard, as reported by Stateline on 2026-03-03) to 2,365 signed agreements as of 2026-08-21, 2,510 as of 2026-09-15 and 2,836 as of 2026-12-01, according to news reports citing ICE's own tracker (as of 2026-09-15: 1,778 task force model, 553 warrant service officer, 179 jail enforcement model). The Secure America Act (Public Law 119-98, enacted 2026-06-10) appropriates 31,075,000,000 dollars to ICE in Section 202, available until 2029-09-30, and lists supporting coordination with state and local authorities by expanding, facilitating and implementing 287(g) agreements among its purposes, with no separate 287(g) amount; DHS announced on 2025-09-02 a program reimbursing partner agencies for trained task force officers' salary and benefits, overtime up to 25 percent and quarterly performance awards (Gov1, 2025-09-05). The Mandate's two specific asks, a memo barring denial of access without good cause and a direction that ICE take custody of all listed criminal aliens identified by partners, were not located, and the order contains neither, so the match is partial.",
   "timeline": [
     {
       "date": "2025-01-20",
@@ -340,10 +302,17 @@
       "kind": "news",
       "source": "UnoTV",
       "url": "https://www.unotv.com/us/inmigracion-us/ice-ya-suma-2-mil-510-acuerdos-con-policias-locales-este-es-el-mapa-en-ee-uu/"
+    },
+    {
+      "date": "2026-12-01",
+      "event": "Latin Times, citing ICE's 287(g) tally, reports 2,836 signed agreements in 38 states and two territories as of 2026-12-01: 2,067 task force model, 581 warrant service officer and 188 jail enforcement model.",
+      "kind": "news",
+      "source": "Latin Times",
+      "url": "https://www.latintimes.com/ice-expands-local-enforcement-2836-agreements-38-states-texas-mandate-takes-effect-602009"
     }
   ],
   "title": "Expand 287(g) partnerships with local police and bar denials of access without cause",
   "tracked": true,
-  "uncertainties": "ICE's 287(g) participating agencies page was opened on 2026-10-26, but the copy returned gave figures as of 2025-02-15 (60 jail enforcement model agencies in 16 states, 75 warrant service officer agencies in 11 states, 2 task force model agencies in 2 states, 39 pending applications), which suggests a cached rendering; whether the live page shows 2026 figures was not determined, and the ICE overview page gave no counts. The 2,365 and 2,510 figures therefore still come from news reports that cite ICE's tracker, and the earlier count of 1,493 active agreements as of 2026-03-02 comes from a Stateline report citing ICE's dashboard. A baseline of about 135 agreements in January 2025 and a count of 1,372 as of 2026-01-26 come from an advocacy-group analysis (FWD.us), which Stateline relays with attribution; the ICE figures as of 2025-02-15 sum to 137 agencies, consistent with that baseline, while the 2026-01-26 count remains an unverified lead at low confidence. The counts use different methods (agencies versus agreements, active versus signed), so they should not be compared closely. An ICE fact sheet and a 2020 ICE release that also opened carried older figures (42 agencies; 139 agencies in 24 states) and are not used. Executive Order 14159 was read in full on the Federal Register and contains no good-cause access rule and no custody direction tied to 287(g) partners. No DHS or ICE memo was found on good-cause denial of access, or any custody policy for aliens identified by partners; the absence is not proof that neither exists. The text of Public Law 119-98 Section 202 was read on GovInfo and ties 287(g) only to a listed purpose of the ICE appropriation. The September 2025 reimbursement program is described in a Gov1 report of 2025-09-05 and in a release of 2025-09-02 from the office of Senator Lindsey Graham on senate.gov, which states that ICE will fully reimburse participating agencies for the annual salary and benefits of each eligible trained 287(g) officer, gives an effective date of 2025-10-01 and award tiers of 1,000, 750 and 500 dollars per officer, and mentions no startup costs; the DHS release of 2025-09-02 itself did not appear in search results and was not opened. The match is partial because the program grew far beyond what the Mandate specified while its two particular asks were not found. A NewsNation report (page metadata dated 2026-06-03) citing ICE data gives 1,891 agreements as of an unstated Tuesday, consistent with the growth trend; it is not dated precisely enough for a timeline entry. A search through 2026-11-06 found no court order, suspension or rescission affecting 287(g) agreements and no ICE count newer than 2,510 as of 2026-09-15 from a source usable here. Some listed search results were from Substack and advocacy sites, which are lead-only hosts and were not relied on.",
-  "updated_at": "2026-11-06"
+  "uncertainties": "ICE's 287(g) participating agencies page was opened on 2026-10-26, but the copy returned gave figures as of 2025-02-15 (60 jail enforcement model agencies in 16 states, 75 warrant service officer agencies in 11 states, 2 task force model agencies in 2 states, 39 pending applications), which suggests a cached rendering; whether the live page shows 2026 figures was not determined, and the ICE overview page gave no counts. The 2,365 and 2,510 figures therefore still come from news reports that cite ICE's tracker, and the earlier count of 1,493 active agreements as of 2026-03-02 comes from a Stateline report citing ICE's dashboard. A baseline of about 135 agreements in January 2025 and a count of 1,372 as of 2026-01-26 come from an advocacy-group analysis (FWD.us), which Stateline relays with attribution; the ICE figures as of 2025-02-15 sum to 137 agencies, consistent with that baseline, while the 2026-01-26 count remains an unverified lead at low confidence. The counts use different methods (agencies versus agreements, active versus signed), so they should not be compared closely. An ICE fact sheet and a 2020 ICE release that also opened carried older figures (42 agencies; 139 agencies in 24 states) and are not used. Executive Order 14159 was read in full on the Federal Register and contains no good-cause access rule and no custody direction tied to 287(g) partners. No DHS or ICE memo was found on good-cause denial of access, or any custody policy for aliens identified by partners; the absence is not proof that neither exists. The text of Public Law 119-98 Section 202 was read on GovInfo and ties 287(g) only to a listed purpose of the ICE appropriation. The September 2025 reimbursement program is described in a Gov1 report of 2025-09-05 and in a release of 2025-09-02 from the office of Senator Lindsey Graham on senate.gov, which states that ICE will fully reimburse participating agencies for the annual salary and benefits of each eligible trained 287(g) officer, gives an effective date of 2025-10-01 and award tiers of 1,000, 750 and 500 dollars per officer, and mentions no startup costs; the DHS release of 2025-09-02 itself did not appear in search results and was not opened. The match is partial because the program grew far beyond what the Mandate specified while its two particular asks were not found. A NewsNation report (page metadata dated 2026-06-03) citing ICE data gives 1,891 agreements as of an unstated Tuesday, consistent with the growth trend; it is not dated precisely enough for a timeline entry. Searches through 2026-12-22 found no court order, suspension or rescission of the federal 287(g) program; some state laws restrict local participation and are in litigation, and they were not reviewed in full. The 2,836 count comes from a Latin Times report citing ICE's tally; the same page's summary text gives 2,817, and the ICE tally itself was not opened. Some listed search results were from Substack and advocacy sites, which are lead-only hosts and were not relied on.",
+  "updated_at": "2026-12-22"
 }
