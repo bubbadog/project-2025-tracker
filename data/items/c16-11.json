@@ -5,9 +5,9 @@
     "Internal organization changes may not be publicized"
   ],
   "chapter": "16",
-  "confidence": 66,
+  "confidence": 58,
   "confidence_label": "medium",
-  "confidence_reason": "Five checks documented on 2026-10-19 (with the 2026-10-15 Secretary's Order review kept as history): Federal Register API (supports), Interior Unified Agenda (supports), congress.gov and govinfo.gov search (supports), blm.gov press releases (supports) and a news search (supports, only 2021 coverage). The agenda check is weakly informative because a chain-of-command change is internal and would not be a rule, so confidence is 66.",
+  "confidence_reason": "Secretary's Order 3458, the latest BLM reorganization order, was read and does not address law enforcement reporting lines. A reporting-line change could be made internally without publication, so absence checks are only partly able to show it.",
   "durability": {
     "level": "low",
     "why": "Internal reporting lines can be reversed by a later director or Secretary, as happened in 2021."
@@ -41,10 +41,18 @@
     {
       "date": "2026-10-28",
       "note": "On 2026-10-28 wording that described how documents were obtained was replaced with wording that names the host and the kind of copy read; no fact, source, stage or confidence changed. No change of stage or progress."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Freshness check 2026-12-25: read Secretary's Order 3458 (2026-12-21) reorganizing BLM; it does not address law enforcement reporting, so not_started is kept. Independent review 2026-12-25: the order was confirmed to be silent on law enforcement reporting; not_started holds and a dropped rule-list note was restored."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Correction 2026-12-25: 9 earlier source checks from the documented systematic check, left out when the review of this date was saved, were put back beside the 1 added on this date. No change of stage or confidence."
     }
   ],
   "id": "c16-11",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-25",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_action",
@@ -62,14 +70,12 @@
   "requires_congress": "no",
   "research_agent": "N16",
   "review": {
-    "flags": [
-      "Existing uncertainties began with a lowercase 'checked systematically' sentence and listed raw check details; replaced."
-    ],
-    "mandate_check": "corrected",
-    "mandate_note": "The law enforcement passage is on pages 527 and 528; page 526 only notes the move of the top law enforcement official to Washington within the headquarters argument, so it was removed. Paraphrase accurate.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "flags": [],
+    "mandate_check": "not_checked",
+    "mandate_note": "No chapter text available in this review; paraphrase of pp. 527 to 528 consistent with prior notes.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-25",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "Archived BLM release dated 2021-01-08 on the centralized chain of command (background).",
@@ -120,6 +126,11 @@
         "note": "News web search on BLM law enforcement reporting structure since 2025 returned the 2021 BLM announcement and 2021 coverage (E&E News, Regulatory Review) only; no 2025-2026 reporting.",
         "result": "supports",
         "url": "https://www.blm.gov/press-release/bureau-land-management-modernizes-law-enforcement-reporting"
+      },
+      {
+        "note": "Read 2026-12-25: Order No. 3458 of 2026-12-21 eliminates the BLM district office layer, implementation by 2027-09-30; no mention of law enforcement, rangers, special agents or reporting lines. Supports not_started.",
+        "result": "supports",
+        "url": "https://www.doi.gov/sites/default/files/document_secretarys_orders/so_blm-osmre_508_final-signed_0.pdf"
       }
     ]
   },
@@ -166,13 +177,20 @@
       "publisher": "KUNC",
       "title": "Interior Department announces restructuring led by DOGE official",
       "url": "https://www.kunc.org/regional-news/2025-04-21/interior-department-announces-restructuring-led-by-doge-official"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "primary",
+      "publisher": "Department of the Interior",
+      "title": "Secretary's Order No. 3458, Organizational Changes within the Bureau of Land Management and the Office of Surface Mining Reclamation and Enforcement",
+      "url": "https://www.doi.gov/sites/default/files/document_secretarys_orders/so_blm-osmre_508_final-signed_0.pdf"
     }
   ],
   "stage": "not_started",
-  "status_summary": "No order or announcement restoring the straight-line law enforcement reporting structure at BLM was found for 2025 or 2026. The January 2021 BLM announcement of that structure (background only) remains on the agency site as an archived page. Interior announced a separate consolidation of administrative functions in April 2025, which does not address law enforcement reporting lines.",
+  "status_summary": "No order or announcement restoring the straight-line law enforcement reporting structure at BLM was found for 2025 or 2026. Secretary's Order 3458 of 2026-12-21 eliminates BLM district offices and redistributes their functions to state, field or headquarters offices, and does not mention rangers, special agents or law enforcement reporting lines. The January 2021 BLM announcement of that structure (background only) remains on the agency site as an archived page. Interior announced a separate consolidation of administrative functions in April 2025, which does not address law enforcement reporting lines.",
   "timeline": [],
   "title": "Place BLM law enforcement officers in an exclusive law enforcement chain of command",
   "tracked": true,
-  "uncertainties": "The Interior rule list on reginfo.gov (labeled Agency Rule List - 2026) includes 13 BLM entries, none on law enforcement reporting; a chain-of-command change would be internal and would not appear as a rule. Interior Secretary's Orders 3434 to 3453 were read on 2026-10-15 and none concerns BLM law enforcement (Order 3440 concerns the Park Police); orders 3417 to 3433 were not read. Only the first page of the blm.gov press release index was read, and internal reporting changes may not be publicized. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-28"
+  "uncertainties": "Secretary's Order 3458 sets personnel realignments, delegation revisions and Departmental Manual changes due by 2027-09-30, so implementing documents could later change law enforcement reporting lines in either direction; none was found as of 2026-12-25. Secretary's Orders 3417 to 3433 and 3455 to 3457 were not read; orders 3434 to 3453, read in an earlier review, do not concern BLM law enforcement (Order 3440 concerns the Park Police). Only the first page of the blm.gov press release index was read in an earlier review, and internal reporting changes may not be publicized. The Interior rule list on reginfo.gov (labeled Agency Rule List - 2026) includes 13 BLM entries, none on law enforcement reporting, when read in the 2026-10-19 check; a chain-of-command change would be internal and would not appear as a rule.",
+  "updated_at": "2026-12-25"
 }

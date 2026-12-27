@@ -1,18 +1,18 @@
 {
   "agency": "DOL (EBSA)",
   "blockers": [
-    "No DOL proposal found since the January 2025 withdrawal"
+    "No DOL proposal published since the January 2025 withdrawal; the November 2026 agenda target has passed"
   ],
   "chapter": "18",
-  "confidence": 76,
+  "confidence": 74,
   "confidence_label": "medium",
-  "confidence_reason": "The stage rests on S. 2403, whose BILLSTATUS and enrolled text were read on govinfo.gov and whose signing was confirmed on whitehouse.gov, together with the five systematic checks for the absence of a DOL rule: Federal Register API (ESOP adequate consideration, employee stock ownership and, in review, employee stock ownership limited to EBSA), Unified Agenda by Federal Register fallback of EBSA proposed rules (partial), congress.gov search with BILLSTATUS, the EBSA pages, and one news search. Medium rather than high because the Mandate pages were not rechecked and the public law number is not yet confirmed on govinfo.gov.",
+  "confidence_reason": "Pages 610 and 611 were re-read and the Unified Agenda entry for RIN 1210-AC20 was read on reginfo.gov in this review; the stage rests on the enacted S. 2403 text read earlier on govinfo.gov, and the absence of a published DOL proposal rests on Federal Register term searches.",
   "durability": {
     "level": "high",
     "why": "The valuation provision is in statute and can be changed only by Congress; a DOL fiduciary conduct rule, if issued, would last until amended by rulemaking."
   },
   "est_completion": {
-    "basis": "Inference: the statutory valuation provision applies to determinations made on or after enactment on 2026-10-15; no DOL rulemaking on fiduciary conduct has been announced.",
+    "basis": "Inference: the statutory valuation provision applies from enactment on 2026-10-15; the Unified Agenda lists a DOL proposed rule targeted for November 2026 that has not been published, and no fiduciary conduct rule is listed in the record's sources.",
     "window": "unknown"
   },
   "headline": false,
@@ -32,10 +32,14 @@
     {
       "date": "2026-10-18",
       "note": "Independent systematic absence review read the S. 2403 BILLSTATUS and enrolled text on govinfo.gov and the signing statement on whitehouse.gov and reran a Federal Register API check on federalregister.gov. Stage changed from not_started (0) to proposed (20), match direct to parallel; confidence 50 to 76."
+    },
+    {
+      "date": "2026-12-22",
+      "note": "Freshness check added the Unified Agenda listing of a planned ESOP adequate consideration proposed rule (reginfo.gov, haynesboone.com), not yet published; independent review kept proposed at progress 20; confidence 74."
     }
   ],
   "id": "c18-17",
-  "last_checked": "2026-10-18",
+  "last_checked": "2026-12-22",
   "layer": 3,
   "match": "parallel",
   "mechanism": "agency_rule",
@@ -56,57 +60,22 @@
   "research_agent": "N18",
   "restates_ids": [],
   "review": {
-    "flags": [
-      "Stage changed not_started (0) to proposed (20), match direct to parallel, on S. 2403 signed 2026-10-15: an enacted statute addressing ESOP valuation by a different mechanism than the DOL rules the text asks for, and silent on fiduciary conduct rules.",
-      "Defensible alternative: in_progress (25 to 30) parallel, since the statute is operative on the valuation half of the ask; implemented is not supported because no DOL rule on fiduciary conduct exists and the statute expressly leaves section 404 duties unchanged.",
-      "Public law number (reported as 119-124 by a trade tracker) to be confirmed on govinfo.gov when published.",
-      "Researcher's McDermott source URL used the mwe.com host; the record keeps the mcdermottlaw.com URL already listed."
-    ],
-    "mandate_check": "not_checked",
-    "mandate_note": "Per the record's pages and proposal fields (pp. 610 to 611), the text asks DOL to issue clear regulations on ESOP valuation and fiduciary conduct, encouraging employee participation in governance while recognizing diversification, and records an alternative view against favoring one investment form. The chapter text was not available in this run, so the paraphrase was not rechecked against the page.",
+    "flags": [],
+    "mandate_check": "verified",
+    "mandate_note": "Pages 610 and 611 recommend that DOL issue clear ESOP valuation and fiduciary conduct regulations and record an opposing view; the record reflects this.",
     "model": "claude-opus",
-    "reviewed_at": "2026-10-18",
-    "reviewer": "independent AI reviewer (systematic absence check)",
+    "reviewed_at": "2026-12-22",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "2026-10-18: stage-deciding document read by the reviewer. Amends ERISA 3(18) with a new subparagraph (B) on ESOP fiduciary reliance on an independent appraiser following Revenue Ruling 59-60 for non-exchange-traded securities; preserves but does not require DOL interpretive regulations; does not modify section 404 duties; applies to determinations on or after enactment. Partial: covers valuation by statute, not DOL rules on fiduciary conduct.",
+        "note": "Agenda lists an adequate-consideration proposed rule targeted for November 2026; a plan, consistent with proposed, not yet published.",
         "result": "partial",
-        "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2403enr/xml/BILLS-119s2403enr.xml"
+        "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=1210-AC20"
       },
       {
-        "note": "2026-10-18: reviewer read BILLSTATUS: introduced 2025-07-23, reported 2025-09-11, passed Senate 2025-10-09, passed House 401 to 14 on 2026-09-16, presented 2026-10-05; no signature or public law number yet recorded.",
+        "note": "Law firm account of the agenda release used only for its timing.",
         "result": "partial",
-        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2403.xml"
-      },
-      {
-        "note": "2026-10-18: reviewer read the statement: the President signed S. 2403 on 2026-10-15; it amends ERISA to define adequate consideration for certain closely held stock.",
-        "result": "partial",
-        "url": "https://www.whitehouse.gov/briefings-statements/2026/10/congressional-bills-s-240-s-283-and-s-2403-signed-into-law/"
-      },
-      {
-        "note": "2026-10-18 (reviewer variant): employee stock ownership limited to EBSA, all types since 2025-01-20: 0 documents; no DOL ESOP rule.",
-        "result": "supports",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22employee+stock+ownership%22&conditions[agencies][]=employee-benefits-security-administration&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
-      },
-      {
-        "note": "2026-10-18 (researcher): Unified Agenda fallback; reginfo.gov landing page had no items; 10 EBSA proposed rules, none on ESOPs.",
-        "result": "partial",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=employee-benefits-security-administration&conditions[type][]=PRORULE&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
-      },
-      {
-        "note": "2026-10-18 (researcher): no ESOP valuation rulemaking or guidance shown.",
-        "result": "supports",
-        "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/faqs"
-      },
-      {
-        "note": "2026-10-18 (researcher news search): law firm reporting of the January 2025 proposals placed in the regulatory freeze; no reissued rule reported.",
-        "result": "supports",
-        "url": "https://www.mcdermottlaw.com/?p=307899"
-      },
-      {
-        "note": "2026-10-18: trade tracker (lead only) lists the Act as Public Law 119-124 signed 2026-10-15; the public law number was not confirmed on govinfo.gov.",
-        "result": "partial",
-        "url": "https://www.ifebp.org/detail-pages/legislative-tracker/s-2403"
+        "url": "https://www.haynesboone.com/news/blogs/dol-releases-2026-agency-rule-list-for-retirement-and-health-plans"
       }
     ]
   },
@@ -166,10 +135,24 @@
       "publisher": "GovInfo",
       "title": "S. 2403, Retire through Ownership Act (enrolled bill)",
       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2403enr/xml/BILLS-119s2403enr.xml"
+    },
+    {
+      "date": "2026-07-15",
+      "kind": "news",
+      "publisher": "Haynes Boone (law firm)",
+      "title": "DOL Releases 2026 Agency Rule List for Retirement and Health Plans",
+      "url": "https://www.haynesboone.com/news/blogs/dol-releases-2026-agency-rule-list-for-retirement-and-health-plans"
+    },
+    {
+      "date": "2026-07-01",
+      "kind": "primary",
+      "publisher": "reginfo.gov (Unified Agenda)",
+      "title": "Worker Ownership, Readiness, and Knowledge: Proposed Regulation Relating to the Definition of Adequate Consideration (RIN 1210-AC20)",
+      "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=1210-AC20"
     }
   ],
   "stage": "proposed",
-  "status_summary": "EBSA's ESOP adequate-consideration proposal and prohibited transaction exemption of 2025-01-16 were withdrawn under the 2025-01-20 regulatory freeze and never published, and no reissued DOL ESOP valuation or fiduciary rule appears in the Federal Register through 2026-10-18. Congress instead passed S. 2403, the Retire through Ownership Act (Senate 2025-10-09, House 401 to 14 on 2026-09-16), which the President signed on 2026-10-15. The enrolled text amends ERISA section 3(18) so that an ESOP fiduciary may rely on an independent appraiser following Revenue Ruling 59-60 when determining adequate consideration for stock not traded on a national exchange, leaves DOL free to issue interpretive regulations without requiring them, and states that it does not modify fiduciary duties under section 404.",
+  "status_summary": "EBSA's ESOP adequate-consideration proposal and prohibited transaction exemption of 2025-01-16 were withdrawn under the 2025-01-20 regulatory freeze and never published, and no reissued DOL ESOP valuation or fiduciary rule appears in the Federal Register through 2026-12-22. Congress instead passed S. 2403, the Retire through Ownership Act (Senate 2025-10-09, House 401 to 14 on 2026-09-16), which the President signed on 2026-10-15. The enrolled text amends ERISA section 3(18) so that an ESOP fiduciary may rely on an independent appraiser following Revenue Ruling 59-60 when determining adequate consideration for stock not traded on a national exchange, leaves DOL free to issue interpretive regulations without requiring them, and states that it does not modify fiduciary duties under section 404. The 2026 Unified Agenda lists a new proposed rule on adequate consideration (RIN 1210-AC20) with a target of November 2026; no published proposal was found as of 2026-12-22.",
   "timeline": [
     {
       "date": "2025-10-09",
@@ -177,6 +160,13 @@
       "kind": "primary",
       "source": "GovInfo BILLSTATUS",
       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2403.xml"
+    },
+    {
+      "date": "2026-07-01",
+      "event": "The 2026 Unified Agenda listed an EBSA proposed rule defining adequate consideration for employee stock ownership plans (RIN 1210-AC20), with publication targeted for November 2026 (month-only date).",
+      "kind": "news",
+      "source": "Haynes Boone",
+      "url": "https://www.haynesboone.com/news/blogs/dol-releases-2026-agency-rule-list-for-retirement-and-health-plans"
     },
     {
       "date": "2026-09-16",
@@ -195,6 +185,6 @@
   ],
   "title": "Issue clear ERISA rules on ESOP valuation and fiduciary conduct",
   "tracked": true,
-  "uncertainties": "Checked systematically on 2026-10-18. 1. Federal Register API searches since 2025-01-20 on ESOP adequate consideration (2 unrelated proposals), employee stock ownership (37 documents, bank, FAR and mutual-to-stock notices) and, in review, employee stock ownership limited to EBSA (0) found no DOL ESOP valuation or fiduciary rule. 2. The reginfo.gov Unified Agenda landing page listed no items, so the check is partial; the fallback of EBSA proposed rules since 2025-01-20 (10 documents) shows none on ESOPs. 3. A domain-limited search of congress.gov and govinfo.gov found S. 2403, whose BILLSTATUS shows Senate passage 2025-10-09, House passage 401 to 14 on 2026-09-16 and presentment 2026-10-05, and whose enrolled text was read on govinfo.gov; the companion H.R. 5169 was reported 2026-01-14 (H. Rept. 119-448) and S. 1727 remains in committee, per the researcher. 4. The EBSA FAQ page shows only a link to an Employee Ownership Initiative and no ESOP rulemaking; whitehouse.gov confirms the signing on 2026-10-15. 5. A news search returned law firm items on the January 2025 proposals and their withdrawal, with no reissued rule. The BILLSTATUS file did not yet record the signature or a public law number; a benefits trade tracker (ifebp.org) lists the Act as Public Law 119-124, which could not be confirmed on govinfo.gov, where the public law page was not yet available. The withdrawal of the January 2025 proposals rests on law firm reporting. The statute is a congressional step rather than the DOL regulation the text asks for, which is why it is scored as a parallel match.",
-  "updated_at": "2026-10-18"
+  "uncertainties": "Checked systematically on 2026-10-18. 1. Federal Register API searches since 2025-01-20 on ESOP adequate consideration (2 unrelated proposals), employee stock ownership (37 documents, bank, FAR and mutual-to-stock notices) and, in review, employee stock ownership limited to EBSA (0) found no DOL ESOP valuation or fiduciary rule. 2. The reginfo.gov Unified Agenda landing page listed no items, so the check is partial; the fallback of EBSA proposed rules since 2025-01-20 (10 documents) shows none on ESOPs. 3. A domain-limited search of congress.gov and govinfo.gov found S. 2403, whose BILLSTATUS shows Senate passage 2025-10-09, House passage 401 to 14 on 2026-09-16 and presentment 2026-10-05, and whose enrolled text was read on govinfo.gov; the companion H.R. 5169 was reported 2026-01-14 (H. Rept. 119-448) and S. 1727 remains in committee, per the researcher. 4. The EBSA FAQ page shows only a link to an Employee Ownership Initiative and no ESOP rulemaking; whitehouse.gov confirms the signing on 2026-10-15. 5. A news search returned law firm items on the January 2025 proposals and their withdrawal, with no reissued rule. The BILLSTATUS file did not yet record the signature or a public law number; a benefits trade tracker (ifebp.org) lists the Act as Public Law 119-124, which could not be confirmed on govinfo.gov, where the public law page was not yet available. The withdrawal of the January 2025 proposals rests on law firm reporting. The statute is a congressional step rather than the DOL regulation the text asks for, which is why it is scored as a parallel match. A later check on 2026-12-22 found the 2026 Unified Agenda entry for RIN 1210-AC20 on reginfo.gov, which supersedes the partial agenda check above; the entry itself carries no publication date, so the July 2026 timing rests on a law firm account dated 2026-07-15. A Federal Register term search limited to EBSA documents since 2026-10-01 showed no ESOP proposal. Independent review re-read the agenda entry on reginfo.gov: it implements SECURE 2.0 Act section 346 and lists a November 2026 proposed rule date; the page does not name its agenda edition. A listed plan is not a published proposal, so stage and progress are unchanged.",
+  "updated_at": "2026-12-22"
 }

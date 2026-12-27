@@ -40,6 +40,10 @@
     {
       "date": "2026-12-11",
       "note": "Added the ACF TANF work participation final rule of 2026-12-10 (federalregister.gov), which does not address the recommendation, and lowered confidence to the not_started cap; independently reviewed."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Correction 2026-12-25: 12 earlier source checks from the documented systematic check of October 2026, left out when a later review was saved, were put back. Stage and confidence are unchanged; the confidence was set while those checks were missing from the record, so the next independent review rates it again."
     }
   ],
   "id": "c14-51",
@@ -74,6 +78,71 @@
     "reviewed_at": "2026-12-11",
     "reviewer": "independent AI reviewer",
     "source_checks": [
+      {
+        "note": "2026-10-18 (reviewer variant): TANF with definition of assistance, all types since 2025-01-20: 0 documents.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=TANF+%22definition+of+assistance%22&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
+      },
+      {
+        "note": "2026-10-18 (researcher): 0 documents; marriage and family formation variant also 0; TANF proposed rules variant 7 documents, none qualifying.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=TANF+%22work+requirements%22+noncash&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
+      },
+      {
+        "note": "2026-10-18: landing page only; fallback was the Federal Register proposed-rule query.",
+        "result": "partial",
+        "url": "https://www.reginfo.gov/public/do/eAgendaMain"
+      },
+      {
+        "note": "2026-10-18 (researcher): domain-limited search returned CRS products and no 119th Congress TANF bill; no BILLSTATUS file available to confirm.",
+        "result": "partial",
+        "url": "https://www.congress.gov/crs-product/R48827"
+      },
+      {
+        "note": "2026-10-18 (researcher): no item on noncash benefits, work requirements or marriage measures.",
+        "result": "supports",
+        "url": "https://www.acf.hhs.gov/ofa"
+      },
+      {
+        "note": "2026-10-18 (researcher news search): CRS and state items only; no federal rule reported.",
+        "result": "supports",
+        "url": "https://www.everycrsreport.com/files/2026-05-04_R48413_79a6068d7ea30361b6337a620a24a8987b25e87c.pdf"
+      },
+      {
+        "note": "Read in part by the researcher and an earlier review; removes obsolete regulations; TANF Parts 260 to 265 changes not confirmed.",
+        "result": "partial",
+        "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15567/reducing-bureaucracy-and-burden-for-family-assistance-programs"
+      },
+      {
+        "date": "2026-10-19",
+        "note": "The HHS Unified Agenda rule list on reginfo.gov (Agency Rule List - 2026, 183 rules) was read in full on 2026-10-19; the TANF entries (0970-AD07, 0970-AD31, 0970-AD38) were opened; they concern the work participation rate calculation, citizenship verification data elements and removal of obsolete Office of Family Assistance rules, and none sets a noncash benefit definition, clarifies reporting on the four purposes or measures marriage and family formation.",
+        "result": "partial",
+        "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=0900"
+      },
+      {
+        "date": "2026-10-19",
+        "note": "Unified Agenda detail page (reginfo.gov, 2026-10-19): Temporary Assistance for Needy Families Work Participation Rate Calculation Changes (Section 610 review), Proposed Rule Stage, 45 CFR 265; NPRM 04/06/2026 (91 FR 17230), comments closed 05/06/2026; implements Fiscal Responsibility Act sections 301 (base year 2015) and 303 ($35 a month threshold); no noncash, purposes reporting or marriage content. Proposed rule on a different subject.",
+        "result": "partial",
+        "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=0970-AD07"
+      },
+      {
+        "date": "2026-10-19",
+        "note": "Unified Agenda detail page (reginfo.gov, 2026-10-19): Improving TANF Program Integrity, Proposed Rule Stage, 45 CFR 265.3, NPRM projected 07/00/2026; additional quarterly data elements to verify citizenship or qualified alien status; no noncash, purposes reporting or marriage content. Planned rule, not operative.",
+        "result": "partial",
+        "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=0970-AD31"
+      },
+      {
+        "date": "2026-10-19",
+        "note": "Unified Agenda detail page (reginfo.gov, 2026-10-19): Reducing Bureaucracy and Burden for Family Assistance Programs, Proposed Rule Stage, NPRM projected 07/00/2026; removes obsolete Office of Family Assistance regulations. The record notes a final rule of this title was published 2026-07-31, so the agenda entry lags.",
+        "result": "partial",
+        "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=0970-AD38"
+      },
+      {
+        "date": "2026-10-19",
+        "note": "Reviewer spot-check of check 1 on 2026-10-19: one document, the DHS Public Charge proposed rule of 2025-11-19; nothing qualifying.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=TANF+noncash&conditions[publication_date][gte]=2025-01-20&order=newest"
+      },
       {
         "note": "91 FR 80876, RIN 0970-AD07, effective 2026-12-10; caseload reduction credit base year FY2015 and small-check exclusion under the Fiscal Responsibility Act; no noncash, purpose-reporting or marriage measure, consistent with not_started.",
         "result": "supports",
@@ -160,5 +229,5 @@
   "title": "Apply TANF work requirements to noncash benefits; measure marriage and family goals",
   "tracked": true,
   "uncertainties": "No rule or guidance applying TANF work requirements to noncash benefits, clarifying reporting on the four statutory purposes or requiring marriage and family formation measurement was found. The HHS Unified Agenda rule list on reginfo.gov (Agency Rule List - 2026) lists TANF entries on participation rate calculation, citizenship verification and removal of obsolete rules, none on these items. The congress check found no 119th Congress TANF bill but was not confirmed by a bill-number lookup, and Public Law 119-21 was not checked for TANF changes. The July 2026 final rule was read only in part. The related TANF record is c10-01. Checked systematically on 2026-10-19. Review 2026-12-11: the final work participation rate rule was read on federalregister.gov; it implements statutory changes and does not address noncash benefits, reporting on the four purposes or marriage measurement, so the stage stays not_started.",
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-25"
 }
