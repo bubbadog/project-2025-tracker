@@ -2,15 +2,15 @@
   "agency": "VA (VHA)",
   "blockers": [],
   "chapter": "20",
-  "confidence": 72,
-  "confidence_label": "medium",
-  "confidence_reason": "The House roll call and the Senate amendment's table of contents were read and confirm passage and the Sec. 609 posting provision; news searches on 2026-12-25 reported no signature. Only parts of the long amendment text were read, and the narrow postings match only a small part of the recommendation, so confidence is medium.",
+  "confidence": 80,
+  "confidence_label": "high",
+  "confidence_reason": "Chapter page 646 checked; the White House signing notice and the enrolled text of Sec. 609 and Sec. 621 were read, confirming statutory posting duties not yet carried out, which fits in_progress at 25.",
   "durability": {
-    "level": "low",
-    "why": "Nothing exists; an administrative reporting policy could be reversed."
+    "level": "medium",
+    "why": "The narrow postings are required by statute; the broader reporting standard does not exist."
   },
   "est_completion": {
-    "basis": "Inference: the narrower postings could become law soon and take effect over the following year, but no step toward a system-wide reporting standard on Accountable Care Organization measures was found.",
+    "basis": "Inference: the narrower postings are law and phase in over the following year, but no step toward a system-wide reporting standard on Accountable Care Organization measures was found.",
     "window": "unlikely this term"
   },
   "headline": false,
@@ -46,10 +46,18 @@
     {
       "date": "2026-12-25",
       "note": "Freshness check 2026-12-25: added congressional passage of H.R. 9237 (Senate 2026-12-11, House 2026-12-16), which would require narrow VA public postings, and a VA release of 2026-05-18 on CMS star ratings. Stage moved from not_started to proposed. Independent review 2026-12-25: passage confirmed and no signature found, so proposed holds, but progress is set at 5 because the bill's postings cover only a narrow part of the recommended reporting."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "News sweep 2026-12-29: H.R. 9237 was signed on 2026-12-28 (whitehouse.gov). Its narrow public posting requirements (Sec. 609 and the mental health residential wait times in Sec. 621) are now law but not yet carried out; stage moved from proposed 5 to in progress 25."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: accepted proposed 5 to in_progress 25 after reading the signing notice and Sec. 609 and Sec. 621 of the enrolled text; restored an earlier remaining entry dropped in research; earlier source checks restated for the new stage."
     }
   ],
   "id": "c20-13",
-  "last_checked": "2026-12-25",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_action",
@@ -57,13 +65,14 @@
     646
   ],
   "position": "VA Secretary and VHA leadership",
-  "progress": 5,
+  "progress": 25,
   "proposal": "The Mandate recommends requiring VHA to report publicly on all aspects of its operation, including quality, safety, patient experience, timeliness and cost-effectiveness, using standards similar to those of the Medicare Accountable Care Organization program (p. 646).",
   "related_ids": [],
   "remaining": [
     "Enactment and implementation of the narrower public postings in H.R. 9237",
     "A VA reporting standard covering quality, safety, patient experience, timeliness and cost",
-    "Public dashboards aligned to the Accountable Care Organization measures"
+    "Public dashboards aligned to the Accountable Care Organization measures",
+    "VA publication of the postings required by H.R. 9237 (Sec. 609 within one year of 2026-12-28; mental health residential availability and wait times at least monthly)"
   ],
   "requires_congress": "no",
   "research_agent": "R1920",
@@ -76,18 +85,17 @@
       "url": "https://www.veterans.senate.gov/2025/6/blumenthal-takano-call-on-trump-va-to-maintain-medical-data-transparency-for-veterans-congress"
     },
     "flags": [
-      "passed but unsigned bill: proposed at most",
-      "researcher proposed 10; reviewer set 5 for narrow coverage"
+      "Restored the earlier remaining entry on enactment, dropped by the research step."
     ],
     "mandate_check": "verified",
-    "mandate_note": "Rests on the prior review's reading of p. 646: VHA public reporting on quality, safety, patient experience, timeliness and cost-effectiveness on standards like the Medicare ACO program.",
+    "mandate_note": "Page 646 asks that VHA report publicly on quality, safety, patient experience, timeliness and cost using standards like the Medicare ACO program; the statutory postings cover a narrow slice (network sufficiency, waivers, mental health residential wait times).",
     "model": "claude-opus-5-5",
-    "reviewed_at": "2026-12-25",
+    "reviewed_at": "2026-12-29",
     "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "Read 2026-12-25: H.R. 9237, motion to suspend the rules and concur in the Senate amendment, 2026-12-16, 372 to 51.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 25: absence of a system-wide ACO-style reporting standard is consistent with the low end of in_progress. (earlier result supports) Read 2026-12-25: H.R. 9237, motion to suspend the rules and concur in the Senate amendment, 2026-12-16, 372 to 51.",
+        "result": "partial",
         "url": "https://clerk.house.gov/evs/2026/roll378"
       },
       {
@@ -104,6 +112,16 @@
         "note": "Search result 2026-12-25: reports the bill sent to the President after the 2026-12-16 House vote; no signature reported in this or other results reviewed.",
         "result": "partial",
         "url": "https://www.stripes.com/veterans/2026-12-17/take-care-of-americas-veterans-bill-passes-23788072.html"
+      },
+      {
+        "note": "Posted and signed 2026-12-28: H.R. 9237, Major Richard Star Take Care of America's Veterans Act, signed into law.",
+        "result": "supports",
+        "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bills-h-r-8481-and-h-r-9237-signed-into-law/"
+      },
+      {
+        "note": "Enrolled text read in the 400,000 to 500,000 character range: Sec. 609 requires website publication of 38 U.S.C. 1703(p) report information and a regional waiver overview within one year and at least annually; Sec. 621 (new 38 U.S.C. 1793(e)(3)) requires at least monthly publication of availability and wait times. Supports in_progress 25 (law in place, postings not yet made).",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9237enr/html/BILLS-119hr9237enr.htm"
       }
     ]
   },
@@ -170,10 +188,24 @@
       "publisher": "Department of Veterans Affairs",
       "title": "VA hospitals earn record-high quality ratings in 2026 CMS report",
       "url": "https://news.va.gov/press-room/va-hospitals-earn-record-high-quality-ratings-in-2026-cms-report/"
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "primary",
+      "publisher": "The White House",
+      "title": "Congressional Bills H.R. 8481 and H.R. 9237 Signed into Law",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bills-h-r-8481-and-h-r-9237-signed-into-law/"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "primary",
+      "publisher": "U.S. Government Publishing Office (govinfo)",
+      "title": "H.R. 9237, Major Richard Star Take Care of America's Veterans Act (enrolled bill)",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9237enr/html/BILLS-119hr9237enr.htm"
     }
   ],
-  "stage": "proposed",
-  "status_summary": "No VA public reporting requirement covering quality, safety, patient experience, timeliness and cost on standards like those of the Medicare Accountable Care Organization program was found. H.R. 9237, passed by the Senate on 2026-12-11 and by the House on 2026-12-16 and not reported signed as of 2026-12-25, would require narrower public postings: community care network sufficiency and waiver data, and availability and wait times for covered mental health residential treatment programs. On 2025-06-02 the ranking members of the House and Senate veterans committees wrote that VA might reduce quality data sharing, including stopping submissions for hospital star ratings; the letter did not confirm any final VA decision. VA reported on 2026-05-18 that 78 percent of its hospitals receiving a CMS Overall Hospital Quality Star Rating earned four or five stars in 2026. The Secretary's written testimony of 2026-02-11 did not address public reporting.",
+  "stage": "in_progress",
+  "status_summary": "No VA public reporting requirement covering quality, safety, patient experience, timeliness and cost on standards like those of the Medicare Accountable Care Organization program was found. H.R. 9237, signed on 2026-12-28, requires narrower public postings by statute: community care network sufficiency and waiver data within a year and annually after that, and availability and wait times for covered mental health residential treatment programs at least monthly; no posting under these provisions was verified. On 2025-06-02 the ranking members of the House and Senate veterans committees wrote that VA might reduce quality data sharing, including stopping submissions for hospital star ratings; the letter did not confirm any final VA decision. VA reported on 2026-05-18 that 78 percent of its hospitals receiving a CMS Overall Hospital Quality Star Rating earned four or five stars in 2026. The Secretary's written testimony of 2026-02-11 did not address public reporting.",
   "timeline": [
     {
       "date": "2026-12-11",
@@ -188,10 +220,17 @@
       "kind": "primary",
       "source": "Clerk of the U.S. House of Representatives",
       "url": "https://clerk.house.gov/evs/2026/roll378"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "The President signs H.R. 9237, the Major Richard Star Take Care of America's Veterans Act. Sec. 609 requires VA, within one year and then at least annually, to publish on a public website the latest 38 U.S.C. 1703(p) report information and a regional overview of community care waivers requested, approved and denied; Sec. 621 (new 38 U.S.C. 1793) requires publication, at least monthly, of availability and wait times for covered mental health residential treatment programs.",
+      "kind": "primary",
+      "source": "The White House; enrolled text of H.R. 9237 (govinfo)",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bills-h-r-8481-and-h-r-9237-signed-into-law/"
     }
   ],
   "title": "Require VHA to report publicly on quality, safety, timeliness and cost",
   "tracked": true,
-  "uncertainties": "H.R. 9237 had passed both chambers, with no signature reported in news searches on 2026-12-25; as a passed but unsigned bill it supports proposed at most. Its postings cover only part of the timeliness element and community care network data, so progress is set at the low end (5). Only portions of the 698,000-character Senate amendment text were read (the opening section and roughly the last 300,000 characters); the middle portion was not. A search excerpt indicated that VA's Access to Care website described changes to its quality scorecards dated November 2025 and January 2026, but the copy read ended at October 2023, so those changes were not verified. The 2025-06-02 letter's concerns were not confirmed from a VA source. The VA list in the reginfo.gov Unified Agenda, read in the 2026-10-19 check, holds no reporting entry. The Senate amendment's table of contents also lists Sec. 610 on requirements relating to the quality of community care providers; its body was not read, so whether it adds any public posting is not verified.",
-  "updated_at": "2026-12-25"
+  "uncertainties": "The enrolled text of H.R. 9237 was read on govinfo in portions covering its full length; the answers returned for each portion were targeted at publication and reporting provisions, so a minor posting clause could be missed. No public law number was seen as of 2026-12-29. Sec. 610 concerns checks on community care providers and adds no public posting on quality; the military sexual trauma claims dashboard in Title I concerns benefits claims, not health care, and is not credited. The postings cover only part of the timeliness element and community care network data, so progress is set at the low end of in progress (25); no posting has yet appeared and the Sec. 609 deadline is one year from enactment. A search excerpt indicated that VA's Access to Care website described changes to its quality scorecards dated November 2025 and January 2026, but the copy read ended at October 2023, so those changes were not verified. The 2025-06-02 letter's concerns were not confirmed from a VA source. The VA list in the reginfo.gov Unified Agenda, read in the 2026-10-19 check, holds no reporting entry. Independent review 2026-12-29: the White House notice of signature and Sec. 609 and Sec. 621 of the enrolled text were read on whitehouse.gov and govinfo.gov. The match is kept as direct because the postings fall within the timeliness and network elements the Mandate lists, but they cover a small part of the recommendation.",
+  "updated_at": "2026-12-29"
 }

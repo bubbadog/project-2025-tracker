@@ -2,15 +2,15 @@
   "agency": "OMB",
   "blockers": [],
   "chapter": "02",
-  "confidence": 60,
+  "confidence": 62,
   "confidence_label": "medium",
-  "confidence_reason": "Five checks documented: (1) Federal Register API, all agencies and OMB-only, supports (nothing found); (2) Unified Agenda OMB list, 12 rules read on 2026-10-19, supports but weakly informative for internal staffing; (3) congress.gov and govinfo search, partial (enacted laws not read); (4) whitehouse.gov OMB page, partial (no office structure published); (5) one news search, supports. With one weakly informative and two partial checks, confidence is 60.",
+  "confidence_reason": "Chapter page 47 checked; the OMB appointee release, the archived six-office list and a 2026 USAJOBS vacancy were read on official hosts, but the stage rests on an inference about how the eight posts map to offices, and no Deputy PAD posts or office split were found.",
   "durability": {
     "level": "low",
     "why": "An internal OMB organization choice that any later Director could reverse."
   },
   "est_completion": {
-    "basis": "Inference: an internal reorganization needs no outside approval, but no public signal of one was found.",
+    "basis": "Inference: more politically appointed program leads were named in February 2025, but a 2026 vacancy shows at least one combined office still in place and no Deputy PAD posts were found, so no completion point can be estimated.",
     "window": "unknown"
   },
   "headline": false,
@@ -34,10 +34,18 @@
     {
       "date": "2026-10-28",
       "note": "On 2026-10-28 wording that described how documents were obtained was replaced with wording that names the host and the kind of copy read; no fact, source, stage or confidence changed. No change of stage or progress."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Freshness check 2026-12-29: added the White House release of 2025-02-21 naming associate directors for narrower program areas and a CRS baseline of five offices; stage moved from not_started (0) to in_progress (40) on an inference that is labeled in the record."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: accepted the move to in_progress but lowered progress from 40 to 30; replaced the aggregator CRS copy with the archived White House list of six offices and added a 2026 USAJOBS vacancy showing a still-combined office."
     }
   ],
   "id": "c02-09",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_action",
@@ -45,47 +53,52 @@
     47
   ],
   "position": "OMB, Budget",
-  "progress": 0,
+  "progress": 30,
   "proposal": "The Mandate recommends dividing OMB's six Resource Management Offices into smaller subject-matter areas, creating more political Program Associate Director posts, each paired with a Deputy PAD, to give the Director more direction over policy at agencies.",
   "related_ids": [
     "c02-01"
   ],
   "remaining": [
-    "OMB would have to announce or staff additional PAD and Deputy PAD positions covering narrower subject areas."
+    "OMB would have to announce or staff additional PAD and Deputy PAD positions covering narrower subject areas.",
+    "A published OMB organization chart or notice confirming the split Resource Management Offices",
+    "Evidence of additional Deputy PAD positions (none found)"
   ],
   "requires_congress": "no",
   "research_agent": "N02a",
   "review": {
-    "flags": [],
+    "flags": [
+      "Progress lowered from 40 to 30: office split and Deputy PADs not shown, and a 2026 vacancy shows a combined office.",
+      "Aggregator CRS copy removed from sources; baseline now from an official archived page."
+    ],
     "mandate_check": "verified",
-    "mandate_note": "Page 47 lists the six resource management offices and says they should be divided into smaller subject-matter areas with more PADs, each with a Deputy PAD. The proposal matches and is a firm recommendation.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "mandate_note": "Page 47 lists six RMOs and asks that they be divided into smaller areas with more PADs, each with a Deputy PAD; the proposal paraphrase matches. The 2025 slate adds political leads (eight program associate directors against six offices) without evidence of split offices or Deputy PADs, so in_progress at the low end fits better than 40.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "OMB notice effective 2025-02-11 delegates apportionment authority to the Program Associate Directors; names no new offices.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 30: the absence of new or split offices fits the low end of in_progress, not the full recommendation. (earlier result supports) OMB notice effective 2025-02-11 delegates apportionment authority to the Program Associate Directors; names no new offices.",
+        "result": "partial",
         "url": "https://public-inspection.federalregister.gov/2025-02720.pdf"
       },
       {
-        "note": "Effective 2025-04-18; succession through DADs, Branch Chiefs, other PADs and the Assistant Director for Budget; no new or split offices. Does not say it supersedes the February notice, so 'successor' was reworded.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 30: the absence of new or split offices fits the low end of in_progress, not the full recommendation. (earlier result supports) Effective 2025-04-18; succession through DADs, Branch Chiefs, other PADs and the Assistant Director for Budget; no new or split offices. Does not say it supersedes the February notice, so 'successor' was reworded.",
+        "result": "partial",
         "url": "https://www.federalregister.gov/documents/2025/04/23/2025-06953/notice-delegation-of-apportionment-authority-pursuant-to-31-usc-1513b"
       },
       {
-        "note": "Reviewer rerun: two results, neither creating PAD positions.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 30: the absence of new or split offices fits the low end of in_progress, not the full recommendation. (earlier result supports) Reviewer rerun: two results, neither creating PAD positions.",
+        "result": "partial",
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Program+Associate+Director%22&conditions[publication_date][gte]=2025-01-20&order=newest&per_page=20"
       },
       {
-        "note": "Systematic check 1 (researcher): Terms: Resource Management Offices, Program Associate Director; all agencies; 0 documents since 2025-01-20. Checked 2026-10-18.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 30: the absence of new or split offices fits the low end of in_progress, not the full recommendation. (earlier result supports) Systematic check 1 (researcher): Terms: Resource Management Offices, Program Associate Director; all agencies; 0 documents since 2025-01-20. Checked 2026-10-18.",
+        "result": "partial",
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Resource+Management+Offices%22+OR+%22Program+Associate+Director%22&conditions[publication_date][gte]=2025-01-20&per_page=20"
       },
       {
-        "note": "Systematic check 1 (researcher): Terms: organization, Office of Management and Budget, reorganization; agency OMB; 9 documents, all proposed rules (Federal Acquisition Regulation overhaul parts, Regulation for Federal Financial Assistance). None concerns OMB's internal offices. Checked 2026-10-18.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 30: the absence of new or split offices fits the low end of in_progress, not the full recommendation. (earlier result supports) Systematic check 1 (researcher): Terms: organization, Office of Management and Budget, reorganization; agency OMB; 9 documents, all proposed rules (Federal Acquisition Regulation overhaul parts, Regulation for Federal Financial Assistance). None concerns OMB's internal offices. Checked 2026-10-18.",
+        "result": "partial",
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=organization+Office+of+Management+and+Budget+reorganization&conditions[publication_date][gte]=2025-01-20&conditions[agencies][]=management-and-budget-office&per_page=20"
       },
       {
@@ -109,20 +122,45 @@
         "url": "https://www.whitehouse.gov/omb/"
       },
       {
-        "note": "Systematic check 5 (researcher): One WebSearch (no domain filter) on an OMB reorganization of Resource Management Offices with new political Program Associate Directors. Results were the OMB Wikipedia entry, CRS overviews, a 2025 confirmation report and Project 2025 summaries; no report of a reorganization. Result dates were mostly not shown. Checked 2026-10-18.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 30: the absence of new or split offices fits the low end of in_progress, not the full recommendation. (earlier result supports) Systematic check 5 (researcher): One WebSearch (no domain filter) on an OMB reorganization of Resource Management Offices with new political Program Associate Directors. Results were the OMB Wikipedia entry, CRS overviews, a 2025 confirmation report and Project 2025 summaries; no report of a reorganization. Result dates were mostly not shown. Checked 2026-10-18.",
+        "result": "partial",
         "url": "https://fedscoop.com/russell-vought-confirmed-omb-director-senate/"
       },
       {
-        "note": "Reviewer V10 spot-check, 2026-10-18: query \"Program Associate Director\", all agencies, all document types, since 2025-01-20: two documents, the April 2025 OMB apportionment delegation notice and an OPM notice on career-reserved SES positions in 2024; neither creates or splits OMB offices.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 30: the absence of new or split offices fits the low end of in_progress, not the full recommendation. (earlier result supports) Reviewer V10 spot-check, 2026-10-18: query \"Program Associate Director\", all agencies, all document types, since 2025-01-20: two documents, the April 2025 OMB apportionment delegation notice and an OPM notice on career-reserved SES positions in 2024; neither creates or splits OMB offices.",
+        "result": "partial",
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Program+Associate+Director%22&conditions[publication_date][gte]=2025-01-20&per_page=20"
       },
       {
         "date": "2026-10-19",
-        "note": "Reviewer opened the OMB list on 2026-10-19: heading Agency Rule List - 2026, 12 rules (cost accounting standards, presumption of accessibility, CIPSEA data access, federal financial assistance, 0348-AB92 Managing Senior Professional Performance, drone list elements). No entry concerns the Resource Management Offices or Program Associate Director posts. Internal OMB organization is not normally a rulemaking subject, so the check is weakly informative.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 30: the absence of new or split offices fits the low end of in_progress, not the full recommendation. (earlier result supports) Reviewer opened the OMB list on 2026-10-19: heading Agency Rule List - 2026, 12 rules (cost accounting standards, presumption of accessibility, CIPSEA data access, federal financial assistance, 0348-AB92 Managing Senior Professional Performance, drone list elements). No entry concerns the Resource Management Offices or Program Associate Director posts. Internal OMB organization is not normally a rulemaking subject, so the check is weakly informative.",
+        "result": "partial",
         "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=0348"
+      },
+      {
+        "note": "Read 2026-12-29: eight program-area associate directors plus economic policy and executive posts; no Deputy positions and no reorganization of Resource Management Offices described. Supports partial movement (more political leads) only.",
+        "result": "partial",
+        "url": "https://www.whitehouse.gov/briefings-statements/2025/02/white-house-office-of-management-and-budget-announces-incoming-senior-appointees"
+      },
+      {
+        "note": "Archived page lists six Resource Management Offices before 2025, matching the Mandate baseline; establishes that eight political program posts exceed the office count.",
+        "result": "supports",
+        "url": "https://bidenwhitehouse.archives.gov/get-involved/internships/omb-internships/departments"
+      },
+      {
+        "note": "Vacancy open 2026-03-31 to 2026-04-14: one career DAD for Transportation, Homeland Security, Justice and Services in the Justice and Transportation Programs office; indicates offices not split, so in_progress at the low end rather than further.",
+        "result": "partial",
+        "url": "https://www.usajobs.gov/job/863130800"
+      },
+      {
+        "note": "Aggregator copy of a CRS overview (lead-only host); removed from sources; five-office 2017 baseline kept only as an unverified lead.",
+        "result": "partial",
+        "url": "https://www.everycrsreport.com/reports/RS21665.html"
+      },
+      {
+        "note": "University essay of 2025-09-10 (researcher citation, not reopened): leadership hoped to add more PADs, consistent with an incomplete change.",
+        "result": "partial",
+        "url": "https://millercenter.org/conference-on-the-presidency-2025/essays/instruments-which-work-omb-its-second-century"
       }
     ]
   },
@@ -171,10 +209,38 @@
       "publisher": "Federal Register",
       "title": "Notice; Delegation of Apportionment Authority Pursuant to 31 U.S.C. 1513(b)",
       "url": "https://www.federalregister.gov/documents/2025/04/23/2025-06953/notice-delegation-of-apportionment-authority-pursuant-to-31-usc-1513b"
+    },
+    {
+      "date": "2025-02-21",
+      "kind": "primary",
+      "publisher": "White House",
+      "title": "White House Office of Management and Budget Announces Incoming Senior Appointees",
+      "url": "https://www.whitehouse.gov/briefings-statements/2025/02/white-house-office-of-management-and-budget-announces-incoming-senior-appointees"
+    },
+    {
+      "date": "2025-09-10",
+      "kind": "news",
+      "publisher": "Miller Center, University of Virginia",
+      "title": "'The instruments with which to work': OMB in its second century",
+      "url": "https://millercenter.org/conference-on-the-presidency-2025/essays/instruments-which-work-omb-its-second-century"
+    },
+    {
+      "date": "2025-01-20",
+      "kind": "primary",
+      "publisher": "The White House (archived site)",
+      "title": "OMB Internships: Departments (archived Biden White House page)",
+      "url": "https://bidenwhitehouse.archives.gov/get-involved/internships/omb-internships/departments"
+    },
+    {
+      "date": "2026-03-31",
+      "kind": "primary",
+      "publisher": "Office of Personnel Management (USAJOBS)",
+      "title": "Deputy Associate Director for Transportation, Homeland Security, Justice, and Services (USAJOBS announcement 863130800)",
+      "url": "https://www.usajobs.gov/job/863130800"
     }
   ],
-  "stage": "not_started",
-  "status_summary": "No public record was found of OMB splitting its six Resource Management Offices or creating additional PAD and Deputy PAD positions since 2025-01-20. OMB's apportionment delegation notices (effective 2025-02-11 and 2025-04-18) refer to the existing Program Associate Director and Deputy Associate Director structure without describing new offices.",
+  "stage": "in_progress",
+  "status_summary": "The Mandate (p. 47) describes six Resource Management Offices, and the archived Biden White House OMB page lists six (Education, Income Maintenance and Labor; Climate, Energy, Environment and Science; Housing, Treasury and Commerce; National Security; Health; Transportation, Homeland Security, Justice and Services). On 2025-02-21 OMB announced politically appointed associate directors for eight program areas, splitting National Security into Defense and Intelligence and International Affairs posts and naming separate Homeland Security and Justice and Transportation posts. A USAJOBS announcement open 2026-03-31 to 2026-04-14 for a career Deputy Associate Director still covers Transportation, Homeland Security, Justice and GSA programs in one office advising the Program Associate Director for Justice and Transportation, so the offices themselves do not appear to have been split. Inference: more political program leads exist than offices, which is partial movement toward the recommendation; no Deputy PAD posts were found.",
   "timeline": [
     {
       "date": "2025-02-11",
@@ -184,15 +250,29 @@
       "url": "https://public-inspection.federalregister.gov/2025-02720.pdf"
     },
     {
+      "date": "2025-02-21",
+      "event": "OMB announces appointees including associate directors for Defense; Intelligence and International Affairs; Homeland Security; Treasury, Housing, Commerce; Education, Income Maintenance, and Labor; Health; Natural Resources, Energy, Science, and Water; and Justice and Transportation, plus one for economic policy and Made in America. The release does not describe a reorganization of the Resource Management Offices.",
+      "kind": "primary",
+      "source": "White House",
+      "url": "https://www.whitehouse.gov/briefings-statements/2025/02/white-house-office-of-management-and-budget-announces-incoming-senior-appointees"
+    },
+    {
       "date": "2025-04-18",
       "event": "A second OMB delegation notice took effect, setting a succession order through Deputy Associate Directors, Branch Chiefs and other PADs of the existing structure; it names no new or split offices.",
       "kind": "primary",
       "source": "Federal Register",
       "url": "https://www.federalregister.gov/documents/2025/04/23/2025-06953/notice-delegation-of-apportionment-authority-pursuant-to-31-usc-1513b"
+    },
+    {
+      "date": "2026-03-31",
+      "event": "OMB posts a career Deputy Associate Director vacancy for Transportation, Homeland Security, Justice, and Services in the Justice and Transportation Programs office, advising the Program Associate Director for Justice and Transportation; the combined office covers DOT, DHS, DOJ and GSA programs.",
+      "kind": "primary",
+      "source": "USAJOBS",
+      "url": "https://www.usajobs.gov/job/863130800"
     }
   ],
   "title": "Divide OMB's six resource management offices into smaller areas with more political PADs",
   "tracked": true,
-  "uncertainties": "No public record was found of OMB splitting its six Resource Management Offices or creating additional Program Associate Director and Deputy posts since 2025-01-20. Federal Register searches returned only the 2025 apportionment delegation notices, which describe the existing structure; a congress.gov and govinfo search found no related bill, though enacted 119th Congress laws were not read for OMB staffing provisions; the whitehouse.gov OMB page shows no office structure; one news search found no reporting. The OMB list in the reginfo.gov Unified Agenda (Agency Rule List - 2026, 12 rules) holds no entry on the subject, and internal staffing would not normally appear there. An unannounced reorganization cannot be excluded. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-28"
+  "uncertainties": "No public record was found of OMB splitting its six Resource Management Offices or creating additional Program Associate Director and Deputy posts since 2025-01-20. Federal Register searches returned only the 2025 apportionment delegation notices, which describe the existing structure; a congress.gov and govinfo search found no related bill, though enacted 119th Congress laws were not read for OMB staffing provisions; the whitehouse.gov OMB page shows no office structure; one news search found no reporting. The OMB list in the reginfo.gov Unified Agenda (Agency Rule List - 2026, 12 rules) holds no entry on the subject, and internal staffing would not normally appear there. An unannounced reorganization cannot be excluded. Checked systematically on 2026-10-19. On 2026-12-29 the 2025-02-21 appointment release was read; it was not reflected in the earlier check, and the earlier statements that no additional Program Associate Director posts were found are superseded to that extent. Reading the release as a narrowing of subject areas is an inference: it does not say which associate directors are Program Associate Directors, whether Resource Management Offices were split, or whether these areas still applied after 2025; some later apportionment documents seen in search results carry combined program titles. The pre-2025 structure of six offices is taken from the archived Biden White House OMB internship page, which matches the Mandate's count of six; a CRS overview (RS21665) giving five offices as of January 2017 was seen only on a third-party aggregator copy and is treated as an unverified lead. Whether all eight 2025 associate directors are Program Associate Directors heading Resource Management Offices is not stated in the release. The 2026 USAJOBS announcement suggests the Transportation, Homeland Security, Justice and Services office remained combined under one career Deputy Associate Director while two political associate directors cover parts of it. A Miller Center essay of 2025-09-10 says OMB leadership hoped to add more Program Associate Directors, which suggests the change may be incomplete.",
+  "updated_at": "2026-12-29"
 }

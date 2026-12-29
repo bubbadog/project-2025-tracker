@@ -5,15 +5,15 @@
     "Platform liability rules not changed"
   ],
   "chapter": "26",
-  "confidence": 62,
+  "confidence": 72,
   "confidence_label": "medium",
-  "confidence_reason": "Chapter text page 790 checked; not_started rests on five documented checks: (1) Federal Register API queries found only de minimis and cargo data rules (supports); (2) Unified Agenda: the DHS rule list on reginfo.gov was read in full on 2026-10-19 and the low-value shipments entry opened, with no counterfeit enforcement entry (supports, weakly informative for an enforcement program); (3) congress.gov and GovInfo with the H.R. 708 status and text read found a related working-group bill (partial); (4) CBP media releases showed nothing, while dhs.gov was unreachable (partial); (5) news searches, including one on 2026-10-19, found no new policy (supports). Set at 62 because dhs.gov was unreachable and the CBP seizure report was not read.",
+  "confidence_reason": "Chapter page 790 checked; the bill status record for Public Law 119-148 and the text of Executive Order 14411 were read on official hosts, but the enacted text was not read and both measures are general rather than China-specific, so the match is parallel.",
   "durability": {
     "level": "medium",
-    "why": "Enforcement is routine agency activity that continues across administrations, with no new statute or order found."
+    "why": "The information-sharing authority is enacted in statute, while customs vetting under an executive order and routine enforcement can change."
   },
   "est_completion": {
-    "basis": "Inference: enforcement continues at a higher volume, but no expansion directive was found.",
+    "basis": "Inference: general tools have been enacted or ordered, but no expansion directed specifically at Chinese e-commerce counterfeits was found.",
     "window": "unknown"
   },
   "headline": false,
@@ -41,18 +41,26 @@
     {
       "date": "2026-10-19",
       "note": "Independent review read the DHS Unified Agenda rule list and the low-value shipments entry on reginfo.gov and ran one news spot-check; not_started kept and confidence raised from 60 to 62."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "News sweep 2026-12-29: added Public Law 119-148 of 2026-11-23 and Executive Order 14411 of 2026-06-03 (govinfo.gov, whitehouse.gov); stage not_started to in_progress (25) because the statute widens customs tools on suspected counterfeits involving marketplaces and shippers, though neither measure is China-specific."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: accepted not_started to in_progress 25 but changed match from direct to parallel, since Public Law 119-148 and Executive Order 14411 are general measures; narrowed the order event to its text; restored dropped uncertainty sentences; earlier source checks restated for the new stage."
     }
   ],
   "id": "c26-16",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-29",
   "layer": 3,
-  "match": "direct",
-  "mechanism": "agency_action",
+  "match": "parallel",
+  "mechanism": "mixed",
   "pages": [
     790
   ],
   "position": "Policy options for decoupling from China (Navarro, The Case for Fair Trade)",
-  "progress": 0,
+  "progress": 25,
   "proposal": "Navarro recommends reinvigorating and expanding the Department of Homeland Security's crackdown on the Chinese Communist Party's use of e-commerce sellers, including third-party sellers, and shippers and warehouse operators to flood U.S. markets with counterfeit and pirated goods.",
   "related_ids": [
     "c26-02",
@@ -67,16 +75,20 @@
   "research_agent": "N26",
   "restates_ids": [],
   "review": {
-    "flags": [],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 790 recommends reinvigorating and expanding the DHS crackdown on the CCP's use of online sellers, including third-party sellers, and large shippers and warehouse operators to flood US markets with counterfeit and pirated goods. The proposal matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "flags": [
+      "Match changed from direct to parallel.",
+      "Earlier uncertainty sentences dropped in research were restored.",
+      "EO 14411 event wording narrowed to what the order text states."
+    ],
+    "mandate_check": "corrected",
+    "mandate_note": "Page 790 asks DHS to reinvigorate and expand its crackdown on CCP use of e-sellers, third-party sellers and the shippers and operators of major warehouses to flood U.S. markets with counterfeit goods. The statute and order are general customs and IP tools, so match changed from direct to parallel; in_progress 25 is kept because the information-sharing authority is law and reaches online marketplaces and shippers.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "2026-10-18: reviewer rerun with terms counterfeit, intellectual property, e-commerce, China since 2025-01-20: 3 CBP documents (Low-Value Shipments proposed rule 2026-10-08; two de minimis suspension rules 2026-06-24), matched on contact headings; none targets Chinese sellers or counterfeits. Researcher CBP-filtered query on counterfeit e-commerce shippers: 4 documents, same conclusion.",
-        "result": "does_not_support",
+        "note": "Restated 2026-12-29 for in_progress 25 (parallel): absence of a China-specific DHS program is consistent with a parallel match. (earlier result does_not_support) 2026-10-18: reviewer rerun with terms counterfeit, intellectual property, e-commerce, China since 2025-01-20: 3 CBP documents (Low-Value Shipments proposed rule 2026-10-08; two de minimis suspension rules 2026-06-24), matched on contact headings; none targets Chinese sellers or counterfeits. Researcher CBP-filtered query on counterfeit e-commerce shippers: 4 documents, same conclusion.",
+        "result": "partial",
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=counterfeit+%22intellectual+property%22+e-commerce+China&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
       },
       {
@@ -95,27 +107,47 @@
         "url": "https://www.cbp.gov/newsroom/national-media-release"
       },
       {
-        "note": "2026-10-18: one researcher news search on DHS counterfeit e-commerce enforcement returned a 2026-06-15 report of a CBP Indianapolis seizure operation (18 shipments, mostly from Hong Kong); no Chinese e-commerce seller focus or new policy.",
-        "result": "does_not_support",
+        "note": "Restated 2026-12-29 for in_progress 25 (parallel): absence of a China-specific DHS program is consistent with a parallel match. (earlier result does_not_support) 2026-10-18: one researcher news search on DHS counterfeit e-commerce enforcement returned a 2026-06-15 report of a CBP Indianapolis seizure operation (18 shipments, mostly from Hong Kong); no Chinese e-commerce seller focus or new policy.",
+        "result": "partial",
         "url": "https://www.newsweek.com/immigration-agents-seize-135k-of-fake-fifa-world-cup-merchandise-12074528?rand=95"
       },
       {
         "date": "2026-10-19",
-        "note": "DHS list headed 'Agency Rule List - 2026' (agency named Department of Homeland Security, 59 rules, read to the footer by the reviewer on 2026-10-19): CBP (1651) 12 entries (manifests, passenger information, ESTA, ACAS, fees, ports of entry) and ICE (1653) 7 entries (fees, practical training, student admission, penalties, detention standards); no counterfeit or e-commerce seller entry. Weakly informative: enforcement programs do not need rules.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 25 (parallel): absence of a China-specific DHS program is consistent with a parallel match. (earlier result supports) DHS list headed 'Agency Rule List - 2026' (agency named Department of Homeland Security, 59 rules, read to the footer by the reviewer on 2026-10-19): CBP (1651) 12 entries (manifests, passenger information, ESTA, ACAS, fees, ports of entry) and ICE (1653) 7 entries (fees, practical training, student admission, penalties, detention standards); no counterfeit or e-commerce seller entry. Weakly informative: enforcement programs do not need rules.",
+        "result": "partial",
         "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=1600"
       },
       {
         "date": "2026-10-19",
-        "note": "Detail page read: de minimis suspension and informal entry changes, NPRM 09/00/2026; 'Intellectual Property Rights & E-Commerce Division' appears only as the contact's office; no counterfeit, seller, shipper or warehouse provisions; tracked in c26-03.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 25 (parallel): absence of a China-specific DHS program is consistent with a parallel match. (earlier result supports) Detail page read: de minimis suspension and informal entry changes, NPRM 09/00/2026; 'Intellectual Property Rights & E-Commerce Division' appears only as the contact's office; no counterfeit, seller, shipper or warehouse provisions; tracked in c26-03.",
+        "result": "partial",
         "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=1685-AA38"
       },
       {
         "date": "2026-10-19",
-        "note": "One reviewer news search on 2026-10-19 (DHS, CBP and HSI action on Chinese e-commerce counterfeit sellers, 2026) returned items from 2020; this alert, dated 2020-02-06, describes a 2020 executive order on counterfeit imports through e-commerce, before the period and with no country focus. A second result opened (The Logic) is dated 2020-01-24.",
-        "result": "supports",
+        "note": "Restated 2026-12-29 for in_progress 25 (parallel): absence of a China-specific DHS program is consistent with a parallel match. (earlier result supports) One reviewer news search on 2026-10-19 (DHS, CBP and HSI action on Chinese e-commerce counterfeit sellers, 2026) returned items from 2020; this alert, dated 2020-02-06, describes a 2020 executive order on counterfeit imports through e-commerce, before the period and with no country focus. A second result opened (The Logic) is dated 2020-01-24.",
+        "result": "partial",
         "url": "https://www.afslaw.com/perspectives/alerts/trump-administration-cracks-down-counterfeit-and-other-goods-imported-contrary"
+      },
+      {
+        "note": "2026-12-29: From 2026-10-01: 1 document, Low-Value Shipments proposed rule (2026-20650); no China counterfeit directive. Restated for in_progress (parallel): no China-specific directive, consistent with the parallel reading.",
+        "result": "partial",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=counterfeit%20e-commerce&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01&per_page=40&order=newest"
+      },
+      {
+        "note": "2026-12-29: 3 documents: the order (2026-11595), an importer data notice (2026-16911) and a customs enforcement areas rule (2026-17354). Restated for in_progress (parallel): no China-specific directive, consistent with the parallel reading.",
+        "result": "partial",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Executive%20Order%2014411%22&per_page=40&order=newest"
+      },
+      {
+        "note": "Read 2026-12-29: became Public Law 119-148 on 2026-11-23; CRS summary describes broader CBP sharing of suspected IP violation information, including nonpublic information from online marketplaces, express carriers and freight forwarders. Supports in_progress at a parallel match.",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr4930.xml"
+      },
+      {
+        "note": "Read 2026-12-29: signed 2026-06-03; importer of record, disclosure, penalty and disposal directives; no mention of China, e-commerce or counterfeits. General context for parallel in_progress.",
+        "result": "partial",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/06/strengthening-customs-enforcement/"
       }
     ]
   },
@@ -161,13 +193,42 @@
       "publisher": "U.S. Customs and Border Protection",
       "title": "FY 2025 IPR Seizure Statistics (CBP annual report listing)",
       "url": "https://www.cbp.gov/document/annual-report/fy-2025-ipr-seizure-statistics"
+    },
+    {
+      "date": "2026-06-03",
+      "kind": "primary",
+      "publisher": "The White House",
+      "title": "Strengthening Customs Enforcement (Executive Order 14411)",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/06/strengthening-customs-enforcement/"
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "primary",
+      "publisher": "U.S. Government Publishing Office",
+      "title": "H.R. 4930 bill status; Public Law 119-148",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr4930.xml"
     }
   ],
-  "stage": "not_started",
-  "status_summary": "No DHS directive or program reinvigorating or expanding enforcement against Chinese e-commerce sellers, shippers or warehouse operators over counterfeit goods was found. A trade-press report dated 2026-04-07 on CBP's fiscal year 2025 figures says intellectual property seizures rose to 25,079 from 20,516 in fiscal year 2024 (22.2 percent), with a retail value of about 7.4 billion dollars against 5.5 billion dollars; CBP lists a fiscal year 2025 seizure statistics report, whose China and e-commerce breakdown was not read. The suspension of duty-free de minimis treatment, tracked in c26-03, subjects low-value parcels to formal entry and is context only.",
-  "timeline": [],
+  "stage": "in_progress",
+  "status_summary": "Public Law 119-148 (H.R. 4930), signed 2026-11-23, expands CBP authority to share information on suspected intellectual property violations, including nonpublic information generated by online marketplaces, express consignment operators and freight forwarders. Executive Order 14411 of 2026-06-03 directs tighter requirements on importers of record and faster seizure and disposal of non-compliant imports. Neither measure is specific to Chinese sellers, and no DHS directive or program aimed at Chinese e-commerce sellers, shippers or warehouse operators over counterfeit goods was found.",
+  "timeline": [
+    {
+      "date": "2026-06-03",
+      "event": "Executive Order 14411, Strengthening Customs Enforcement (published 2026-06-10, FR Doc. 2026-11595), directs DHS to tighten requirements on importers of record, add supply chain disclosure requirements, set penalty floors and speed seizure and disposal of non-compliant imports; it lists intellectual property among the laws customs enforcement upholds and is not specific to China, e-commerce or counterfeits.",
+      "kind": "primary",
+      "source": "The White House",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/06/strengthening-customs-enforcement/"
+    },
+    {
+      "date": "2026-11-23",
+      "event": "Public Law 119-148 (H.R. 4930) signed; expands CBP authority to share information on suspected intellectual property violations, including nonpublic information generated by online marketplaces, express consignment operators and freight forwarders.",
+      "kind": "primary",
+      "source": "U.S. Government Publishing Office (bill status)",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr4930.xml"
+    }
+  ],
   "title": "Expand DHS enforcement against Chinese e-commerce sellers and shippers of counterfeits",
   "tracked": true,
-  "uncertainties": "No DHS directive or program expanding enforcement against Chinese e-commerce sellers, shippers or warehouse operators over counterfeits was found. CBP's FY2025 seizure figures rest on one trade-press report, the CBP FY2025 seizure statistics report was not read and dhs.gov is unreachable. H.R. 708, passed by the House, would set up a DHS working group and is related only. A 2026-10-19 news search returned 2020 items only. The DHS Unified Agenda rule list on reginfo.gov (headed 'Agency Rule List - 2026', 59 rules) lists the low-value shipments rule (1685-AA38), tracked in c26-03, and no counterfeit enforcement entry; enforcement programs do not need rules, so the agenda is a weak test. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-19"
+  "uncertainties": "No DHS directive or program aimed at Chinese e-commerce sellers, shippers or warehouse operators over counterfeits was found. Public Law 119-148 was confirmed through its bill status record and govinfo.gov details page; the enacted text could not be opened in this review, so its effective date and any implementing steps are not verified, and its information-sharing authority is permissive. Executive Order 14411 is a general customs measure; its implementation was checked only through a Federal Register search, which returned a 2026-08-19 notice on importer data and a 2026-08-25 rule on customs enforcement areas that were not read. CBP's FY2025 seizure figures rest on one trade-press report and dhs.gov was not read. H.R. 708, passed by the House, would set up a DHS working group and is related only. Checked on 2026-12-29. Earlier checks retained: a 2026-10-19 news search returned 2020 items only; the DHS Unified Agenda rule list on reginfo.gov (headed 'Agency Rule List - 2026', 59 rules) lists the low-value shipments rule (1685-AA38), tracked in c26-03, and no counterfeit enforcement entry; enforcement programs do not need rules, so the agenda is a weak test. Independent review 2026-12-29: the bill status record and the order text were read; the order text does not mention China, e-commerce or counterfeit goods and its reference to freight forwarders was not confirmed, so the event wording was narrowed. The match is set to parallel because both measures are general customs and intellectual property tools, not a DHS crackdown aimed at Chinese sellers, shippers and warehouse operators.",
+  "updated_at": "2026-12-29"
 }

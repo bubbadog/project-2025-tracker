@@ -4,9 +4,9 @@
     "Requires an act of Congress"
   ],
   "chapter": "27",
-  "confidence": 64,
+  "confidence": 65,
   "confidence_label": "medium",
-  "confidence_reason": "Five checks documented on 2026-10-19: Federal Register API (supports), CFTC Unified Agenda (supports), congress.gov and govinfo.gov search (partial: S. 5161 and H.R. 3690 silent; S. 3755 and S. 4064 bill status read but texts not read), cftc.gov organization and press pages (supports) and a news search (partial). The agenda is weakly informative for a statutory amendment and two calendared market-structure bills were not read in full, so confidence is 64.",
+  "confidence_reason": "Not_started rests on the documented absence checks plus a Federal Register query of 2026-12-29 and the researcher's reading of the reported text of S. 3755, which has no provision on the Executive Director or commissioners' office funding. S. 4064 text was not read, so confidence stays medium.",
   "durability": {
     "level": "high",
     "why": "A statute would be durable, but none is proposed."
@@ -32,10 +32,18 @@
     {
       "date": "2026-10-19",
       "note": "Systematic absence review: five checks documented (Federal Register, the CFTC Unified Agenda on reginfo.gov, govinfo.gov, cftc.gov and a news search), not_started kept and confidence raised to 64."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Freshness check 2026-12-29: Federal Register query rerun and S. 3755 reported text read; no qualifying action found, not_started kept."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: researcher checks accepted; not_started kept."
     }
   ],
   "id": "c27-15",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "direct",
   "mechanism": "legislation",
@@ -55,13 +63,13 @@
   "restates_ids": [],
   "review": {
     "flags": [
-      "Text of S. 3755 and S. 4064 (Digital Commodity Intermediaries Act, on the Senate calendar) should be read for CFTC governance provisions before confidence is raised further."
+      "S. 3755 reported text was not re-read in review; the researcher's reading is accepted."
     ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 834, CFTC Administration (Congress bullets): amend CEA section 2 so the Chairman can remove the Executive Director without a Commission vote, and set commissioners' office funding by statute with inflation adjustment and no Chairman approval. Paraphrase accurate.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "mandate_check": "verified",
+    "mandate_note": "Rests on the prior review of the chapter text (removal of the CFTC Executive Director and funding of commissioners' offices); not reopened in this review.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "H.R. 6899 introduced 2025-12-18, referred to Agriculture; rewrites CEA 2(a)(15) on advisory committees; silent on the Executive Director and office budgets. Checked 2026-10-14.",
@@ -109,6 +117,16 @@
         "note": "Reviewer opened the S. 4064 bill status: Digital Commodity Intermediaries Act (Sen. Boozman, introduced 2026-03-11, placed on the Senate calendar 2026-03-12); no CRS summary; bill text not read.",
         "result": "partial",
         "url": "https://www.govinfo.gov/content/pkg/BILLSTATUS-119s4064/xml/BILLSTATUS-119s4064.xml"
+      },
+      {
+        "note": "2026-12-29: CFTC documents from 2026-10-01 with phrase Executive Director: 0.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Executive%20Director%22&conditions%5Bagencies%5D%5B%5D=commodity-futures-trading-commission&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01&per_page=40&order=newest"
+      },
+      {
+        "note": "2026-12-29: Read S. 3755 as reported 2026-02-02: no Executive Director or commissioners' office funding provision.",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3755rs/html/BILLS-119s3755rs.htm"
       }
     ]
   },
@@ -147,6 +165,13 @@
       "publisher": "Congress.gov",
       "title": "H.R. 6899, CFTC Advisory Committee Improvement Act of 2025, as introduced",
       "url": "https://www.congress.gov/119/bills/hr6899/BILLS-119hr6899ih.htm"
+    },
+    {
+      "date": "2026-02-02",
+      "kind": "primary",
+      "publisher": "U.S. Government Publishing Office",
+      "title": "S. 3755, Digital Commodity Intermediaries Act (reported in Senate)",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3755rs/html/BILLS-119s3755rs.htm"
     }
   ],
   "stage": "not_started",
@@ -154,6 +179,6 @@
   "timeline": [],
   "title": "Let CFTC Chairman remove the Executive Director; fund commissioners' offices by statute",
   "tracked": true,
-  "uncertainties": "The CFTC rule list on reginfo.gov (labeled Agency Rule List - 2026, 18 rules) lists no rulemaking on the Executive Director or commissioners' offices; RIN 3038-AF11 concerns employee ethics standards. S. 5161, H.R. 3690 and H.R. 6899 are silent on both items. Two calendared Senate market-structure bills (S. 3755 and S. 4064, Digital Commodity Intermediaries Act) were seen only in bill status records without summaries, so a governance provision in their text is not excluded. Only the first page of CFTC press releases was read. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-19"
+  "uncertainties": "The CFTC rule list on reginfo.gov (labeled Agency Rule List - 2026, 18 rules) lists no rulemaking on the Executive Director or commissioners' offices; RIN 3038-AF11 concerns employee ethics standards. S. 5161, H.R. 3690 and H.R. 6899 are silent on both items. Two calendared Senate market-structure bills (S. 3755 and S. 4064, Digital Commodity Intermediaries Act) were seen only in bill status records without summaries, so a governance provision in their text is not excluded. Only the first page of CFTC press releases was read. Checked systematically on 2026-10-19. A check on 2026-12-29 searched Federal Register CFTC documents from 2026-10-01 for Executive Director (none). The reported text of S. 3755 was read on govinfo.gov and contains no provision on removal of the Executive Director or funding of commissioners' offices; its fee section funds digital commodity oversight generally. The text of S. 4064 could not be opened on congress.gov in this review.",
+  "updated_at": "2026-12-29"
 }

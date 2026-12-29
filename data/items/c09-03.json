@@ -6,7 +6,7 @@
   "chapter": "09",
   "confidence": 80,
   "confidence_label": "high",
-  "confidence_reason": "Both stage-deciding final rules were fetched in review on 2026-10-18: the equity rule (91 FR 3345) was read in full and the gender rule (91 FR 3332) through its operative terms, with publication and effective dates confirmed on the Federal Register API. The USAID closure rests on an NPR report and a Lead Inspector General report on program transfers, both read in review; the USAID-internal steps the Mandate lists and any enforcement under the rules were not verified. On 2026-11-10 the equity rule 2026-01517 (91 FR 3345, 2 CFR part 604) confirmed on the Federal Register API, effective 2026-02-26, and a Federal Register search showed no later amendment, correction or rescission on its first page of results; confidence stays 80.",
+  "confidence_reason": "Both stage-deciding final rules were fetched in review on 2026-10-18: the equity rule (91 FR 3345) was read in full and the gender rule (91 FR 3332) through its operative terms, with publication and effective dates confirmed on the Federal Register API. The USAID closure rests on an NPR report and a Lead Inspector General report on program transfers, both read in review; the USAID-internal steps the Mandate lists and any enforcement under the rules were not verified. On 2026-11-10 the equity rule 2026-01517 (91 FR 3345, 2 CFR part 604) confirmed on the Federal Register API, effective 2026-02-26, and a Federal Register search showed no later amendment, correction or rescission on its first page of results; confidence stays 80. On 2026-12-29 a Federal Register query confirmed that only the three 2026-01-27 rules exist, with no later amendment or rescission; the redteam verdict holds.",
   "durability": {
     "level": "medium",
     "why": "The terms are final rules in the Code of Federal Regulations that a later administration would need to rescind by rulemaking, though they were issued without notice and comment."
@@ -39,10 +39,18 @@
     {
       "date": "2026-11-10",
       "note": "Refutation check on 2026-11-10 found no injunction, stay, vacatur, rescission or superseding rule for the foreign assistance gender ideology and equity ideology rules after their 2026-02-26 effective date. Stage and progress unchanged. An independent review on 2026-11-10 confirmed the final rule record and the absence of later amending documents in the first page of Federal Register results, percent-encoded the search address in the redteam evidence, and kept confidence at 80 (high)."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Refutation check 2026-12-29: no court action, amendment or rescission of the January 2026 rules was found. Stage unchanged."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: the refutation check was confirmed; the Federal Register lists no amendment or rescission of the January 2026 rules; verdict holds."
     }
   ],
   "id": "c09-03",
-  "last_checked": "2026-11-10",
+  "last_checked": "2026-12-29",
   "layer": 1,
   "match": "direct",
   "mechanism": "agency_rule",
@@ -56,24 +64,24 @@
   "progress": 80,
   "proposal": "The Mandate recommends dismantling USAID's DEI offices, advisers, dashboards and award requirements and considering debarment of partners that promote discriminatory DEI practices. It also recommends rescinding the Climate Strategy 2022 to 2030 and Paris Agreement-related programs, renaming the gender office as an office for women, children and families, rescinding the 2022 Gender Policy, and removing gender-related terms from agency materials, contracts and grants.",
   "redteam": {
-    "date": "2026-11-10",
+    "date": "2026-12-29",
     "evidence": [
       {
         "date": "2026-01-27",
-        "note": "Final rule on discriminatory equity ideology in foreign assistance (2 CFR part 604); no later amendment found.",
+        "note": "Final rule, effective 2026-02-26; no amendment, correction, stay or rescission found.",
         "source": "Federal Register",
         "url": "https://www.federalregister.gov/documents/2026/01/27/2026-01517/combating-discriminatory-equity-ideology-in-foreign-assistance-rules"
       },
       {
-        "date": "2026-11-10",
-        "note": "Search results after 2026-02-26 list no State Department foreign assistance award-term rule, correction or rescission.",
+        "date": "2026-12-29",
+        "note": "Search lists only the three 2026-01-27 rules.",
         "source": "Federal Register",
-        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=foreign+assistance+gender+ideology&order=newest"
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Protecting+Life+in+Foreign+Assistance%22&order=newest"
       }
     ],
-    "note": "No court action or superseding rule found; coverage of recent court filings by search is limited, so absence is not conclusive.",
+    "note": "No court action or superseding rule surfaced; search coverage of recent court filings is limited, so absence is not conclusive.",
     "verdict": "holds",
-    "what_was_tested": "Searched for court challenges, injunction, stay, vacatur or rescission of the 2 CFR part 603 and 604 final rules, any contract-coverage rulemaking, and any superseding rule published after 2026-02-26."
+    "what_was_tested": "Checked for court challenges, injunction, stay, vacatur, amendment or rescission of the January 2026 foreign assistance rules through 2026-12-29."
   },
   "related_ids": [
     "c00-01",
@@ -92,14 +100,13 @@
   "research_agent": "A05",
   "review": {
     "flags": [
-      "Redteam evidence query URL percent-encoded.",
-      "The OMB proposed rule 2026-10817 lists State among agencies proposing conforming changes; whether those reach 2 CFR parts 602 to 604 was not determined, and it is not final."
+      "Redteam verdict holds confirmed against the Federal Register query; court coverage remains search-based."
     ],
     "mandate_check": "verified",
     "mandate_note": "Pages 257 to 260 ask to dismantle the USAID DEI apparatus and consider debarment, rescind the Climate Strategy 2022 to 2030 and Paris-related programs, rename the gender office for women, children and families, rescind the 2022 Gender Policy and strip gender terms from materials and awards; the paraphrase fits.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-11-10",
-    "reviewer": "R2",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "Final rule, 91 FR 3332, published 2026-01-27, effective 2026-02-26, 2 CFR part 603: terms for foreign NGOs and international organizations, narrower terms for US NGOs, optional for foreign governments; binary sex definition; verbatim flow-down; termination, refund, suspension and debarment; contracts not yet covered; information collection awaiting OMB; issued under the grants and foreign-affairs exemptions.",
@@ -140,6 +147,11 @@
         "note": "2026-11-10: final rule published 2026-01-27, effective 2026-02-26.",
         "result": "supports",
         "url": "https://www.federalregister.gov/api/v1/documents/2026-01517.json"
+      },
+      {
+        "note": "2026-12-29 review: query returns 3 documents, all final rules of 2026-01-27 (2026-01519, 2026-01517, 2026-01516); no amendment, correction, stay or rescission. Supports implemented 80; redteam verdict holds confirmed.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Protecting+Life+in+Foreign+Assistance%22&order=newest"
       }
     ]
   },
@@ -237,6 +249,13 @@
       "publisher": "U.S. Government Accountability Office",
       "title": "Department of State: Combating Gender Ideology in Foreign Assistance (major rule report B-338063)",
       "url": "https://www.gao.gov/products/b-338063"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "primary",
+      "publisher": "Federal Register",
+      "title": "Federal Register search for documents citing Protecting Life in Foreign Assistance",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Protecting+Life+in+Foreign+Assistance%22&order=newest"
     }
   ],
   "stage": "implemented",
@@ -302,5 +321,5 @@
   "title": "End DEI, climate and gender programming in foreign assistance",
   "tracked": true,
   "uncertainties": "The USAID-internal steps the Mandate lists (Chief Diversity Officer, Climate Strategy rescission, renaming of the gender office) were not found in any document read and are treated as overtaken by agency changes rather than verified; the closure of USAID rests on an NPR report of 2025-07-01 and a Lead Inspector General report (released 2026-02-20, read on the USAID OIG site) that confirms USAID programs moved to State management on 2025-07-01 and an ongoing operational drawdown but does not describe the agency's closure as a whole. The equity rule (2 CFR part 604) was read in full in review; the gender rule (2 CFR part 603) was read through its first 100,000 characters, which include the operative terms, and its closing appendix text and footnotes were not read. Executive Orders 14168 and 14173 are confirmed only as listed in the text of the rules; only 14151 was checked as a Federal Register document. Litigation over the rules and any OMB approval or contract rulemaking after 2026-02-26 were not exhaustively researched; no court challenge was found. Searches on 2026-11-10 found no lawsuit, stay or rescission of 2 CFR parts 603 and 604 and no contract-coverage rulemaking; a Federal Register search for later foreign assistance documents returned none.",
-  "updated_at": "2026-11-10"
+  "updated_at": "2026-12-29"
 }

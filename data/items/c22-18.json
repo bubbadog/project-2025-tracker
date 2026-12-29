@@ -5,9 +5,9 @@
     "Industry opposition reported"
   ],
   "chapter": "22",
-  "confidence": 63,
+  "confidence": 64,
   "confidence_label": "medium",
-  "confidence_reason": "Not_started rests on five documented checks: (1) Federal Register API queries for the four regulators found only bank-merger, capital and licensing items (supports); (2) Unified Agenda: the Treasury (OCC), FDIC, NCUA and Federal Reserve rule lists on reginfo.gov were read in full on 2026-10-19 with no consolidation entry (supports, weakly informative because a merger needs legislation); (3) congress.gov and GovInfo search found H.R. 6955 and no merger bill or law (supports); (4) Board and Treasury releases showed nothing, while the FDIC and OCC newsrooms could not be read (partial); (5) one news search found only early 2025 reports (supports). Set at 63 because the agenda is weakly informative and two newsrooms were not read.",
+  "confidence_reason": "Not_started rests on the documented absence checks, a Federal Register query from 2026-10-01 with no results and a law-firm summary of 2026-12-22, read in review, that describes only an internal FDIC reorganization. A merger would need legislation, and no bill was found, so confidence stays medium.",
   "durability": {
     "level": "high",
     "why": "Merging statutory agencies requires Congress."
@@ -45,10 +45,18 @@
     {
       "date": "2026-12-07",
       "note": "Link correction of 2026-12-07: 1 Federal Register API query link(s) in the review source checks were percent-encoded so they open as written; evidence, stage and confidence unchanged."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Freshness check 2026-12-29: Federal Register and legislation searches rerun; no qualifying action found, not_started kept."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: the law-firm summary was opened and confirms only an internal FDIC reorganization; source date corrected to 2026-12-22; not_started kept."
     }
   ],
   "id": "c22-18",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "direct",
   "mechanism": "legislation",
@@ -69,12 +77,14 @@
   "research_agent": "N22",
   "restates_ids": [],
   "review": {
-    "flags": [],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 705, Improved Financial Regulation: support legislation to merge the OCC, FDIC, NCUA and the Federal Reserve's non-monetary supervisory and regulatory functions. Paraphrase accurate.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "flags": [
+      "Source date of the law-firm summary corrected from a month-only value to 2026-12-22 as printed on the page."
+    ],
+    "mandate_check": "verified",
+    "mandate_note": "Rests on the prior review of the chapter text (consolidate the federal bank supervisors); not reopened in this review.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "Dated 2025-02-12; options under consideration per a WSJ report; no decision.",
@@ -144,6 +154,21 @@
         "note": "Federal Reserve list headed 'Agency Rule List - 2026' (13 rules, read in full by the reviewer): capital, supervision, CRA, GENIUS Act and data standards; no consolidation entry.",
         "result": "supports",
         "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=7100"
+      },
+      {
+        "note": "2026-12-29: Query from 2026-10-01: 0 documents.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22regulatory%20consolidation%22%20FDIC&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01&per_page=40&order=newest"
+      },
+      {
+        "note": "2026-12-29: Search result: FDIC internal reorganization of 2026-12-10; no interagency merger bill or order seen.",
+        "result": "supports",
+        "url": "https://www.dlapiper.com/en/insights/publications/bank-regulatory-news-and-trends/2026/bank-regulatory-news-and-trends-december-2026"
+      },
+      {
+        "note": "2026-12-29 review: law-firm summary dated 2026-12-22 opened and read; FDIC announced on 2026-12-10 a consolidation of its own supervision and resolution functions from three divisions into two; no merger of the OCC, FDIC, NCUA or Federal Reserve supervision. Supports not_started.",
+        "result": "supports",
+        "url": "https://www.dlapiper.com/en/insights/publications/bank-regulatory-news-and-trends/2026/bank-regulatory-news-and-trends-december-2026"
       }
     ]
   },
@@ -189,6 +214,13 @@
       "publisher": "National Mortgage News",
       "title": "OCC combines supervision into single unit",
       "url": "https://www.nationalmortgagenews.com/news/occ-combines-supervision-into-single-unit"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "news",
+      "publisher": "DLA Piper",
+      "title": "Bank Regulatory News and Trends, December 2026",
+      "url": "https://www.dlapiper.com/en/insights/publications/bank-regulatory-news-and-trends/2026/bank-regulatory-news-and-trends-december-2026"
     }
   ],
   "stage": "not_started",
@@ -196,6 +228,6 @@
   "timeline": [],
   "title": "Merge the bank and credit union regulators into one supervisor",
   "tracked": true,
-  "uncertainties": "No bill, order or law merging the OCC, FDIC, NCUA and the Board's supervisory functions was found. A 2025-02-12 report of White House deliberation on the FDIC is not an event, and the OCC's 2025 internal combination of supervision units is not an agency merger. The FDIC and OCC newsrooms could not be read. The Unified Agenda rule lists on reginfo.gov for Treasury (including the OCC), the FDIC, the NCUA and the Federal Reserve (all headed 'Agency Rule List - 2026') list no supervisor consolidation; merger entries such as 1557-AF29 and 3133-AG01 to AG03 concern bank and credit union mergers. A merger needs legislation, so the agenda is a weak test. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-12-07"
+  "uncertainties": "No bill, order or law merging the OCC, FDIC, NCUA and the Board's supervisory functions was found. A 2025-02-12 report of White House deliberation on the FDIC is not an event, and the OCC's 2025 internal combination of supervision units is not an agency merger. The FDIC and OCC newsrooms could not be read. The Unified Agenda rule lists on reginfo.gov for Treasury (including the OCC), the FDIC, the NCUA and the Federal Reserve (all headed 'Agency Rule List - 2026') list no supervisor consolidation; merger entries such as 1557-AF29 and 3133-AG01 to AG03 concern bank and credit union mergers. A merger needs legislation, so the agenda is a weak test. Checked systematically on 2026-10-19. A check on 2026-12-29 searched the Federal Register from 2026-10-01 for regulatory consolidation with FDIC (no documents) and ran a search for merger legislation. A law-firm summary reports that the FDIC announced on 2026-12-10 a consolidation of its own supervision and resolution divisions, an internal reorganization rather than a merger of agencies.",
+  "updated_at": "2026-12-29"
 }

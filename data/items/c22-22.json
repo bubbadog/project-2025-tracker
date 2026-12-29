@@ -37,10 +37,14 @@
     {
       "date": "2026-10-19",
       "note": "Independent review read the Treasury Unified Agenda rule list on reginfo.gov and found no household statement entry; not_started kept and confidence raised from 62 to 65."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Freshness check 2026-12-29: Federal Register and news searches rerun; no qualifying action found, not_started kept."
     }
   ],
   "id": "c22-22",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "parallel",
   "mechanism": "agency_action",
@@ -105,6 +109,16 @@
         "note": "Treasury list headed 'Agency Rule List - 2026' (agency named Department of the Treasury, 216 rows, read by the reviewer on 2026-10-19 to the footer across two fetch pages, the second holding only the footer). No entry on a household financial statement; Fiscal Service (1530) entries concern payments, offsets and claims collection, and 1557-AF22 Financial Data Transparency Act concerns data standards. Weakly informative: a statement to households would be an administrative or statutory step.",
         "result": "supports",
         "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=1500"
+      },
+      {
+        "note": "2026-12-29: Phrase from 2026-10-01: 0 documents.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Financial%20Report%20of%20the%20United%20States%22&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01&per_page=40&order=newest"
+      },
+      {
+        "note": "2026-12-29: Search result: Fiscal Service annual combined statement letter of 2026-11-03, a published report and not a household mailing; no family debt share seen.",
+        "result": "supports",
+        "url": "https://fiscaldata.treasury.gov/static-data/published-reports/combined-statements/cs2026/2026_commissionersltr.pdf"
       }
     ]
   },
@@ -150,6 +164,6 @@
   "timeline": [],
   "title": "Send Americans an annual federal financial statement with a family debt share",
   "tracked": true,
-  "uncertainties": "No Treasury action sending a federal financial statement to households was found. The Fiscal Service results-in-brief page for the FY2025 Financial Report gives national totals without per-person or per-family figures; the full Financial Report and Treasury's online guide to federal finances were not opened, and the H.R. 7808 text was not read. The news check recorded no search URL. The Treasury Unified Agenda rule list on reginfo.gov (headed 'Agency Rule List - 2026') lists no such rulemaking; a household statement would not need a rule, so the agenda is a weak test. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-19"
+  "uncertainties": "No Treasury action sending a federal financial statement to households was found. The Fiscal Service results-in-brief page for the FY2025 Financial Report gives national totals without per-person or per-family figures; the full Financial Report and Treasury's online guide to federal finances were not opened, and the H.R. 7808 text was not read. The news check recorded no search URL. The Treasury Unified Agenda rule list on reginfo.gov (headed 'Agency Rule List - 2026') lists no such rulemaking; a household statement would not need a rule, so the agenda is a weak test. Checked systematically on 2026-10-19. A check on 2026-12-29 searched the Federal Register from 2026-10-01 for the Financial Report of the United States (no documents) and ran a news search for a household statement or bill; none was seen.",
+  "updated_at": "2026-12-29"
 }

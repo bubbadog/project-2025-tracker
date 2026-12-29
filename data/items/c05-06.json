@@ -7,12 +7,12 @@
   "chapter": "05",
   "confidence": 79,
   "confidence_label": "medium",
-  "confidence_reason": "Mandate pages 145, 146 and 149 to 151 were re-read and the No. 26A841 docket was read on supremecourt.gov in this review, with the December 2026 DHS notices read on federalregister.gov earlier; country-level terminations still rest partly on a CRS fact sheet on a mirror host and a law-firm summary.",
+  "confidence_reason": "The Federal Register notices, the Supreme Court docket and order, and the 2026-12-21 Ninth Circuit opinion were read on official hosts; some country termination dates rest on a CRS copy on a third-party host, which caps confidence at 79.",
   "court_status": {
-    "basis": "Latest court event: on 2026-12-11 Justice Kagan entered an administrative stay, pending further order, of the 2025-09-05 N.D. Cal. order (No. 25-cv-1766; Ninth Circuit No. 25-5724) that set aside the Venezuela TPS termination and that the Ninth Circuit upheld on 2026-12-08 (per SCOTUSblog). The stay keeps the Venezuela termination operative while the government's application (No. 26A841; response filed 2026-12-18, reply filed 2026-12-21) is decided; it is an interim order, not a ruling on the application or the merits, so the state is pending rather than upheld. Mullin v. Doe, 609 U.S. 324 (2026-06-25), held non-constitutional challenges to TPS terminations unreviewable and reversed the orders postponing the Haiti and Syria terminations; on 2026-10-05 the Court granted certiorari in No. 26-48, vacated the Ninth Circuit judgment and remanded in light of Mullin v. Doe. Constitutional claims remain open below.",
-    "date": "2026-12-11",
+    "basis": "Latest court event: on 2026-12-21 the Ninth Circuit, on remand after Mullin v. Doe, affirmed the N.D. Cal. set aside of the Venezuela TPS vacatur and termination (No. 25-5724). The Supreme Court administrative stay entered by Justice Kagan on 2026-12-11 in No. 26A841, of the 2025-09-05 N.D. Cal. order, keeps the Venezuela termination operative; the docket read 2026-12-29 shows the response (2026-12-18), the reply and a supplemental letter (2026-12-21) and no ruling, so the state is pending. Mullin v. Doe, 609 U.S. 324 (2026-06-25), held non-constitutional challenges to TPS terminations unreviewable and reversed the orders postponing the Haiti and Syria terminations; constitutional claims remain open below.",
+    "date": "2026-12-21",
     "state": "pending",
-    "url": "https://www.supremecourt.gov/orders/courtorders/121126zr1_o75q.pdf"
+    "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724.pdf"
   },
   "durability": {
     "level": "medium",
@@ -70,10 +70,18 @@
     {
       "date": "2026-12-22",
       "note": "Freshness check added the completed briefing on the Venezuela TPS stay application No. 26A841 (supremecourt.gov); independent review kept implemented at progress 72 with court status pending; confidence 79."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "News sweep 2026-12-29: added the Ninth Circuit opinion of 2026-12-21 (No. 25-5724). No Supreme Court ruling in No. 26A841; the administrative stay keeps the Venezuela termination operative. Stage unchanged."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: read the 2026-12-21 Ninth Circuit opinion on remand and the No. 26A841 docket; moved court status to the latest court event (state still pending) and noted that the reported 2026-12-08 ruling is not referenced in the opinion."
     }
   ],
   "id": "c05-06",
-  "last_checked": "2026-12-22",
+  "last_checked": "2026-12-29",
   "layer": 1,
   "match": "direct",
   "mechanism": "mixed",
@@ -124,15 +132,28 @@
   "requires_congress": "partial",
   "research_agent": "A04",
   "review": {
-    "flags": [],
-    "mandate_check": "verified",
-    "mandate_note": "Pages 145, 146 and 149 to 151 call for ending categorical parole, case-by-case parole only, repeal of TPS designations and legislated parole standards, and an end to diverting USCIS resources to DACA and mass parole; the record reflects this.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-12-22",
+    "flags": [
+      "court_status date and URL moved to the 2026-12-21 Ninth Circuit opinion, the latest court event.",
+      "Relation of the reported 2026-12-08 Ninth Circuit ruling to the 2026-12-21 opinion unresolved; noted in uncertainties."
+    ],
+    "mandate_check": "not_checked",
+    "mandate_note": "Mandate check rests on the prior review; not re-read in this review.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
     "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "Response 2026-12-18 and reply 2026-12-21 filed; administrative stay of 2026-12-11 remains with no ruling, so the Venezuela termination stays operative and implemented holds pending decision.",
+        "result": "supports",
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26A841.html"
+      },
+      {
+        "note": "Read 2026-12-29: opinion on remand filed 2026-12-21, affirmed; no reference to a 2026-12-08 decision. Court status moved to this latest event; the Supreme Court stay keeps the termination operative, consistent with implemented.",
+        "result": "supports",
+        "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724.pdf"
+      },
+      {
+        "note": "Read 2026-12-29: entries through 2026-12-21 (response, amicus briefs, reply, supplemental letter); no ruling on the application.",
         "result": "supports",
         "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26A841.html"
       }
@@ -323,6 +344,13 @@
       "publisher": "Supreme Court of the United States",
       "title": "Docket No. 26A841, Mullin v. National TPS Alliance",
       "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26A841.html"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "court",
+      "publisher": "U.S. Court of Appeals for the Ninth Circuit",
+      "title": "Opinion on remand, National TPS Alliance v. Mullin, No. 25-5724 (9th Cir.)",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724.pdf"
     }
   ],
   "stage": "implemented",
@@ -418,10 +446,17 @@
       "kind": "court",
       "source": "Supreme Court of the United States",
       "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26A841.html"
+    },
+    {
+      "date": "2026-12-21",
+      "event": "The Ninth Circuit (Wardlaw, Mendoza and Johnstone; opinion by Wardlaw) files a published opinion on remand from the Supreme Court in National TPS Alliance v. Mullin (No. 25-5724), reconsidering its earlier decision in light of Mullin v. Doe and affirming the partial summary judgment setting aside the Venezuela TPS vacatur and termination; the Supreme Court administrative stay of 2026-12-11 in No. 26A841 remains in place.",
+      "kind": "court",
+      "source": "U.S. Court of Appeals for the Ninth Circuit",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724.pdf"
     }
   ],
   "title": "End categorical parole programs and Temporary Protected Status designations",
   "tracked": true,
-  "uncertainties": "The Supreme Court's 2025 orders on CHNV parole and on Venezuela TPS were not sourced. Country-level TPS terminations: CRS fact sheet R49346 of 2026-09-10, read on 2026-10-26 in a copy at EveryCRSReport (a third-party host), lists termination dates for thirteen countries (fourteen designations): Afghanistan (2025-07-14), Burma (2026-01-26), Cameroon (2025-08-04), Ethiopia (2026-02-13), Haiti (2025-09-02), Honduras (2025-09-08), Nepal (2025-08-05), Nicaragua (2025-09-08), Somalia (2026-03-17), South Sudan (2026-01-05), Syria (2025-11-21), Venezuela (2025-04-07 and 2025-11-07) and Yemen (2026-05-04); it gives no Federal Register citations and says only that litigation delayed several effective dates, without naming them. The CRS table gives one date per country, which may not reflect later notices: for Haiti, the termination notice read on GovInfo (90 FR 54733, published 2025-11-28) sets the effective date at 2026-02-03. Apart from Venezuela (2023 designation) and Haiti, no country termination notice was read on the Federal Register. The district-court stays reported for Burma, Ethiopia, Somalia, South Sudan and Yemen, and the Ninth Circuit's 2026-02-09 stay of an order that had vacated the Honduras, Nicaragua and Nepal terminations, rest on a Morgan Lewis client article of June 2026; the stay orders were not read. El Salvador: a USCIS E-Verify bulletin of 2026-09-03 on USCIS's GovDelivery account said the designation was set to terminate on 2026-09-09 and that employment authorization documents were extended to that date; CRS reports a USCIS alert of 2026-09-09 that an announcement would be made at the appropriate time; a news report of 2026-09-10 (UnoTV, citing CNN) quotes an unnamed DHS spokesperson saying current holders keep their protection until an announcement; no Federal Register notice on El Salvador was found, so the status after 2026-09-09 rests on those statements. DACA: the USCIS page retrieved is an undated snapshot that does not show 2025 or 2026 developments; Fifth Circuit and Texas work-permit rulings were not checked. The 2026-10-02 Venezuela preservation date has passed and its effect was not checked. Primary lift: the Federal Register records for the CHNV and Family Reunification Parole notices and the Venezuela TPS notice were read and match the record; EO 14165's Federal Register citation was confirmed from the API listing without reading its full text. Mullin v. Doe was read in summary form; it is cited as 609 U.S. 324 on the 2026-10-05 order list. The court_status state is changed from vacated to upheld because the latest court actions let the terminations proceed rather than vacate agency action. Independent review of 2026-10-16: the 2026-09-09 lapse of the El Salvador designation was removed from the timeline because it is the absence of a DHS action, reported then only by an advocacy alert (National Immigration Project, an advocacy group); it remains in the summary on the strength of the news report of 2026-09-10 and, since 2026-10-26, the E-Verify bulletin and the CRS fact sheet. Update 2026-12-15: the 2026-12-11 order and the docket page for No. 26A841 were opened on supremecourt.gov; neither names the TPS designation, and the Venezuela identification comes from two SCOTUSblog reports (2026-11-19, on the earlier withdrawn application No. 26A714, and 2026-12-10, on No. 26A841 itself). The stay application and the Ninth Circuit's 2026-12-08 decision were not read; the decision's date and holding rest on SCOTUSblog. The order is an administrative stay, not a ruling on the merits, and the court_status state is pending because no decision on the application has been made; while the stay lasts, that order does not block the Venezuela termination, consistent with the stage of implemented. Upheld was considered and not adopted, since no court has ruled for the government on the application. If the Court denies the application after 2026-12-18, the Venezuela termination would again be set aside and the stage and court_status would need review. Update 2026-12-18: the docket page for No. 26A841 (read on supremecourt.gov) shows no entry after the 2026-12-11 administrative stay, and no response, reply or order was visible at the 2026-12-18 12 p.m. response deadline; the 2026-12-14 order list and 2026-12-16 miscellaneous orders do not mention it. The three December Federal Register notices were read on federalregister.gov; the reason for the replacement of the 2025-12-15 parole termination notice was not read, and any court challenge to the new notices was not checked. Independent review 2026-12-18: the three December notices were read on federalregister.gov (the Family Reunification Parole notice in its first 100,000 characters). The replacement Family Reunification Parole notice gives its reason as the 2026-01-24 preliminary injunction in Svitlana Doe v. Mullin (D. Mass.), which this record otherwise does not list; that order was not read and is known only from DHS's description. The Supreme Court docket in No. 26A841 showed no ruling on the application as of the 2026-12-18 response deadline in one search. Update 2026-12-22: the docket page for No. 26A841, read on supremecourt.gov, shows the 2026-12-18 response and 2026-12-21 reply and no ruling; this supersedes the earlier note that no response was visible.",
-  "updated_at": "2026-12-22"
+  "uncertainties": "The Supreme Court's 2025 orders on CHNV parole and on Venezuela TPS were not sourced. Country-level TPS terminations: CRS fact sheet R49346 of 2026-09-10, read on 2026-10-26 in a copy at EveryCRSReport (a third-party host), lists termination dates for thirteen countries (fourteen designations): Afghanistan (2025-07-14), Burma (2026-01-26), Cameroon (2025-08-04), Ethiopia (2026-02-13), Haiti (2025-09-02), Honduras (2025-09-08), Nepal (2025-08-05), Nicaragua (2025-09-08), Somalia (2026-03-17), South Sudan (2026-01-05), Syria (2025-11-21), Venezuela (2025-04-07 and 2025-11-07) and Yemen (2026-05-04); it gives no Federal Register citations and says only that litigation delayed several effective dates, without naming them. The CRS table gives one date per country, which may not reflect later notices: for Haiti, the termination notice read on GovInfo (90 FR 54733, published 2025-11-28) sets the effective date at 2026-02-03. Apart from Venezuela (2023 designation) and Haiti, no country termination notice was read on the Federal Register. The district-court stays reported for Burma, Ethiopia, Somalia, South Sudan and Yemen, and the Ninth Circuit's 2026-02-09 stay of an order that had vacated the Honduras, Nicaragua and Nepal terminations, rest on a Morgan Lewis client article of June 2026; the stay orders were not read. El Salvador: a USCIS E-Verify bulletin of 2026-09-03 on USCIS's GovDelivery account said the designation was set to terminate on 2026-09-09 and that employment authorization documents were extended to that date; CRS reports a USCIS alert of 2026-09-09 that an announcement would be made at the appropriate time; a news report of 2026-09-10 (UnoTV, citing CNN) quotes an unnamed DHS spokesperson saying current holders keep their protection until an announcement; no Federal Register notice on El Salvador was found, so the status after 2026-09-09 rests on those statements. DACA: the USCIS page retrieved is an undated snapshot that does not show 2025 or 2026 developments; Fifth Circuit and Texas work-permit rulings were not checked. The 2026-10-02 Venezuela preservation date has passed and its effect was not checked. Primary lift: the Federal Register records for the CHNV and Family Reunification Parole notices and the Venezuela TPS notice were read and match the record; EO 14165's Federal Register citation was confirmed from the API listing without reading its full text. Mullin v. Doe was read in summary form; it is cited as 609 U.S. 324 on the 2026-10-05 order list. The court_status state is changed from vacated to upheld because the latest court actions let the terminations proceed rather than vacate agency action. Independent review of 2026-10-16: the 2026-09-09 lapse of the El Salvador designation was removed from the timeline because it is the absence of a DHS action, reported then only by an advocacy alert (National Immigration Project, an advocacy group); it remains in the summary on the strength of the news report of 2026-09-10 and, since 2026-10-26, the E-Verify bulletin and the CRS fact sheet. Update 2026-12-15: the 2026-12-11 order and the docket page for No. 26A841 were opened on supremecourt.gov; neither names the TPS designation, and the Venezuela identification comes from two SCOTUSblog reports (2026-11-19, on the earlier withdrawn application No. 26A714, and 2026-12-10, on No. 26A841 itself). The stay application and the Ninth Circuit's 2026-12-08 decision were not read; the decision's date and holding rest on SCOTUSblog. The order is an administrative stay, not a ruling on the merits, and the court_status state is pending because no decision on the application has been made; while the stay lasts, that order does not block the Venezuela termination, consistent with the stage of implemented. Upheld was considered and not adopted, since no court has ruled for the government on the application. If the Court denies the application after 2026-12-18, the Venezuela termination would again be set aside and the stage and court_status would need review. Update 2026-12-18: the docket page for No. 26A841 (read on supremecourt.gov) shows no entry after the 2026-12-11 administrative stay, and no response, reply or order was visible at the 2026-12-18 12 p.m. response deadline; the 2026-12-14 order list and 2026-12-16 miscellaneous orders do not mention it. The three December Federal Register notices were read on federalregister.gov; the reason for the replacement of the 2025-12-15 parole termination notice was not read, and any court challenge to the new notices was not checked. Independent review 2026-12-18: the three December notices were read on federalregister.gov (the Family Reunification Parole notice in its first 100,000 characters). The replacement Family Reunification Parole notice gives its reason as the 2026-01-24 preliminary injunction in Svitlana Doe v. Mullin (D. Mass.), which this record otherwise does not list; that order was not read and is known only from DHS's description. The Supreme Court docket in No. 26A841 showed no ruling on the application as of the 2026-12-18 response deadline in one search. Update 2026-12-22: the docket page for No. 26A841, read on supremecourt.gov, shows the 2026-12-18 response and 2026-12-21 reply and no ruling; this supersedes the earlier note that no response was visible. Update 2026-12-29: the Ninth Circuit opinion dated 2026-12-21 (No. 25-5724) was read in part; how it relates to the 2026-12-08 decision reported earlier (an amended or companion filing) was not established. The No. 26A841 docket, read on 2026-12-29 in a stored copy, shows no entry after 2026-12-21. Independent review 2026-12-29: the Ninth Circuit opinion of 2026-12-21 describes itself as a published opinion on remand and cites no decision of 2026-12-08; the 2026-12-08 ruling reported by SCOTUSblog may be an earlier order or a reporting error and was not verified. Its footnote 2 describes a Ninth Circuit administrative stay effective until seven days after publication, which was not traced further. The No. 26A841 docket read on supremecourt.gov lists a supplemental letter from the government on 2026-12-21, whose content was not read.",
+  "updated_at": "2026-12-29"
 }

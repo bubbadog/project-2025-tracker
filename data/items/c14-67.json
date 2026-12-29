@@ -2,9 +2,9 @@
   "agency": "HHS",
   "blockers": [],
   "chapter": "14",
-  "confidence": 50,
-  "confidence_label": "low",
-  "confidence_reason": "Page 496 was checked against the chapter text, and the HHS Section 504 final rule public inspection copy on public-inspection.federalregister.gov was read in this review and found not to address the three subjects; the not_started stage rests on absence checks run through 2026-10-19 and is capped at 50.",
+  "confidence": 58,
+  "confidence_label": "medium",
+  "confidence_reason": "Fourteen checks are in view: Federal Register API searches for each subject, the HHS Unified Agenda read in full with three OCR entries opened, HHS civil rights pages, the H.R. 3864 text and the 2026 Section 504 final rule; none shows the recommended rules, but the latest checks date from early November 2026 and one Federal Register record could not be opened.",
   "durability": {
     "level": "medium",
     "why": "A final rule would need notice and comment to reverse, but none exists on these subjects."
@@ -42,6 +42,10 @@
     {
       "date": "2026-12-25",
       "note": "Correction 2026-12-25: 11 earlier source checks from the documented systematic check of October 2026, left out when a later review was saved, were put back. Stage and confidence are unchanged; the confidence was set while those checks were missing from the record, so the next independent review rates it again."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: confidence rated again with all 14 restored source checks in view; set to 58. Stage unchanged."
     }
   ],
   "id": "c14-67",
@@ -69,15 +73,14 @@
   "review": {
     "alternative": "Proposed 5 with a parallel match on H.R. 3864.",
     "flags": [
-      "confidence lowered to the not_started cap of 50",
-      "2025-12-19 proposal and 2026-11-03 final rule on the gender dysphoria exclusion removed from the timeline (different Section 504 subject); kept as context in sources and status_summary",
-      "uncertainties wording on retrieval replaced with host-based wording"
+      "Re-rated with restored checks; not_started cap does not apply (14 checks).",
+      "Section 504 final rule check restated as supports for not_started."
     ],
-    "mandate_check": "verified",
-    "mandate_note": "Page 496 asks OCR to issue and finalize the Trump-era draft rules on crisis standards of care and QALYs and to reissue and finalize the withdrawn rule on discriminatory application of assisted suicide and denial of life-saving treatment to disabled newborns; the proposal matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-11-03",
-    "reviewer": "independent review",
+    "mandate_check": "not_checked",
+    "mandate_note": "Mandate check rests on the prior review of 2026-11-03 (page 496).",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "2026-10-18 (reviewer variant): value assessment with disability discrimination, all types: 0 documents.",
@@ -140,8 +143,8 @@
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22crisis+standards+of+care%22&conditions[publication_date][gte]=2025-01-20&order=newest"
       },
       {
-        "note": "OCR final rule, RIN 0945-AA27, 45 CFR part 84, effective 60 days after publication, clarifying the gender dysphoria exclusion only; no crisis standards, QALY or newborn provision in the 100,000 characters read, so it does not move the record from not_started.",
-        "result": "does_not_support",
+        "note": "Restated 2026-12-29: the final rule addresses only the gender dysphoria exclusion, so it supports not_started. (earlier result does_not_support) OCR final rule, RIN 0945-AA27, 45 CFR part 84, effective 60 days after publication, clarifying the gender dysphoria exclusion only; no crisis standards, QALY or newborn provision in the 100,000 characters read, so it does not move the record from not_started.",
+        "result": "supports",
         "url": "https://public-inspection.federalregister.gov/2026-22380.pdf"
       },
       {
