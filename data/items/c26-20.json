@@ -41,10 +41,14 @@
     {
       "date": "2026-10-28",
       "note": "On 2026-10-28 wording that described how documents were obtained was replaced with wording that names the host and the kind of copy read; no fact, source, stage or confidence changed. No change of stage or progress."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Freshness check 2026-12-29: Federal Register and news searches rerun; no qualifying action found, not_started kept."
     }
   ],
   "id": "c26-20",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_action",
@@ -156,6 +160,21 @@
         "note": "Treasury list headed 'Agency Rule List - 2026' (216 rows, read by the reviewer on 2026-10-19 to the footer across two fetch pages): no OFAC entry on censorship or surveillance firms; sanctions designations are not agenda items.",
         "result": "supports",
         "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=1500"
+      },
+      {
+        "note": "2026-12-29: Phrase from 2026-10-01: 0 documents.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Great%20Firewall%22&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01&per_page=40&order=newest"
+      },
+      {
+        "note": "2026-12-29: Terms censorship China from 2026-10-01: 0 documents.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=censorship%20China&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01"
+      },
+      {
+        "note": "2026-12-29: BIS documents from 2026-10-01 with Entity List and surveillance: 0.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Entity%20List%22%20surveillance&conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01"
       }
     ]
   },
@@ -201,6 +220,6 @@
   "timeline": [],
   "title": "Sanction firms, including U.S. firms, that enable China's Great Firewall censorship",
   "tracked": true,
-  "uncertainties": "No sanctions designation or export-control listing aimed at companies supporting Chinese internet censorship or the Great Firewall was found since 2025-01-20. Federal Register text searches can miss listings worded differently; OFAC list entries and State visa restrictions were not reviewed separately, the BIS newsroom could not be fetched and state.gov is blocked. H.R. 10670 concerns Chinese AI models on government devices, not sanctions. The Unified Agenda rule lists on reginfo.gov for Commerce and Treasury (headed 'Agency Rule List - 2026') list no censorship-related entry; designations are not agenda items, so this check adds little. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-28"
+  "uncertainties": "No sanctions designation or export-control listing aimed at companies supporting Chinese internet censorship or the Great Firewall was found since 2025-01-20. Federal Register text searches can miss listings worded differently; OFAC list entries and State visa restrictions were not reviewed separately, the BIS newsroom could not be fetched and state.gov is blocked. H.R. 10670 concerns Chinese AI models on government devices, not sanctions. The Unified Agenda rule lists on reginfo.gov for Commerce and Treasury (headed 'Agency Rule List - 2026') list no censorship-related entry; designations are not agenda items, so this check adds little. Checked systematically on 2026-10-19. A check on 2026-12-29 searched the Federal Register from 2026-10-01 for Great Firewall, for censorship with China, and for BIS Entity List documents mentioning surveillance (no documents in any), and ran news searches. Grounds of the BIS additions reported for December 2026 were not read in the rule itself.",
+  "updated_at": "2026-12-29"
 }

@@ -2,9 +2,9 @@
   "agency": "VA (VBA)",
   "blockers": [],
   "chapter": "20",
-  "confidence": 63,
+  "confidence": 64,
   "confidence_label": "medium",
-  "confidence_reason": "Chapter text page 650 checked. Five checks documented: (1) Federal Register API with a variant, supports (nothing qualifying); (2) Unified Agenda VA list, 62 rules read on 2026-10-19, supports but weakly informative for contracting; (3) congress.gov and govinfo search, partial (H.R. 3854 not opened); (4) VA news homepage, supports; (5) one news search, supports. Confidence 63 with one weakly informative and one partial check.",
+  "confidence_reason": "Chapter text page 650 rests on the prior review. Not_started rests on the documented absence checks, a Federal Register query of 2026-12-29 with no results and the VA release of 2026-10-29, read in review, which describes federal hiring rather than contractor processing. Contract task orders are not always publicized, so confidence stays medium.",
   "durability": {
     "level": "low",
     "why": "Nothing exists to assess; contract vehicles are reversible."
@@ -42,10 +42,18 @@
     {
       "date": "2026-10-28",
       "note": "On 2026-10-28 wording that described how documents were obtained was replaced with wording that names the host and the kind of copy read; no fact, source, stage or confidence changed. No change of stage or progress."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Freshness check 2026-12-29: Federal Register and news searches rerun; no qualifying action found, not_started kept."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: the VA hiring release of 2026-10-29 was opened and confirms federal hiring, not a contractor shift; not_started kept."
     }
   ],
   "id": "c20-14",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_action",
@@ -73,13 +81,13 @@
       "url": "https://www.govexec.com/workforce/2026/01/vas-reorganization-staffing-caps-result-previous-overhiring-officials-say/411032"
     },
     "flags": [
-      "Existing source_checks labeled does_not_support for the Federal Register rerun, congress.gov search, VA news page and news search record that nothing qualifying was found; under the rubric they read as supports."
+      "The VA release was known to the researcher from a search listing; it was opened and read in review and only appears in uncertainties."
     ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Page 650 recommends a more blended VBA workforce with more claims contractors so federal staff make final decisions, stronger acquisition outreach to top contractors, and a knowledge exchange with private firms doing similar work. The proposal matches.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "mandate_check": "verified",
+    "mandate_note": "Rests on the prior review of printed page 650 (expand contractor claims processing and a private-sector knowledge exchange); not reopened in this review.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "2026-10-18: reviewer rerun with terms Veterans Benefits Administration, contractors, claims since 2025-01-20: 12 documents (VA and RRB Privacy Act notices, Unified Agenda introduction 2026-08-14, FAR overhaul proposed rule 2026-06-23); none on VBA claims contractors or a knowledge exchange. Researcher VA-filtered query on claims processing contractor returned 3 Privacy Act notices.",
@@ -111,6 +119,21 @@
         "note": "Reviewer opened the VA list on 2026-10-19: 62 rules; no title concerns VBA use of contractors for claims processing, the acquisition workforce or outreach, or a knowledge exchange with private firms. Contracting choices are not normally rulemaking subjects, so the check is weakly informative.",
         "result": "supports",
         "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=2900"
+      },
+      {
+        "note": "2026-12-29: VA documents from 2026-10-01 with phrase claims processing: 0.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22claims%20processing%22&conditions%5Bagencies%5D%5B%5D=veterans-affairs-department&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01&per_page=40&order=newest"
+      },
+      {
+        "note": "2026-12-29: News search result (2026-10-29): VA plans to hire more than 2,000 federal claims employees in FY2027; no contractor expansion or exchange.",
+        "result": "supports",
+        "url": "https://news.va.gov/press-room/va-hiring-2000-employees-to-process-rising-number-of-veteran-claims/"
+      },
+      {
+        "note": "2026-12-29 review: VA release of 2026-10-29 opened and read; plans to hire more than 2,000 federal claims employees in fiscal year 2027 (more than 13,000 already on board); no mention of contractors or private-sector claims processing. Supports not_started.",
+        "result": "supports",
+        "url": "https://news.va.gov/press-room/va-hiring-2000-employees-to-process-rising-number-of-veteran-claims/"
       }
     ]
   },
@@ -163,6 +186,13 @@
       "publisher": "Orange Slices",
       "title": "Signature Choice III wins $517M VA Claims Processing and Customer Services IDC",
       "url": "https://orangeslices.ai/signature-choice-iii-wins-517m-va-claims-processing-and-customer-services-contract/"
+    },
+    {
+      "date": "2026-10-29",
+      "kind": "primary",
+      "publisher": "U.S. Department of Veterans Affairs",
+      "title": "VA hiring 2,000+ employees to process rising number of Veteran claims",
+      "url": "https://news.va.gov/press-room/va-hiring-2000-employees-to-process-rising-number-of-veteran-claims/"
     }
   ],
   "stage": "not_started",
@@ -170,6 +200,6 @@
   "timeline": [],
   "title": "Build a blended VBA workforce with more claims contractors and a private-sector exchange",
   "tracked": true,
-  "uncertainties": "No VBA action expanding contractor processing of benefit claims, outreach to top contractors or a private-sector knowledge exchange was found since 2025-01-20. VA's 2025 workforce reduction of about 30,000 through attrition, reported in news sources, is a staffing cut rather than a contractor shift, and a claims contract of 2026-09-29 covers VHA community care claims. Federal Register searches found only privacy notices and unrelated rules; a congress.gov and govinfo search found CRS reports and older bills, and H.R. 3854 was not opened; the VA news homepage showed nothing; one news search returned older items. The VA list in the reginfo.gov Unified Agenda (Agency Rule List - 2026, 62 rules) holds no related entry. VBA task orders are not always publicized. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-28"
+  "uncertainties": "No VBA action expanding contractor processing of benefit claims, outreach to top contractors or a private-sector knowledge exchange was found since 2025-01-20. VA's 2025 workforce reduction of about 30,000 through attrition, reported in news sources, is a staffing cut rather than a contractor shift, and a claims contract of 2026-09-29 covers VHA community care claims. Federal Register searches found only privacy notices and unrelated rules; a congress.gov and govinfo search found CRS reports and older bills, and H.R. 3854 was not opened; the VA news homepage showed nothing; one news search returned older items. The VA list in the reginfo.gov Unified Agenda (Agency Rule List - 2026, 62 rules) holds no related entry. VBA task orders are not always publicized. Checked systematically on 2026-10-19. A check on 2026-12-29 searched Federal Register VA documents from 2026-10-01 for claims processing (none) and ran news searches on VBA claims contractors. A VA release of 2026-10-29 announces plans to hire more than 2,000 claims employees in fiscal year 2027, which is federal hiring rather than the contractor shift recommended; no VBA contractor expansion or private-sector exchange was seen.",
+  "updated_at": "2026-12-29"
 }

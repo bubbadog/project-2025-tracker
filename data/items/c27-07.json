@@ -4,15 +4,15 @@
     "Statutory change would be needed to remove the Commission's administrative adjudication authority"
   ],
   "chapter": "27",
-  "confidence": 68,
-  "confidence_label": "medium",
-  "confidence_reason": "Absence of action rests on five documented checks: (1) Federal Register API queries (SEC administrative proceedings, Rules of Practice, final SEC rules amending the Rules of Practice, with three rules read) found nothing on forum (supports); (2) Unified Agenda: the SEC rule list on reginfo.gov was read in full on 2026-10-19 with no matching entry (supports, informative for the rule route); (3) two congress.gov and GovInfo searches with the reported text of H.R. 9329 read found no forum change (supports); (4) the SEC press release page showed nothing (supports); (5) one news search found only a 2024 report (supports). Set at 68 rather than 70 because the SEC could stop using administrative proceedings by enforcement practice without a rule, which the agenda would not show, and the H.R. 9329 status file was not fetched.",
+  "confidence": 80,
+  "confidence_label": "high",
+  "confidence_reason": "Chapter page 833 checked and the introduced text of H.R. 432 read on govinfo.gov; a bill introduced with no later action fits proposed at 5.",
   "durability": {
     "level": "low",
     "why": "Litigation forum choices are Commission practice and can change without rulemaking."
   },
   "est_completion": {
-    "basis": "Inference: practice is already shifting to court for penalty cases after Jarkesy, but nothing formal is pending.",
+    "basis": "Inference: a governmentwide removal bill was introduced in January 2025 with no later action seen.",
     "window": "unknown"
   },
   "headline": false,
@@ -36,10 +36,18 @@
     {
       "date": "2026-10-19",
       "note": "Independent review read the SEC Unified Agenda rule list on reginfo.gov and found no administrative proceedings entry; not_started kept and confidence raised from 62 to 68."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "News sweep 2026-12-29: found H.R. 432 of 2025-01-15, a bill allowing removal of agency adjudications to district court, missed by earlier checks (govinfo.gov); stage not_started to proposed (5)."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: accepted not_started to proposed 5 after reading the introduced text of H.R. 432 on govinfo; replaced the unread congress.gov text link; restored dropped uncertainty details; earlier source checks restated for the new stage."
     }
   ],
   "id": "c27-07",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "direct",
   "mechanism": "mixed",
@@ -47,7 +55,7 @@
     833
   ],
   "position": "SEC Administration",
-  "progress": 0,
+  "progress": 5,
   "proposal": "The Mandate recommends eliminating SEC administrative proceedings other than stop orders on defective registration statements, since the enforcement system does not need both district court cases and proceedings. As an alternative it would let respondents elect an administrative forum or an ordinary Article III federal court.",
   "related_ids": [
     "c27-01",
@@ -61,25 +69,28 @@
   "research_agent": "N27",
   "restates_ids": [],
   "review": {
-    "flags": [],
-    "mandate_check": "not_checked",
-    "mandate_note": "Per the record's page and proposal fields (p. 833), the text asks to eliminate SEC administrative proceedings other than stop orders on defective registration statements or, as an alternative, let respondents elect an administrative forum or an Article III court. The chapter text was not available in this run, so the paraphrase was not rechecked against the page.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "flags": [
+      "congress.gov text source replaced by the govinfo text, which was read.",
+      "Earlier uncertainty details dropped in research restored."
+    ],
+    "mandate_check": "verified",
+    "mandate_note": "Page 833 asks to eliminate SEC administrative proceedings except stop orders on defective registration statements, or alternatively let respondents elect an administrative forum or an Article III court. H.R. 432 gives respondents before any agency hearing officer a removal option, which matches the alternative; it is broader than the SEC but includes it, so match stays direct.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
-        "note": "2026-10-18 (reviewer variant): SEC final rules since 2025-01-20: 3 documents (2025-09-19 Rules of Practice stay change, 2025-12-31 delegation, 2026-07-20 delegations modernization); none on forum.",
+        "note": "Restated 2026-12-29 for proposed 5: absence of an operative SEC step is consistent with proposed. (earlier result supports) 2026-10-18 (reviewer variant): SEC final rules since 2025-01-20: 3 documents (2025-09-19 Rules of Practice stay change, 2025-12-31 delegation, 2026-07-20 delegations modernization); none on forum.",
         "result": "supports",
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Rules+of+Practice%22&conditions[agencies][]=securities-and-exchange-commission&conditions[type][]=RULE&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
       },
       {
-        "note": "2026-10-18: reviewer read: amends Rule 431(e) to end automatic stays of staff decisions making registration statements and Regulation A statements effective; no change to administrative proceedings or forum.",
+        "note": "Restated 2026-12-29 for proposed 5: absence of an operative SEC step is consistent with proposed. (earlier result supports) 2026-10-18: reviewer read: amends Rule 431(e) to end automatic stays of staff decisions making registration statements and Regulation A statements effective; no change to administrative proceedings or forum.",
         "result": "supports",
         "url": "https://www.federalregister.gov/documents/2025/09/19/2025-18237/commissions-rules-of-practice"
       },
       {
-        "note": "2026-10-18: reviewer read: moves registration and cancellation functions among staff offices, effective 2026-07-26; no ALJ or forum change.",
+        "note": "Restated 2026-12-29 for proposed 5: absence of an operative SEC step is consistent with proposed. (earlier result supports) 2026-10-18: reviewer read: moves registration and cancellation functions among staff offices, effective 2026-07-26; no ALJ or forum change.",
         "result": "supports",
         "url": "https://www.federalregister.gov/documents/2026/07/20/2026-14540/modernization-of-delegations-of-authority-to-commission-staff"
       },
@@ -94,25 +105,45 @@
         "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=securities-and-exchange-commission&conditions[type][]=PRORULE&conditions[term]=practice&conditions[publication_date][gte]=2025-01-20&per_page=20&order=newest"
       },
       {
-        "note": "2026-10-18: reviewer search (congress.gov, govinfo.gov) surfaced H.R. 9329; reported text read: penalty counting changes in section 801, no end to administrative proceedings and no respondent election.",
+        "note": "Restated 2026-12-29 for proposed 5: absence of an operative SEC step is consistent with proposed. (earlier result supports) 2026-10-18: reviewer search (congress.gov, govinfo.gov) surfaced H.R. 9329; reported text read: penalty counting changes in section 801, no end to administrative proceedings and no respondent election.",
         "result": "supports",
         "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9329rh/xhtml/BILLS-119hr9329rh.html"
       },
       {
-        "note": "2026-10-18 (researcher): first 25 items; nothing on administrative proceedings or forum election.",
+        "note": "Restated 2026-12-29 for proposed 5: absence of an operative SEC step is consistent with proposed. (earlier result supports) 2026-10-18 (researcher): first 25 items; nothing on administrative proceedings or forum election.",
         "result": "supports",
         "url": "https://www.sec.gov/newsroom/press-releases"
       },
       {
-        "note": "2026-10-18 (researcher news search): 2024 report before the window; no 2025 or 2026 report of an SEC decision on the forum.",
+        "note": "Restated 2026-12-29 for proposed 5: absence of an operative SEC step is consistent with proposed. (earlier result supports) 2026-10-18 (researcher news search): 2024 report before the window; no 2025 or 2026 report of an SEC decision on the forum.",
         "result": "supports",
         "url": "https://corpgov.law.harvard.edu/2024/09/16/sec-dismisses-in-house-proceedings-against-accountants-following-jarkesy/"
       },
       {
         "date": "2026-10-19",
-        "note": "SEC list headed 'Agency Rule List - 2026' (agency named Securities and Exchange Commission, 38 rules: 2 prerule, 36 proposed, on offerings, disclosure, crypto assets, custody, Form PF, proxy rules and market structure), read to the footer by the reviewer on 2026-10-19; no entry on administrative proceedings, Rules of Practice, administrative law judges or forum choice. Informative for the rule route, though the SEC can also change practice through enforcement choices.",
+        "note": "Restated 2026-12-29 for proposed 5: absence of an operative SEC step is consistent with proposed. (earlier result supports) SEC list headed 'Agency Rule List - 2026' (agency named Securities and Exchange Commission, 38 rules: 2 prerule, 36 proposed, on offerings, disclosure, crypto assets, custody, Form PF, proxy rules and market structure), read to the footer by the reviewer on 2026-10-19; no entry on administrative proceedings, Rules of Practice, administrative law judges or forum choice. Informative for the rule route, though the SEC can also change practice through enforcement choices.",
         "result": "supports",
         "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=3235"
+      },
+      {
+        "note": "2026-12-29: SEC documents from 2026-10-01: 7 self-regulatory organization notices and orders; none on the SEC administrative forum. Restated for proposed: no operative SEC step, consistent with proposed.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Rules%20of%20Practice%22&conditions%5Bagencies%5D%5B%5D=securities-and-exchange-commission&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01"
+      },
+      {
+        "note": "2026-12-29: H.R. 432 introduced 2025-01-15, a qualifying bill; supports proposed (restated for the new stage).",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/app/details/BILLS-119hr432ih"
+      },
+      {
+        "note": "Read 2026-12-29: introduced text amends 5 U.S.C. 702 to allow removal of an action before an agency hearing officer to district court; no deadline or effective date. Supports proposed 5.",
+        "result": "supports",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr432ih/html/BILLS-119hr432ih.htm"
+      },
+      {
+        "note": "congress.gov text page could not be opened in this review; replaced in sources by the govinfo text.",
+        "result": "unreachable",
+        "url": "https://www.congress.gov/bill/119th-congress/house-bill/432/text"
       }
     ]
   },
@@ -158,13 +189,35 @@
       "publisher": "Bloomberg Government (Winston & Strawn opinion)",
       "title": "SEC Administrative Judges Risk Being Sidelined Under Paul Atkins",
       "url": "https://news.bgov.com/private-equity/sec-administrative-judges-risk-being-sidelined-under-paul-atkins"
+    },
+    {
+      "date": "2025-01-15",
+      "kind": "primary",
+      "publisher": "U.S. Government Publishing Office",
+      "title": "H.R. 432 (IH), Seventh Amendment Restoration Act",
+      "url": "https://www.govinfo.gov/app/details/BILLS-119hr432ih"
+    },
+    {
+      "date": "2025-01-15",
+      "kind": "primary",
+      "publisher": "U.S. Government Publishing Office",
+      "title": "H.R. 432 (IH), Seventh Amendment Restoration Act, text",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr432ih/html/BILLS-119hr432ih.htm"
     }
   ],
-  "stage": "not_started",
-  "status_summary": "No SEC rule, statement or enacted law eliminating administrative proceedings or creating a respondent election was found. Press reporting dated 2025-05 says the SEC filed several contested fraud actions in federal court in April 2025, consistent with the 2024-06-27 Supreme Court decision in SEC v. Jarkesy, but that reporting does not say administrative proceedings were discontinued. No 119th Congress bill on this subject was identified in the searches run.",
-  "timeline": [],
+  "stage": "proposed",
+  "status_summary": "H.R. 432, the Seventh Amendment Restoration Act, introduced 2025-01-15 and referred to the House Judiciary Committee, would allow a person facing an action before an agency hearing officer to remove it to a federal district court, which corresponds to the alternative of a respondent election. No SEC rule or enacted law eliminating administrative proceedings or creating such an election was found. Press reporting dated 2025-05 says the SEC filed several contested fraud actions in federal court in April 2025, consistent with the 2024-06-27 decision in SEC v. Jarkesy, but it does not say administrative proceedings were discontinued.",
+  "timeline": [
+    {
+      "date": "2025-01-15",
+      "event": "H.R. 432, Seventh Amendment Restoration Act, introduced by Rep. Hageman and referred to the House Judiciary Committee; it would amend 5 U.S.C. 702 to let a person facing an action before an agency hearing officer (an administrative law judge or other agency employee authorized to hear it) remove the action to the federal district court where the person resides or has a principal place of business.",
+      "kind": "primary",
+      "source": "U.S. Government Publishing Office",
+      "url": "https://www.govinfo.gov/app/details/BILLS-119hr432ih"
+    }
+  ],
   "title": "Eliminate SEC administrative proceedings or let respondents elect a federal court",
   "tracked": true,
-  "uncertainties": "No SEC rule, statement or enacted law eliminating administrative proceedings or creating a respondent election was found. SEC final rules since 2025 that touch the Rules of Practice concern stays of staff decisions and delegations. H.R. 9329, reported 2026-09-03, changes penalty counting and does not end administrative proceedings; its bill status file was not fetched. Reporting of April 2025 federal court filings after SEC v. Jarkesy does not say proceedings were discontinued, and the D&O Diary date is approximate. The SEC Unified Agenda rule list on reginfo.gov (headed 'Agency Rule List - 2026', 38 rules) lists no rulemaking on administrative proceedings or forum. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-19"
+  "uncertainties": "H.R. 432 applies to agencies generally and was not written for the SEC alone. Its introduced text was read on govinfo.gov in the independent review of 2026-12-29 (the congress.gov text page could not be opened); it lets a person facing an action before an agency hearing officer remove it to district court, and whether it reaches matters heard by the Commission itself rather than an administrative law judge or other employee is not stated. No later committee action was seen. No SEC rule or enacted law eliminating administrative proceedings or creating an election was found; SEC final rules since 2025 touching the Rules of Practice concern stays of staff decisions and delegations. H.R. 9329 changes penalty counting and does not end administrative proceedings. The SEC Unified Agenda list on reginfo.gov lists no rulemaking on the forum. Checked on 2026-12-29. Earlier checks retained: H.R. 9329 was reported 2026-09-03 and its bill status file was not fetched; the D&O Diary date for the April 2025 federal court filings is approximate; the SEC Unified Agenda list on reginfo.gov was headed 'Agency Rule List - 2026' with 38 rules.",
+  "updated_at": "2026-12-29"
 }

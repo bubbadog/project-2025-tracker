@@ -4,9 +4,9 @@
     "No announcement found"
   ],
   "chapter": "21",
-  "confidence": 66,
+  "confidence": 67,
   "confidence_label": "medium",
-  "confidence_reason": "Five checks documented on 2026-10-19: Federal Register API (supports), Commerce Unified Agenda (supports), congress.gov and govinfo.gov search (supports, CRS R48908), trade.gov About page (supports, neutral on the two units) and a news search (supports). The agenda is weakly informative for an internal reorganization and the agency page does not itemize the two units, so confidence is 66.",
+  "confidence_reason": "Not_started rests on the documented absence checks, a Federal Register query for SelectUSA from 2026-10-01 with no results, and the ITA release of 2026-11-02, read in review, which still reports the two units separately. An internal reorganization could occur without a public notice, so confidence stays medium.",
   "durability": {
     "level": "medium",
     "why": "An internal ITA reorganization could be reversed by a later Assistant Secretary."
@@ -36,10 +36,18 @@
     {
       "date": "2026-10-21",
       "note": "Review label pass (task B17): 1 source check results that reported no qualifying action were relabeled from does_not_support to supports, because for a not_started record the documented absence is what supports the stage; no evidence, stage or confidence changed."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Freshness check 2026-12-29: Federal Register and ITA release search; no qualifying action found, not_started kept."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: the ITA release of 2026-11-02 was opened and lists the two units separately with no merger; not_started kept."
     }
   ],
   "id": "c21-11",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "direct",
   "mechanism": "agency_action",
@@ -60,13 +68,13 @@
   "restates_ids": [],
   "review": {
     "flags": [
-      "Existing check on the 2026-06-22 user-fee notice is labeled does_not_support though it found no reorganization; kept as history, label appears wrong (should be supports)."
+      "The ITA release was known to the researcher from a search listing; it was opened and read in review."
     ],
-    "mandate_check": "confirmed",
-    "mandate_note": "Pages 670-671, Global Markets: consolidate and elevate the Advocacy Center and SelectUSA into an Office of Trade and Investment Advocacy headed by a Deputy Assistant Secretary, which should seek congressional authorization to use FDI tools for reshoring. Paraphrase accurate.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-10-19",
-    "reviewer": "independent AI reviewer (absence checks)",
+    "mandate_check": "verified",
+    "mandate_note": "Rests on the prior review of the chapter text (merge the Advocacy Center and SelectUSA); not reopened in this review.",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "Dated 2026-04-15; Advocacy Center and SelectUSA remain separate Global Markets components; FY2026 cuts proposed and not enacted; H.R. 5248 markup amendment withdrawn, no date in text.",
@@ -113,6 +121,21 @@
         "note": "One standard news search (SelectUSA Advocacy Center reorganization consolidation 2026) returned the CRS report of 2026-04-15, already on the record, and older pieces (a 2012 article on a different reorganization proposal); no report of a consolidation.",
         "result": "supports",
         "url": "https://www.everycrsreport.com/files/2026-04-15_R48908_793f951ea3b75a9a03e023beeb0b3d621d46c5e9.html"
+      },
+      {
+        "note": "2026-12-29: Term SelectUSA from 2026-10-01, all agencies: 0.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=SelectUSA&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01&per_page=40&order=newest"
+      },
+      {
+        "note": "2026-12-29: Search result text: ITA release of 2026-11-02 names the Advocacy Center and SelectUSA separately within Global Markets.",
+        "result": "supports",
+        "url": "https://www.trade.gov/press-release/trump-administration-delivers-838-billion-trade-and-investment-through-department"
+      },
+      {
+        "note": "2026-12-29 review: ITA release of 2026-11-02 opened and read; credits the Advocacy Center and SelectUSA separately within Global Markets results and announces no reorganization or merger. Supports not_started.",
+        "result": "supports",
+        "url": "https://www.trade.gov/press-release/trump-administration-delivers-838-billion-trade-and-investment-through-department"
       }
     ]
   },
@@ -151,6 +174,13 @@
       "publisher": "Congressional Research Service (via EveryCRSReport)",
       "title": "The U.S. and Foreign Commercial Service: Overview and Reform Proposals",
       "url": "https://www.everycrsreport.com/files/2026-04-15_R48908_793f951ea3b75a9a03e023beeb0b3d621d46c5e9.html"
+    },
+    {
+      "date": "2026-11-02",
+      "kind": "primary",
+      "publisher": "International Trade Administration",
+      "title": "Trump Administration Delivers $838 Billion in Trade and Investment Through Department of Commerce's Global Markets Unit",
+      "url": "https://www.trade.gov/press-release/trump-administration-delivers-838-billion-trade-and-investment-through-department"
     }
   ],
   "stage": "not_started",
@@ -158,6 +188,6 @@
   "timeline": [],
   "title": "Consolidate the Advocacy Center and SelectUSA into one trade promotion office",
   "tracked": true,
-  "uncertainties": "The Commerce rule list on reginfo.gov (labeled Agency Rule List - 2026) lists no rulemaking on the Advocacy Center or SelectUSA; the two ITA entries (RINs 0625-AB27 and 0625-AB30) concern trade remedies and tariff inclusions. The CRS report of 2026-04-15 describes the two units as separate, non-statutory parts of Global Markets; the H.R. 5248 markup date is not stated in its text. The trade.gov About page lists ITA's three business units and does not itemize the two offices. An internal reorganization could exist without a Federal Register notice. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-10-21"
+  "uncertainties": "The Commerce rule list on reginfo.gov (labeled Agency Rule List - 2026) lists no rulemaking on the Advocacy Center or SelectUSA; the two ITA entries (RINs 0625-AB27 and 0625-AB30) concern trade remedies and tariff inclusions. The CRS report of 2026-04-15 describes the two units as separate, non-statutory parts of Global Markets; the H.R. 5248 markup date is not stated in its text. The trade.gov About page lists ITA's three business units and does not itemize the two offices. An internal reorganization could exist without a Federal Register notice. Checked systematically on 2026-10-19. A check on 2026-12-29 searched the Federal Register from 2026-10-01 for SelectUSA (no documents) and ran a news search on an ITA reorganization. An ITA press release of 2026-11-02 reports results for the Advocacy Center and SelectUSA as separate parts of Global Markets and announces no merger.",
+  "updated_at": "2026-12-29"
 }

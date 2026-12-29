@@ -44,10 +44,14 @@
     {
       "date": "2026-12-07",
       "note": "Link correction of 2026-12-07: 1 Federal Register API query link(s) in the review source checks were percent-encoded so they open as written; evidence, stage and confidence unchanged."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Freshness check 2026-12-29: Federal Register BIS query and news search rerun; no qualifying action found, not_started kept."
     }
   ],
   "id": "c21-15",
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "parallel",
   "mechanism": "executive_order",
@@ -139,6 +143,16 @@
         "note": "Justice list headed 'Agency Rule List - 2026' (76 rules, read to the footer by the reviewer): no entry on bulk sensitive personal data or countries of concern.",
         "result": "supports",
         "url": "https://www.reginfo.gov/public/do/eAgendaMain?operation=OPERATION_GET_AGENCY_RULE_LIST&currentPub=true&agencyCode=&showStage=active&agencyCd=1100"
+      },
+      {
+        "note": "2026-12-29: BIS documents from 2026-10-01 with phrase personal data: 1, Addressing Remote Access to Advanced Semiconductors (2026-23529), judged by title as unrelated to data exports.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22personal%20data%22&conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-01&per_page=40&order=newest"
+      },
+      {
+        "note": "2026-12-29: Search result: the Justice Department Data Security Program under Executive Order 14117 remains the parallel measure; no BIS data-export rule seen.",
+        "result": "supports",
+        "url": "https://www.justice.gov/nsd/data-security"
       }
     ]
   },
@@ -184,6 +198,6 @@
   "timeline": [],
   "title": "Restrict exports of U.S. persons' personal data to countries of concern by executive order",
   "tracked": true,
-  "uncertainties": "No executive order extending export control authority to personal data and no BIS rule implementing one was found. The parallel Justice Department data security rule under Executive Order 14117 predates the period; the only Federal Register action on it since 2025-01-20 found is a 2025-04-18 correction, and its enforcement was not checked. The Unified Agenda rule lists on reginfo.gov for Commerce and Justice (both headed 'Agency Rule List - 2026') list no data-export rulemaking; BIS entries concern technology and end-use controls. Enacted 119th Congress laws were not read for data-export provisions. Checked systematically on 2026-10-19.",
-  "updated_at": "2026-12-07"
+  "uncertainties": "No executive order extending export control authority to personal data and no BIS rule implementing one was found. The parallel Justice Department data security rule under Executive Order 14117 predates the period; the only Federal Register action on it since 2025-01-20 found is a 2025-04-18 correction, and its enforcement was not checked. The Unified Agenda rule lists on reginfo.gov for Commerce and Justice (both headed 'Agency Rule List - 2026') list no data-export rulemaking; BIS entries concern technology and end-use controls. Enacted 119th Congress laws were not read for data-export provisions. Checked systematically on 2026-10-19. A check on 2026-12-29 searched Federal Register BIS documents from 2026-10-01 for personal data (one result by title, a 2026-11-19 rule on remote access to advanced semiconductors, not a data-export measure) and ran a news search for a new executive order or BIS rule on exports of U.S. persons' data; none was seen.",
+  "updated_at": "2026-12-29"
 }

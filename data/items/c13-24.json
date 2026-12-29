@@ -2,9 +2,9 @@
   "agency": "EPA Office of Radiation and Indoor Air",
   "blockers": [],
   "chapter": "13",
-  "confidence": 45,
-  "confidence_label": "low",
-  "confidence_reason": "Page 427 was re-read and the DOE part 835 proposal was read in part on federalregister.gov in this review; the absence of any EPA action rests on Federal Register and Unified Agenda checks, which cannot be exhaustive.",
+  "confidence": 60,
+  "confidence_label": "medium",
+  "confidence_reason": "Nine checks are in view: Federal Register API searches, the EPA radiation pages, the EPA, NRC and DOE Unified Agenda lists read in full, a bill search and the DOE part 835 proposal; together they show no EPA action, though absence checks cannot be exhaustive and one check rests on a lead-only digest.",
   "durability": {
     "level": "low",
     "why": "No EPA action exists; the order's direction and the NRC proposal do not bind EPA standards and are reversible."
@@ -42,6 +42,10 @@
     {
       "date": "2026-12-25",
       "note": "Correction 2026-12-25: 8 earlier source checks from the documented systematic check of October 2026, left out when a later review was saved, were put back. Stage and confidence are unchanged; the confidence was set while those checks were missing from the record, so the next independent review rates it again."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: confidence rated again with all 9 restored source checks in view; set to 60. Stage unchanged."
     }
   ],
   "id": "c13-24",
@@ -66,11 +70,14 @@
   "research_agent": "R13",
   "restates_ids": [],
   "review": {
-    "flags": [],
-    "mandate_check": "verified",
-    "mandate_note": "Page 427 asks EPA to align its radiation standards with NRC, DOE, DOT and international standards and to reassess the linear no-threshold standard; the record reflects this.",
-    "model": "claude-opus",
-    "reviewed_at": "2026-12-22",
+    "flags": [
+      "Re-rated with restored checks; not_started cap does not apply (9 checks).",
+      "DOE proposal check restated as supports for not_started; digest check downgraded to partial."
+    ],
+    "mandate_check": "not_checked",
+    "mandate_note": "Mandate check rests on the prior review of 2026-12-22 (page 427).",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
     "reviewer": "independent AI reviewer",
     "source_checks": [
       {
@@ -94,8 +101,8 @@
         "url": "https://www.epa.gov/radiation"
       },
       {
-        "note": "2026-10-18: query 'EPA linear no-threshold radiation standards reassess Zeldin 2026'. Results were the EPA LNT perspective page, older GAO and opinion material, and a digest of a news article of 2026-02-23 reporting that the Department of Energy dropped the ALARA principle; the digest does not mention EPA, and no DOE Federal Register document was found to confirm the change. No report of an EPA reassessment.",
-        "result": "supports",
+        "note": "Restated 2026-12-29: the host is a news digest (lead-only), so this check is weak. (earlier result supports) 2026-10-18: query 'EPA linear no-threshold radiation standards reassess Zeldin 2026'. Results were the EPA LNT perspective page, older GAO and opinion material, and a digest of a news article of 2026-02-23 reporting that the Department of Energy dropped the ALARA principle; the digest does not mention EPA, and no DOE Federal Register document was found to confirm the change. No report of an EPA reassessment.",
+        "result": "partial",
         "url": "https://visionias.in/current-affairs/upsc-daily-news-summary/article/2026-02-23/the-hindu/science-and-technology/us-drops-a-core-radiation-safety-rule-as-global-reforms-near"
       },
       {
@@ -117,8 +124,8 @@
         "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=1901-AB75"
       },
       {
-        "note": "DOE proposal 91 FR 83997 would remove ALARA from 10 CFR part 835 and questions LNT, but it is a DOE action with no EPA role seen; parallel context only, so not_started holds.",
-        "result": "does_not_support",
+        "note": "Restated 2026-12-29: the DOE proposal is another agency's action and does not move this EPA record from not_started, so it supports the current stage. (earlier result does_not_support) DOE proposal 91 FR 83997 would remove ALARA from 10 CFR part 835 and questions LNT, but it is a DOE action with no EPA role seen; parallel context only, so not_started holds.",
+        "result": "supports",
         "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25906/revisions-to-occupational-radiation-protection-requirements-to-support-reform-of-nuclear-reactor"
       }
     ]

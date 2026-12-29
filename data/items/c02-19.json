@@ -4,7 +4,7 @@
   "chapter": "02",
   "confidence": 80,
   "confidence_label": "high",
-  "confidence_reason": "Chapter text on printed page 61 checked. The stage-deciding ONDCP statement of drug policy priorities (2025-04-03) was read again on whitehouse.gov in this review and lists reducing overdose deaths with a focus on fentanyl first, with prevention, treatment and supply and border priorities; the new Drug Threat Notice release of 2026-09-15 was also read. The consultation with border enforcement officials remains unconfirmed, which bears on progress, so confidence stays 80.",
+  "confidence_reason": "Chapter text on printed page 61 checked. The stage-deciding ONDCP statement of drug policy priorities (2025-04-03) was read again on whitehouse.gov in this review and lists reducing overdose deaths with a focus on fentanyl first, with prevention, treatment and supply and border priorities; the new Drug Threat Notice release of 2026-09-15 was also read. The consultation with border enforcement officials remains unconfirmed, which bears on progress, so confidence stays 80. On 2026-12-29 the refutation evidence was confirmed: no document amends Executive Order 14367, and the December 2026 emergency continuation and ONDCP release continue the fentanyl emphasis.",
   "durability": {
     "level": "medium",
     "why": "The HALT Fentanyl Act is a statute, while the priorities statement, strategy and executive order can be changed by a later administration."
@@ -42,10 +42,18 @@
     {
       "date": "2026-11-10",
       "note": "Refutation check on 2026-11-10 found no reversal of the fentanyl priority and added the ONDCP Drug Threat Notice on fentanyl analogues of 2026-09-15 to the timeline. Stage and progress unchanged. An independent review on 2026-11-10 confirmed the date and content of the Drug Threat Notice release and re-read the 2025 priorities statement; no correction was needed and confidence stays at 80 (high)."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Refutation check 2026-12-29: no reversal found; added the 2026-12-03 emergency continuation and the 2026-12-16 ONDCP overdose data release. Stage and progress unchanged."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Independent review 2026-12-29: refutation verdict holds confirmed; the December 2026 emergency continuation was read in its public inspection copy and its event text made specific."
     }
   ],
   "id": "c02-19",
-  "last_checked": "2026-11-10",
+  "last_checked": "2026-12-29",
   "layer": 3,
   "match": "partial",
   "mechanism": "mixed",
@@ -56,24 +64,24 @@
   "progress": 70,
   "proposal": "The Mandate says the top drug policy priority should be addressing the fentanyl crisis and reducing overdose deaths, reaffirms prevention, treatment and supply reduction, and says the ONDCP Director should consult federal border enforcement officials.",
   "redteam": {
-    "date": "2026-11-10",
+    "date": "2026-12-29",
     "evidence": [
       {
-        "date": "2026-09-15",
-        "note": "Drug Threat Notice on fentanyl analogues; continues the fentanyl emphasis, not a reversal.",
-        "source": "White House (ONDCP)",
-        "url": "https://www.whitehouse.gov/releases/2026/09/white-house-releases-drug-threat-notice-on-deadly-fentanyl-analogues/"
+        "date": "2026-12-29",
+        "note": "Search returned only the order itself; no amending or revoking document listed.",
+        "source": "Federal Register",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Executive+Order+14367%22&order=newest"
       },
       {
-        "date": "2026-05-04",
-        "note": "2026 National Drug Control Strategy release page; no later replacement found.",
-        "source": "White House",
-        "url": "https://www.whitehouse.gov/releases/2026/05/2026-national-drug-control-strategy-released/"
+        "date": "2026-12-16",
+        "note": "ONDCP says it continues to carry out the Strategy.",
+        "source": "White House (ONDCP)",
+        "url": "https://www.whitehouse.gov/releases/2026/12/us-drug-overdose-deaths-reach-lowest-point-since-2016-dropping-for-19th-consecutive-month-under-president-trump/"
       }
     ],
-    "note": "No reversal found; the new notice is a further fentanyl-focused action.",
+    "note": "No reversal found; later documents continue the fentanyl emphasis.",
     "verdict": "holds",
-    "what_was_tested": "Searched for rescission, reversal or superseding action on the fentanyl priority (Executive Order 14367, the 2026 National Drug Control Strategy, ONDCP priorities) and for new federal actions after 2026-10-13."
+    "what_was_tested": "Checked for rescission or replacement of Executive Order 14367, the 2026 National Drug Control Strategy or the fentanyl priority."
   },
   "related_ids": [
     "c06-19"
@@ -93,13 +101,13 @@
       "url": "https://www.whitehouse.gov/releases/2025/04/ondcp-releases-trump-administrations-statement-of-drug-policy-priorities/"
     },
     "flags": [
-      "New 2026-09-15 event accepted: an ONDCP action on fentanyl analogues that bears on the fentanyl priority; it is informational and does not change the stage."
+      "Emergency continuation event made specific (notice date, Executive Order 14059, fentanyl reference) from the public inspection copy, which was added to sources."
     ],
     "mandate_check": "verified",
     "mandate_note": "Page 61 makes the fentanyl crisis and overdose deaths the top drug policy priority, reaffirms prevention, treatment and supply reduction, and asks the ONDCP Director to consult federal border enforcement officials; the paraphrase fits.",
-    "model": "Claude Opus",
-    "reviewed_at": "2026-11-10",
-    "reviewer": "R2",
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-29",
+    "reviewer": "independent AI reviewer",
     "source_checks": [
       {
         "note": "Read through about Chapter 5 in two passes; Appendices A, B and D not visible; no Director consultation passage found in the read part.",
@@ -115,6 +123,21 @@
         "note": "2026-11-10: ONDCP release of 2026-09-15 on carfentanil, fluorofentanyl and methylfentanyl, citing CDC estimates of at least 12,500 deaths since 2023; informational, no stated legal effect; consistent with implemented 70.",
         "result": "supports",
         "url": "https://www.whitehouse.gov/releases/2026/09/white-house-releases-drug-threat-notice-on-deadly-fentanyl-analogues/"
+      },
+      {
+        "note": "2026-12-29 review: public inspection copy of FR Doc. 2026-24615 read; notice signed 2026-11-30, scheduled for publication 2026-12-03, continues the Executive Order 14059 emergency for one year and cites fentanyl. The federalregister.gov document page could not be opened. Supports implemented 70.",
+        "result": "supports",
+        "url": "https://public-inspection.federalregister.gov/2026-24615.pdf"
+      },
+      {
+        "note": "2026-12-29 review: ONDCP release of 2026-12-16 read; CDC predicted provisional 65,693 deaths in 12 months ending July 2026, lowest since December 2016; ONDCP says it continues to carry out the Strategy. Supports implemented 70; no causal finding.",
+        "result": "supports",
+        "url": "https://www.whitehouse.gov/releases/2026/12/us-drug-overdose-deaths-reach-lowest-point-since-2016-dropping-for-19th-consecutive-month-under-president-trump/"
+      },
+      {
+        "note": "2026-12-29 review: 1 document, the order itself (2025-23417); no revoking or amending document. Supports implemented 70.",
+        "result": "supports",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Executive+Order+14367%22&order=newest"
       }
     ],
     "stage_change_reason": "No change: the 2025 priorities statement and the 2026 strategy are operative executive policy documents that put fentanyl and overdose deaths at the center with prevention, treatment and supply reduction, short of an express top ranking and with no documented border consultation, so implemented 70 with a partial match."
@@ -234,10 +257,38 @@
       "publisher": "White House (ONDCP)",
       "title": "White House Releases Drug Threat Notice on Deadly Fentanyl Analogues",
       "url": "https://www.whitehouse.gov/releases/2026/09/white-house-releases-drug-threat-notice-on-deadly-fentanyl-analogues/"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "primary",
+      "publisher": "Federal Register",
+      "title": "Continuation of the National Emergency With Respect to the Global Illicit Drug Trade",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24615/continuation-of-the-national-emergency-with-respect-to-the-global-illicit-drug-trade"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "primary",
+      "publisher": "White House (ONDCP)",
+      "title": "US Drug Overdose Deaths Reach Lowest Point Since 2016",
+      "url": "https://www.whitehouse.gov/releases/2026/12/us-drug-overdose-deaths-reach-lowest-point-since-2016-dropping-for-19th-consecutive-month-under-president-trump/"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "primary",
+      "publisher": "Federal Register",
+      "title": "Federal Register search for Executive Order 14367",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Executive+Order+14367%22&order=newest"
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "primary",
+      "publisher": "Office of the Federal Register",
+      "title": "Continuation of the National Emergency With Respect to the Global Illicit Drug Trade (public inspection copy)",
+      "url": "https://public-inspection.federalregister.gov/2026-24615.pdf"
     }
   ],
   "stage": "implemented",
-  "status_summary": "ONDCP's drug policy priorities released on 2025-04-03 list reducing overdose fatalities with a focus on fentanyl first of six, followed by supply chain, border, prevention, treatment and research, without stating a ranking. The HALT Fentanyl Act (Public Law 119-26) was approved on 2025-07-16, and Executive Order 14367 (90 FR 59365), signed 2025-12-15, designated illicit fentanyl and core precursors weapons of mass destruction. The 2026 National Drug Control Strategy, released 2026-05-04, ranks no goals, calls supply and demand efforts equally important, emphasizes illicit fentanyl as a central lethal threat and sets a goal of accelerating the decline in overdose deaths; its fact sheet lists border interdiction first and overdose response last. No document was found describing the Director's consultation with border officials.",
+  "status_summary": "ONDCP's drug policy priorities released on 2025-04-03 list reducing overdose fatalities with a focus on fentanyl first of six, followed by supply chain, border, prevention, treatment and research, without stating a ranking. The HALT Fentanyl Act (Public Law 119-26) was approved on 2025-07-16, and Executive Order 14367 (90 FR 59365), signed 2025-12-15, designated illicit fentanyl and core precursors weapons of mass destruction. The 2026 National Drug Control Strategy, released 2026-05-04, ranks no goals, calls supply and demand efforts equally important, emphasizes illicit fentanyl as a central lethal threat and sets a goal of accelerating the decline in overdose deaths; its fact sheet lists border interdiction first and overdose response last. No document was found describing the Director's consultation with border officials. On 2026-12-16 ONDCP reported CDC provisional estimates of 65,693 overdose deaths in the 12 months ending July 2026, the lowest predicted figure since December 2016.",
   "timeline": [
     {
       "date": "2025-01-20",
@@ -301,10 +352,24 @@
       "kind": "primary",
       "source": "White House",
       "url": "https://www.whitehouse.gov/releases/2026/09/white-house-releases-drug-threat-notice-on-deadly-fentanyl-analogues/"
+    },
+    {
+      "date": "2026-12-03",
+      "event": "A presidential notice of 2026-11-30 (FR Doc. 2026-24615), continuing for one year beyond 2026-12-15 the national emergency declared in Executive Order 14059 with respect to global illicit drug trafficking, is published; it cites fentanyl and other synthetic opioids as a cause of tens of thousands of deaths a year.",
+      "kind": "primary",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24615/continuation-of-the-national-emergency-with-respect-to-the-global-illicit-drug-trade"
+    },
+    {
+      "date": "2026-12-16",
+      "event": "ONDCP reports CDC predicted provisional estimates of 65,693 overdose deaths in the 12 months ending July 2026, the lowest since December 2016, and says it will keep carrying out the National Drug Control Strategy; the release does not mention consultation with border officials.",
+      "kind": "primary",
+      "source": "White House (ONDCP)",
+      "url": "https://www.whitehouse.gov/releases/2026/12/us-drug-overdose-deaths-reach-lowest-point-since-2016-dropping-for-19th-consecutive-month-under-president-trump/"
     }
   ],
   "title": "Make fentanyl and overdoses the top drug policy priority; consult border officials",
   "tracked": true,
-  "uncertainties": "The 2026 strategy PDF was read in review only in part (through about Chapter 5; Appendices A, B and D, including the border strategies appendix and performance goals, were not visible), so a passage on the Director consulting border enforcement officials cannot be ruled out; the visible text mentions only views solicited from National Drug Control Program agencies and law enforcement organizations. CRS report R48859 was not read. Overdose death trends were not examined beyond the figures the strategy cites. The cartel designation notices of 2026 and Executive Order 14157 are context on supply reduction. The progress figure is an inference: the 2025 priorities statement matches the recommendation directly, while the 2026 strategy balances supply and demand without naming a top priority. The Drug Threat Notice release page of 2026-09-15 states no legal consequence; the linked PDF was not read.",
-  "updated_at": "2026-11-10"
+  "uncertainties": "The 2026 strategy PDF was read in review only in part (through about Chapter 5; Appendices A, B and D, including the border strategies appendix and performance goals, were not visible), so a passage on the Director consulting border enforcement officials cannot be ruled out; the visible text mentions only views solicited from National Drug Control Program agencies and law enforcement organizations. CRS report R48859 was not read. Overdose death trends were not examined beyond the figures the strategy cites. The cartel designation notices of 2026 and Executive Order 14157 are context on supply reduction. The progress figure is an inference: the 2025 priorities statement matches the recommendation directly, while the 2026 strategy balances supply and demand without naming a top priority. The Drug Threat Notice release page of 2026-09-15 states no legal consequence; the linked PDF was not read. The 2026-12-16 overdose figures are CDC predicted provisional estimates as relayed by ONDCP and were not checked against the CDC release; they do not establish any effect of the priority.",
+  "updated_at": "2026-12-29"
 }
